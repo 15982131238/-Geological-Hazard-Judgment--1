@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-miniapp-view-v21.json",
+  "title": "Geohazard MiniApp View (V2.1)",
+  "description": "前端 5 类卡片呈现模型；首页必须只呈现这 5 类卡片",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "task_id", "screen_state", "risk_card", "primary_findings", "immediate_actions", "prohibited_actions", "next_questions", "missing_information", "next_actions", "ui_flags"],
+  "properties": {
+    "version": { "const": "2.1.0" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "screen_state": {
+      "type": "string",
+      "enum": [
+        "DRAFT", "UPLOADING", "QUEUED", "IMAGE_CHECKING", "SAFETY_SCREENING",
+        "ANALYZING", "WAITING_FOR_USER_INPUT", "GENERATING_REPORT",
+        "PENDING_PROFESSIONAL_REVIEW", "APPROVED", "COMPLETED",
+        "FAILED", "CANCELLED"
+      ]
+    },
+    "risk_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["emergency_level", "headline", "plain_text"],
+      "properties": {
+        "emergency_level": { "type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"] },
+        "is_statutory_grade": { "type": "boolean", "const": false },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "plain_text": { "type": "string", "minLength": 1 },
+        "risk_token": { "type": "string", "description": "桌面/移动端用来上色与图标映射的 token" }
+      }
+    },
+    "primary_findings": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "immediate_actions": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "prohibited_actions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "next_questions": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/dynamic_question" }
+    },
+    "missing_information": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "next_actions": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/next_action" }
+    },
+    "ui_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "show_professional_report_button": { "type": "boolean" },
+        "show_parameter_review_button": { "type": "boolean" },
+        "show_treatment_review_button": { "type": "boolean" },
+        "show_cost_input_button": { "type": "boolean" },
+        "allow_numeric_cost_now": { "type": "boolean" },
+        "show_expert_review_button": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "dynamic_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question_id", "question", "type", "options", "required", "affects_modules"],
+      "properties": {
+        "question_id": { "type": "string" },
+        "question": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["single_choice", "multi_choice", "yes_no", "free_text", "scale"]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "required": { "type": "boolean" },
+        "affects_modules": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "safety_note": { "type": "string" }
+      }
+    },
+    "next_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "label", "kind"],
+      "properties": {
+        "action_id": { "type": "string" },
+        "label": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["submit_questions", "open_professional_report", "open_parameter_review", "open_treatment_review", "open_cost_readiness", "open_expert_review", "request_more_photos"]
+        },
+        "primary": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "audit_record",
+  "type": "object",
+  "required": ["ts", "action", "target"],
+  "properties": {
+    "ts": {"type": "string"},
+    "actor": {"type": ["string", "null"]},
+    "action": {"type": "string"},
+    "target": {"type": "string"},
+    "payload": {"type": ["object", "string", "null"]},
+    "trace_file": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,5014 @@
+{
+  "metadata": {
+    "rel": "05_standards/GB 50204-2015 混凝土结构工程施工质量验收规范.pdf",
+    "filename": "GB 50204-2015 混凝土结构工程施工质量验收规范.pdf",
+    "sha256": "c8c51d57617027cd0375a36dbf5aaa95f23ce416a4405494cd6859869ab25337",
+    "page_count": 79,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "GB 50204",
+    "year": "2015",
+    "title": "混凝土结构工程施工质量验收规范",
+    "domain": "national",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/GB 50204-2015 混凝土结构工程施工质量验收规范.pdf",
+    "sections": [
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2014－12－31 发布",
+        "level": 1,
+        "summary": "2014－12－31 发布",
+        "page_start": 1,
+        "page_end": 0,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2015－9－1 实施",
+        "level": 1,
+        "summary": "2015－9－1 实施",
+        "page_start": 1,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "70",
+        "structure": "70",
+        "title": "第705 号",
+        "level": 1,
+        "summary": "第705 号",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4.2、7.2.1、7.4.1 条为强制性条文，必须严格执行。原国家标准《混凝土结构工程",
+        "level": 1,
+        "summary": "6.4.2、7.2.1、7.4.1 条为强制性条文，必须严格执行。原国家标准《混凝土结构工程",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2014 年12 月31 日",
+        "level": 1,
+        "summary": "2014 年12 月31 日",
+        "page_start": 3,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 完善了验收基本规定；",
+        "level": 1,
+        "summary": "1 完善了验收基本规定；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 删除了混凝土施工等过程控制内容，仅保留重要的过程控制质量要求；",
+        "level": 1,
+        "summary": "2 删除了混凝土施工等过程控制内容，仅保留重要的过程控制质量要求；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 增加了认证或连续检验合格产品的检验批容量放大规定；",
+        "level": 1,
+        "summary": "3 增加了认证或连续检验合格产品的检验批容量放大规定；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 删除了模板拆除内容；",
+        "level": 1,
+        "summary": "4 删除了模板拆除内容；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 增加了成型钢筋等钢筋应用新技术的验收规定；",
+        "level": 1,
+        "summary": "5 增加了成型钢筋等钢筋应用新技术的验收规定；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 增加了无粘结预应力筋全封闭防水性能的验收规定；",
+        "level": 1,
+        "summary": "6 增加了无粘结预应力筋全封闭防水性能的验收规定；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 增加了预拌混凝土的进场验收规定；",
+        "level": 1,
+        "summary": "7 增加了预拌混凝土的进场验收规定；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 完善了预制构件进场验收规定；",
+        "level": 1,
+        "summary": "8 完善了预制构件进场验收规定；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 增加了钻取混凝土芯样的结构实体强度检验方法；",
+        "level": 1,
+        "summary": "9 增加了钻取混凝土芯样的结构实体强度检验方法；",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 调整了结构实体强度检验等效龄期确定方法。",
+        "level": 1,
+        "summary": "10 调整了结构实体强度检验等效龄期确定方法。",
+        "page_start": 4,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1",
+        "level": 1,
+        "summary": "4.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.2",
+        "level": 1,
+        "summary": "4.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1",
+        "level": 1,
+        "summary": "5.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2",
+        "level": 1,
+        "summary": "5.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3",
+        "level": 1,
+        "summary": "5.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4",
+        "level": 1,
+        "summary": "5.4",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.5",
+        "level": 1,
+        "summary": "5.5",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1",
+        "level": 1,
+        "summary": "6.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2",
+        "level": 1,
+        "summary": "6.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3",
+        "level": 1,
+        "summary": "6.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4",
+        "level": 1,
+        "summary": "6.4",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.5",
+        "level": 1,
+        "summary": "6.5",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1",
+        "level": 1,
+        "summary": "7.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2",
+        "level": 1,
+        "summary": "7.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3",
+        "level": 1,
+        "summary": "7.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1",
+        "level": 1,
+        "summary": "8.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2",
+        "level": 1,
+        "summary": "8.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3",
+        "level": 1,
+        "summary": "8.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.1",
+        "level": 1,
+        "summary": "9.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.2",
+        "level": 1,
+        "summary": "9.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3",
+        "level": 1,
+        "summary": "9.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1",
+        "level": 1,
+        "summary": "10.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2",
+        "level": 1,
+        "summary": "10.2",
+        "page_start": 6,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "1.0.1",
+        "structure": "1.0.1",
+        "title": "1.0.1 为统一混凝土结构工程施工质量的验收要求，保证工程质量，制定本规范。",
+        "level": 3,
+        "summary": "1.0.1 为统一混凝土结构工程施工质量的验收要求，保证工程质量，制定本规范。",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "1.0.2",
+        "structure": "1.0.2",
+        "title": "1.0.2 本规范适用于建筑工程混凝土结构施工质量的验收。",
+        "level": 3,
+        "summary": "1.0.2 本规范适用于建筑工程混凝土结构施工质量的验收。",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "1.0.3",
+        "structure": "1.0.3",
+        "title": "1.0.3 混凝土结构工程的承包合同和工程技术文件对施工质量验收的要求不得低",
+        "level": 3,
+        "summary": "1.0.3 混凝土结构工程的承包合同和工程技术文件对施工质量验收的要求不得低",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "1.0.4",
+        "structure": "1.0.4",
+        "title": "1.0.4 本规范应与现行国家标准《建筑工程施工质量验收统一标准》GB 50300 配",
+        "level": 3,
+        "summary": "1.0.4 本规范应与现行国家标准《建筑工程施工质量验收统一标准》GB 50300 配",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "1.0.5",
+        "structure": "1.0.5",
+        "title": "1.0.5 混凝土结构工程施工质量的验收除应执行本规范外，尚应符合国家现行有",
+        "level": 3,
+        "summary": "1.0.5 混凝土结构工程施工质量的验收除应执行本规范外，尚应符合国家现行有",
+        "page_start": 7,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.1",
+        "level": 1,
+        "summary": "2.0.1",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.2",
+        "level": 1,
+        "summary": "2.0.2",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.3",
+        "level": 1,
+        "summary": "2.0.3",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.4",
+        "level": 1,
+        "summary": "2.0.4",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.5",
+        "level": 1,
+        "summary": "2.0.5",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.6",
+        "level": 1,
+        "summary": "2.0.6",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.7",
+        "level": 1,
+        "summary": "2.0.7",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.8",
+        "level": 1,
+        "summary": "2.0.8",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.9",
+        "level": 1,
+        "summary": "2.0.9",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.10",
+        "level": 1,
+        "summary": "2.0.10",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.11",
+        "level": 1,
+        "summary": "2.0.11",
+        "page_start": 9,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.12",
+        "level": 1,
+        "summary": "2.0.12",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.0.13",
+        "level": 1,
+        "summary": "2.0.13",
+        "page_start": 10,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3.0.1",
+        "structure": "3.0.1",
+        "title": "3.0.1 施工现场应有相应的技术标准，健全的质量管理体系、施工质量控制和质",
+        "level": 3,
+        "summary": "3.0.1 施工现场应有相应的技术标准，健全的质量管理体系、施工质量控制和质",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "3.0.2",
+        "structure": "3.0.2",
+        "title": "3.0.2 混凝土结构子分部工程可划分为模板、钢筋、混凝土、现浇结构、预应力",
+        "level": 3,
+        "summary": "3.0.2 混凝土结构子分部工程可划分为模板、钢筋、混凝土、现浇结构、预应力",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "3.0.3",
+        "structure": "3.0.3",
+        "title": "3.0.3 混凝土结构子分部工程的质量验收，应在钢筋、预应力、混凝土、现浇结",
+        "level": 3,
+        "summary": "3.0.3 混凝土结构子分部工程的质量验收，应在钢筋、预应力、混凝土、现浇结",
+        "page_start": 11,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3.0.4",
+        "structure": "3.0.4",
+        "title": "3.0.4 分项工程质量验收合格应符合下列规定：",
+        "level": 3,
+        "summary": "3.0.4 分项工程质量验收合格应符合下列规定：",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 所含检验批的质量均应验收合格。",
+        "level": 1,
+        "summary": "1 所含检验批的质量均应验收合格。",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 所含检验批的质量验收记录应完整。",
+        "level": 1,
+        "summary": "2 所含检验批的质量验收记录应完整。",
+        "page_start": 12,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "3.0.5",
+        "structure": "3.0.5",
+        "title": "3.0.5 检验批应在施工单位自检合格的基础上，由监理工程师组织施工单位项目",
+        "level": 3,
+        "summary": "3.0.5 检验批应在施工单位自检合格的基础上，由监理工程师组织施工单位项目",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3.0.6",
+        "structure": "3.0.6",
+        "title": "3.0.6 检验批的质量验收包括实物检查和资料检查，并应符合下列规定：",
+        "level": 3,
+        "summary": "3.0.6 检验批的质量验收包括实物检查和资料检查，并应符合下列规定：",
+        "page_start": 12,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "3.0.7",
+        "structure": "3.0.7",
+        "title": "3.0.7 检验批抽样样本应随机抽取，并应满足分布均匀、具有代表性的要求，抽",
+        "level": 3,
+        "summary": "3.0.7 检验批抽样样本应随机抽取，并应满足分布均匀、具有代表性的要求，抽",
+        "page_start": 13,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16～25",
+        "level": 1,
+        "summary": "16～25",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "26～50",
+        "level": 1,
+        "summary": "26～50",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "51～90",
+        "level": 1,
+        "summary": "51～90",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "91～150",
+        "level": 1,
+        "summary": "91～150",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "151～280",
+        "level": 1,
+        "summary": "151～280",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "28",
+        "structure": "28",
+        "title": "281～500",
+        "level": 1,
+        "summary": "281～500",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "501～1200",
+        "level": 1,
+        "summary": "501～1200",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "1201～3200",
+        "level": 1,
+        "summary": "1201～3200",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "32",
+        "level": 1,
+        "summary": "32",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "50",
+        "level": 1,
+        "summary": "50",
+        "page_start": 13,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "3.0.8",
+        "structure": "3.0.8",
+        "title": "3.0.8 不合格检验批的处理应符合下列规定：",
+        "level": 3,
+        "summary": "3.0.8 不合格检验批的处理应符合下列规定：",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "3.0.9",
+        "structure": "3.0.9",
+        "title": "3.0.9 获得产品认证或来源稳定且连续三次检验均一次合格的材料、构配件，进",
+        "level": 3,
+        "summary": "3.0.9 获得产品认证或来源稳定且连续三次检验均一次合格的材料、构配件，进",
+        "page_start": 14,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.0.10",
+        "level": 1,
+        "summary": "3.0.10",
+        "page_start": 14,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.0.11",
+        "level": 1,
+        "summary": "3.0.11",
+        "page_start": 15,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1",
+        "level": 1,
+        "summary": "4.1",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4.1.1",
+        "structure": "4.1.1",
+        "title": "4.1.1 模板工程应编制专项施工方案。滑模、爬模等工具式模板工程及高大模板",
+        "level": 3,
+        "summary": "4.1.1 模板工程应编制专项施工方案。滑模、爬模等工具式模板工程及高大模板",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20kN/m。上述条件系由住建部《建设工程高大模板支撑系统施工安全监督管理",
+        "level": 1,
+        "summary": "20kN/m。上述条件系由住建部《建设工程高大模板支撑系统施工安全监督管理",
+        "page_start": 16,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "4.1.2",
+        "structure": "4.1.2",
+        "title": "4.1.2 模板及支架应根据施工过程中的各种工况进行设计，应具有足够的承载力",
+        "level": 3,
+        "summary": "4.1.2 模板及支架应根据施工过程中的各种工况进行设计，应具有足够的承载力",
+        "page_start": 16,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.2",
+        "level": 1,
+        "summary": "4.2",
+        "page_start": 17,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "4.2.1",
+        "structure": "4.2.1",
+        "title": "4.2.1 模板及支架材料的技术指标应符合国家现行有关标准和专项施工方案的规",
+        "level": 3,
+        "summary": "4.2.1 模板及支架材料的技术指标应符合国家现行有关标准和专项施工方案的规",
+        "page_start": 17,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "4.2.2",
+        "structure": "4.2.2",
+        "title": "4.2.2 现浇混凝土结构的模板及支架安装完成后，应按照专项施工方案对下列内",
+        "level": 3,
+        "summary": "4.2.2 现浇混凝土结构的模板及支架安装完成后，应按照专项施工方案对下列内",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 项，其是否符合要求的判定依据是施工方案的要求，因为相关标准的规定已经",
+        "level": 1,
+        "summary": "6 项，其是否符合要求的判定依据是施工方案的要求，因为相关标准的规定已经",
+        "page_start": 18,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4.2.9",
+        "structure": "4.2.9",
+        "title": "4.2.9 的规定。",
+        "level": 3,
+        "summary": "4.2.9 的规定。",
+        "page_start": 18,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 19,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "4.2.6",
+        "structure": "4.2.6",
+        "title": "4.2.6 条的规定进行检查验收。",
+        "level": 3,
+        "summary": "4.2.6 条的规定进行检查验收。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4.2.3",
+        "structure": "4.2.3",
+        "title": "4.2.3 模板安装质量应符合下列要求：",
+        "level": 3,
+        "summary": "4.2.3 模板安装质量应符合下列要求：",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4.2.4",
+        "structure": "4.2.4",
+        "title": "4.2.4 脱模剂的品种和涂刷方法应符合专项施工方案的要求。脱模剂不得影响结",
+        "level": 3,
+        "summary": "4.2.4 脱模剂的品种和涂刷方法应符合专项施工方案的要求。脱模剂不得影响结",
+        "page_start": 19,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 20,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "4.2.5",
+        "structure": "4.2.5",
+        "title": "4.2.5 模板的起拱应符合现行国家标准《混凝土结构工程施工规范》GB50666 的",
+        "level": 3,
+        "summary": "4.2.5 模板的起拱应符合现行国家标准《混凝土结构工程施工规范》GB50666 的",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "4.2.6",
+        "structure": "4.2.6",
+        "title": "4.2.6 支架立柱和竖向模板安装在土层上时，应符合下列规定：",
+        "level": 3,
+        "summary": "4.2.6 支架立柱和竖向模板安装在土层上时，应符合下列规定：",
+        "page_start": 20,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 21,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "4.2.7",
+        "structure": "4.2.7",
+        "title": "4.2.7 现浇混凝土结构多层连续支模时，上、下层模板支架的立柱宜对准。",
+        "level": 3,
+        "summary": "4.2.7 现浇混凝土结构多层连续支模时，上、下层模板支架的立柱宜对准。",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "4.2.8",
+        "structure": "4.2.8",
+        "title": "4.2.8 固定在模板上的预埋件、预留孔和预留洞不得遗漏，且应安装牢固。当设",
+        "level": 3,
+        "summary": "4.2.8 固定在模板上的预埋件、预留孔和预留洞不得遗漏，且应安装牢固。当设",
+        "page_start": 21,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 22,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "4.2.9",
+        "structure": "4.2.9",
+        "title": "4.2.9 现浇结构模板安装的尺寸允许偏差应符合表4.2.9 的规定。",
+        "level": 3,
+        "summary": "4.2.9 现浇结构模板安装的尺寸允许偏差应符合表4.2.9 的规定。",
+        "page_start": 22,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "17",
+        "level": 1,
+        "summary": "17",
+        "page_start": 23,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "18",
+        "level": 1,
+        "summary": "18",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1",
+        "level": 1,
+        "summary": "5.1",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5.1.1",
+        "structure": "5.1.1",
+        "title": "5.1.1 浇筑混凝土之前，应进行钢筋隐蔽工程验收，其内容应包括：",
+        "level": 3,
+        "summary": "5.1.1 浇筑混凝土之前，应进行钢筋隐蔽工程验收，其内容应包括：",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5.1.2",
+        "structure": "5.1.2",
+        "title": "5.1.2 钢筋进场检验，当满足下列条件之一时，其检验批容量可扩大一倍：",
+        "level": 3,
+        "summary": "5.1.2 钢筋进场检验，当满足下列条件之一时，其检验批容量可扩大一倍：",
+        "page_start": 24,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2",
+        "level": 1,
+        "summary": "5.2",
+        "page_start": 24,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "19",
+        "level": 1,
+        "summary": "19",
+        "page_start": 25,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "5.2.1",
+        "structure": "5.2.1",
+        "title": "5.2.1 钢筋进场时，应按国家现行相关标准的规定抽取试件作屈服强度、抗拉强",
+        "level": 3,
+        "summary": "5.2.1 钢筋进场时，应按国家现行相关标准的规定抽取试件作屈服强度、抗拉强",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "5.2.2",
+        "structure": "5.2.2",
+        "title": "5.2.2 成型钢筋进场时，应抽取试件作屈服强度、抗拉强度、伸长率和重量偏差",
+        "level": 3,
+        "summary": "5.2.2 成型钢筋进场时，应抽取试件作屈服强度、抗拉强度、伸长率和重量偏差",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "5.2.3",
+        "structure": "5.2.3",
+        "title": "5.2.3 对按一、二、三级抗震等级设计的框架和斜撑构件（含梯段）中的纵向受",
+        "level": 3,
+        "summary": "5.2.3 对按一、二、三级抗震等级设计的框架和斜撑构件（含梯段）中的纵向受",
+        "page_start": 25,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 26,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "5.2.4",
+        "structure": "5.2.4",
+        "title": "5.2.4 钢筋应平直、无损伤，表面不得有裂纹、油污、颗粒状或片状老锈。",
+        "level": 3,
+        "summary": "5.2.4 钢筋应平直、无损伤，表面不得有裂纹、油污、颗粒状或片状老锈。",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "5.2.5",
+        "structure": "5.2.5",
+        "title": "5.2.5 钢筋焊接网和焊接骨架的焊点压入深度、开焊点数量、漏焊点数量及尺寸",
+        "level": 3,
+        "summary": "5.2.5 钢筋焊接网和焊接骨架的焊点压入深度、开焊点数量、漏焊点数量及尺寸",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "5.2.6",
+        "structure": "5.2.6",
+        "title": "5.2.6 钢筋锚固板及配件进场时，应按现行行业标准《钢筋锚固板应用技术规程》",
+        "level": 3,
+        "summary": "5.2.6 钢筋锚固板及配件进场时，应按现行行业标准《钢筋锚固板应用技术规程》",
+        "page_start": 26,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "21",
+        "level": 1,
+        "summary": "21",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3",
+        "level": 1,
+        "summary": "5.3",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "5.3.1",
+        "structure": "5.3.1",
+        "title": "5.3.1 钢筋弯折的弯弧内直径应符合下列规定：",
+        "level": 3,
+        "summary": "5.3.1 钢筋弯折的弯弧内直径应符合下列规定：",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "33",
+        "structure": "33",
+        "title": "335MPa 级、400MPa 级带肋钢筋，不应小于钢筋直径的4 倍；",
+        "level": 1,
+        "summary": "335MPa 级、400MPa 级带肋钢筋，不应小于钢筋直径的4 倍；",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "500MPa 级带肋钢筋，当直径为28mm 以下时不应小于钢筋直径的6 倍，",
+        "level": 1,
+        "summary": "500MPa 级带肋钢筋，当直径为28mm 以下时不应小于钢筋直径的6 倍，",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "5.3.2",
+        "structure": "5.3.2",
+        "title": "5.3.2 箍筋、拉筋的末端应按设计要求作弯钩，并应符合下列规定：",
+        "level": 3,
+        "summary": "5.3.2 箍筋、拉筋的末端应按设计要求作弯钩，并应符合下列规定：",
+        "page_start": 27,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "13",
+        "structure": "13",
+        "title": "135°的弯钩，弯折后平直段长度对一般结构构件不应小于箍筋直径的5",
+        "level": 1,
+        "summary": "135°的弯钩，弯折后平直段长度对一般结构构件不应小于箍筋直径的5",
+        "page_start": 27,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "22",
+        "level": 1,
+        "summary": "22",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "第2 款对圆形箍筋的搭接长度要求不小于钢筋的锚固长度，其末端弯钩角",
+        "level": 1,
+        "summary": "第2 款对圆形箍筋的搭接长度要求不小于钢筋的锚固长度，其末端弯钩角",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "第3 款对固定钢筋位置的拉筋要求一端作135°弯钩，另一端可作90°弯",
+        "level": 1,
+        "summary": "第3 款对固定钢筋位置的拉筋要求一端作135°弯钩，另一端可作90°弯",
+        "page_start": 28,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "5.3.3",
+        "structure": "5.3.3",
+        "title": "5.3.3 盘卷钢筋调直后应进行力学性能和重量偏差的检验，其强度应符合现行国",
+        "level": 3,
+        "summary": "5.3.3 盘卷钢筋调直后应进行力学性能和重量偏差的检验，其强度应符合现行国",
+        "page_start": 28,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "23",
+        "level": 1,
+        "summary": "23",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60min，然后在空气中冷却至室温。",
+        "level": 1,
+        "summary": "60min，然后在空气中冷却至室温。",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "5.3.4",
+        "structure": "5.3.4",
+        "title": "5.3.4 钢筋加工的形状、尺寸应符合设计要求，其偏差应符合表5.3.4 的规定。",
+        "level": 3,
+        "summary": "5.3.4 钢筋加工的形状、尺寸应符合设计要求，其偏差应符合表5.3.4 的规定。",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4",
+        "level": 1,
+        "summary": "5.4",
+        "page_start": 29,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "5.4.1",
+        "structure": "5.4.1",
+        "title": "5.4.1 钢筋的连接方式应符合设计要求。",
+        "level": 3,
+        "summary": "5.4.1 钢筋的连接方式应符合设计要求。",
+        "page_start": 29,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "24",
+        "level": 1,
+        "summary": "24",
+        "page_start": 30,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "5.4.2",
+        "structure": "5.4.2",
+        "title": "5.4.2 应按现行行业标准《钢筋机械连接技术规程》JGJ 107、《钢筋焊接及验收",
+        "level": 3,
+        "summary": "5.4.2 应按现行行业标准《钢筋机械连接技术规程》JGJ 107、《钢筋焊接及验收",
+        "page_start": 30,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "5.4.3",
+        "structure": "5.4.3",
+        "title": "5.4.3 对机械连接接头，直螺纹接头安装后应按现行行业标准《钢筋机械连接技",
+        "level": 3,
+        "summary": "5.4.3 对机械连接接头，直螺纹接头安装后应按现行行业标准《钢筋机械连接技",
+        "page_start": 30,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "5.4.4",
+        "structure": "5.4.4",
+        "title": "5.4.4 钢筋接头的位置应符合设计和施工方案要求。有抗震设防要求的结构中，",
+        "level": 3,
+        "summary": "5.4.4 钢筋接头的位置应符合设计和施工方案要求。有抗震设防要求的结构中，",
+        "page_start": 30,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "5.4.5",
+        "structure": "5.4.5",
+        "title": "5.4.5 应按现行行业标准《钢筋机械连接技术规程》JGJ107、《钢筋焊接及验收",
+        "level": 3,
+        "summary": "5.4.5 应按现行行业标准《钢筋机械连接技术规程》JGJ107、《钢筋焊接及验收",
+        "page_start": 30,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "5.4.6",
+        "structure": "5.4.6",
+        "title": "5.4.6 当纵向受力钢筋采用机械连接接头、焊接接头或搭接接头时，钢筋的接头",
+        "level": 3,
+        "summary": "5.4.6 当纵向受力钢筋采用机械连接接头、焊接接头或搭接接头时，钢筋的接头",
+        "page_start": 30,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "25",
+        "level": 1,
+        "summary": "25",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.5",
+        "level": 1,
+        "summary": "5.5",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "5.5.1",
+        "structure": "5.5.1",
+        "title": "5.5.1 受力钢筋的牌号、规格、数量必须符合设计要求。",
+        "level": 3,
+        "summary": "5.5.1 受力钢筋的牌号、规格、数量必须符合设计要求。",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "5.5.2",
+        "structure": "5.5.2",
+        "title": "5.5.2 纵向受力钢筋的锚固方式和锚固长度应符合设计要求。",
+        "level": 3,
+        "summary": "5.5.2 纵向受力钢筋的锚固方式和锚固长度应符合设计要求。",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "5.5.3",
+        "structure": "5.5.3",
+        "title": "5.5.3 钢筋安装位置的偏差应符合表5.5.3 的规定。",
+        "level": 3,
+        "summary": "5.5.3 钢筋安装位置的偏差应符合表5.5.3 的规定。",
+        "page_start": 31,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 31,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "26",
+        "level": 1,
+        "summary": "26",
+        "page_start": 32,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 32,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "27",
+        "level": 1,
+        "summary": "27",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1",
+        "level": 1,
+        "summary": "6.1",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "6.1.1",
+        "structure": "6.1.1",
+        "title": "6.1.1 浇筑混凝土之前，应进行预应力隐蔽工程验收，其内容应包括：",
+        "level": 3,
+        "summary": "6.1.1 浇筑混凝土之前，应进行预应力隐蔽工程验收，其内容应包括：",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "6.1.2",
+        "structure": "6.1.2",
+        "title": "6.1.2 预应力筋、锚具、夹具、连接器、成孔管道进场检验，当满足下列条件之",
+        "level": 3,
+        "summary": "6.1.2 预应力筋、锚具、夹具、连接器、成孔管道进场检验，当满足下列条件之",
+        "page_start": 33,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2",
+        "level": 1,
+        "summary": "6.2",
+        "page_start": 33,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "28",
+        "level": 1,
+        "summary": "28",
+        "page_start": 34,
+        "page_end": 34,
+        "children": []
+      },
+      {
+        "id": "6.2.1",
+        "structure": "6.2.1",
+        "title": "6.2.1 预应力筋进场时，应按国家现行相关标准的规定抽取试件作抗拉强度、伸",
+        "level": 3,
+        "summary": "6.2.1 预应力筋进场时，应按国家现行相关标准的规定抽取试件作抗拉强度、伸",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "6.2.2",
+        "structure": "6.2.2",
+        "title": "6.2.2 无粘结预应力钢绞线进场时，除应按本规范第6.2.1 条的规定检验外，尚应",
+        "level": 3,
+        "summary": "6.2.2 无粘结预应力钢绞线进场时，除应按本规范第6.2.1 条的规定检验外，尚应",
+        "page_start": 34,
+        "page_end": 34,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "29",
+        "level": 1,
+        "summary": "29",
+        "page_start": 35,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "6.2.3",
+        "structure": "6.2.3",
+        "title": "6.2.3 预应力筋用锚具、夹具和连接器进场时，应按现行行业标准《预应力筋用",
+        "level": 3,
+        "summary": "6.2.3 预应力筋用锚具、夹具和连接器进场时，应按现行行业标准《预应力筋用",
+        "page_start": 35,
+        "page_end": 34,
+        "children": []
+      },
+      {
+        "id": "6.2.4",
+        "structure": "6.2.4",
+        "title": "6.2.4 处于二b、三a、三b 环境条件下的无粘结预应力筋用锚具，应按现行行业",
+        "level": 3,
+        "summary": "6.2.4 处于二b、三a、三b 环境条件下的无粘结预应力筋用锚具，应按现行行业",
+        "page_start": 35,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30",
+        "level": 1,
+        "summary": "30",
+        "page_start": 36,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "6.2.5",
+        "structure": "6.2.5",
+        "title": "6.2.5 孔道灌浆用水泥、外加剂的质量分别应符合本规范第7.2.1 条、第7.2.2 条",
+        "level": 3,
+        "summary": "6.2.5 孔道灌浆用水泥、外加剂的质量分别应符合本规范第7.2.1 条、第7.2.2 条",
+        "page_start": 36,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "6.2.6",
+        "structure": "6.2.6",
+        "title": "6.2.6 后张预应力成孔管道进场时，应进行径向刚度和抗渗漏性能检验，其检验",
+        "level": 3,
+        "summary": "6.2.6 后张预应力成孔管道进场时，应进行径向刚度和抗渗漏性能检验，其检验",
+        "page_start": 36,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "31",
+        "level": 1,
+        "summary": "31",
+        "page_start": 37,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "6.2.7",
+        "structure": "6.2.7",
+        "title": "6.2.7 预应力筋进场时，应进行外观检查，并应符合下列规定：",
+        "level": 3,
+        "summary": "6.2.7 预应力筋进场时，应进行外观检查，并应符合下列规定：",
+        "page_start": 37,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "6.2.8",
+        "structure": "6.2.8",
+        "title": "6.2.8 预应力筋用锚具、夹具和连接器进场时，应进行外观检查，其表面应无污",
+        "level": 3,
+        "summary": "6.2.8 预应力筋用锚具、夹具和连接器进场时，应进行外观检查，其表面应无污",
+        "page_start": 37,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "6.2.9",
+        "structure": "6.2.9",
+        "title": "6.2.9 后张预应力成孔管道进场时，应进行外观检查，并应符合下列规定：",
+        "level": 3,
+        "summary": "6.2.9 后张预应力成孔管道进场时，应进行外观检查，并应符合下列规定：",
+        "page_start": 37,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "32",
+        "level": 1,
+        "summary": "32",
+        "page_start": 38,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3",
+        "level": 1,
+        "summary": "6.3",
+        "page_start": 38,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "6.3.1",
+        "structure": "6.3.1",
+        "title": "6.3.1 预应力筋的品种、规格、数量必须符合设计要求。",
+        "level": 3,
+        "summary": "6.3.1 预应力筋的品种、规格、数量必须符合设计要求。",
+        "page_start": 38,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "6.3.2",
+        "structure": "6.3.2",
+        "title": "6.3.2 当钢丝束两端均采用镦头锚具时，同一束中各根钢丝长度的极差不应大于",
+        "level": 3,
+        "summary": "6.3.2 当钢丝束两端均采用镦头锚具时，同一束中各根钢丝长度的极差不应大于",
+        "page_start": 38,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "33",
+        "level": 1,
+        "summary": "33",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "6.3.3",
+        "structure": "6.3.3",
+        "title": "6.3.3 预应力筋端部锚具的制作质量应符合下列规定：",
+        "level": 3,
+        "summary": "6.3.3 预应力筋端部锚具的制作质量应符合下列规定：",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "98%。",
+        "level": 1,
+        "summary": "98%。",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "6.3.4",
+        "structure": "6.3.4",
+        "title": "6.3.4 预应力筋或成孔管道的安装质量应按下列规定验收：",
+        "level": 3,
+        "summary": "6.3.4 预应力筋或成孔管道的安装质量应按下列规定验收：",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "1500",
+        "level": 1,
+        "summary": "1500",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "1500",
+        "level": 1,
+        "summary": "1500",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "60",
+        "structure": "60",
+        "title": "6000",
+        "level": 1,
+        "summary": "6000",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "40",
+        "structure": "40",
+        "title": "400",
+        "level": 1,
+        "summary": "400",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "500",
+        "level": 1,
+        "summary": "500",
+        "page_start": 39,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "60",
+        "structure": "60",
+        "title": "600",
+        "level": 1,
+        "summary": "600",
+        "page_start": 39,
+        "page_end": 39,
+        "children": []
+      },
+      {
+        "id": "6.3.5",
+        "structure": "6.3.5",
+        "title": "6.3.5 预应力筋或成孔管道曲线控制点的竖向位置偏差应符合表6.3.5 的规定。",
+        "level": 3,
+        "summary": "6.3.5 预应力筋或成孔管道曲线控制点的竖向位置偏差应符合表6.3.5 的规定。",
+        "page_start": 39,
+        "page_end": 39,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "34",
+        "level": 1,
+        "summary": "34",
+        "page_start": 40,
+        "page_end": 39,
+        "children": []
+      },
+      {
+        "id": "30",
+        "structure": "30",
+        "title": "300< h ≤1500",
+        "level": 1,
+        "summary": "300< h ≤1500",
+        "page_start": 40,
+        "page_end": 39,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4",
+        "level": 1,
+        "summary": "6.4",
+        "page_start": 40,
+        "page_end": 39,
+        "children": []
+      },
+      {
+        "id": "6.4.1",
+        "structure": "6.4.1",
+        "title": "6.4.1 预应力筋张拉或放张时，应对构件混凝土强度进行检验。同条件养护的混",
+        "level": 3,
+        "summary": "6.4.1 预应力筋张拉或放张时，应对构件混凝土强度进行检验。同条件养护的混",
+        "page_start": 40,
+        "page_end": 39,
+        "children": []
+      },
+      {
+        "id": "30",
+        "structure": "30",
+        "title": "30MPa。",
+        "level": 1,
+        "summary": "30MPa。",
+        "page_start": 40,
+        "page_end": 40,
+        "children": []
+      },
+      {
+        "id": "6.4.2",
+        "structure": "6.4.2",
+        "title": "6.4.2 预应力筋张拉质量验收应符合下列规定：",
+        "level": 3,
+        "summary": "6.4.2 预应力筋张拉质量验收应符合下列规定：",
+        "page_start": 40,
+        "page_end": 40,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "35",
+        "level": 1,
+        "summary": "35",
+        "page_start": 41,
+        "page_end": 40,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4.3",
+        "level": 1,
+        "summary": "6.4.3",
+        "page_start": 41,
+        "page_end": 41,
+        "children": []
+      },
+      {
+        "id": "6.4.4",
+        "structure": "6.4.4",
+        "title": "6.4.4 先张法预应力筋张拉锚固后，实际建立的预应力值与工程设计规定检验值",
+        "level": 3,
+        "summary": "6.4.4 先张法预应力筋张拉锚固后，实际建立的预应力值与工程设计规定检验值",
+        "page_start": 41,
+        "page_end": 41,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "36",
+        "level": 1,
+        "summary": "36",
+        "page_start": 42,
+        "page_end": 41,
+        "children": []
+      },
+      {
+        "id": "6.4.5",
+        "structure": "6.4.5",
+        "title": "6.4.5 锚固阶段应检验张拉端预应力筋的内缩量。张拉端预应力筋的内缩量应符",
+        "level": 3,
+        "summary": "6.4.5 锚固阶段应检验张拉端预应力筋的内缩量。张拉端预应力筋的内缩量应符",
+        "page_start": 42,
+        "page_end": 41,
+        "children": []
+      },
+      {
+        "id": "6.4.6",
+        "structure": "6.4.6",
+        "title": "6.4.6 先张法预应力构件，应检查预应力筋张拉后的位置偏差，张拉后预应力筋",
+        "level": 3,
+        "summary": "6.4.6 先张法预应力构件，应检查预应力筋张拉后的位置偏差，张拉后预应力筋",
+        "page_start": 42,
+        "page_end": 41,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.5",
+        "level": 1,
+        "summary": "6.5",
+        "page_start": 42,
+        "page_end": 42,
+        "children": []
+      },
+      {
+        "id": "6.5.1",
+        "structure": "6.5.1",
+        "title": "6.5.1 预留孔道灌浆后，应对灌浆质量进行检查，孔道内水泥浆应饱满、密实。",
+        "level": 3,
+        "summary": "6.5.1 预留孔道灌浆后，应对灌浆质量进行检查，孔道内水泥浆应饱满、密实。",
+        "page_start": 42,
+        "page_end": 42,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "37",
+        "level": 1,
+        "summary": "37",
+        "page_start": 43,
+        "page_end": 42,
+        "children": []
+      },
+      {
+        "id": "6.5.2",
+        "structure": "6.5.2",
+        "title": "6.5.2 现场搅拌的灌浆用水泥浆的性能应符合下列规定：",
+        "level": 3,
+        "summary": "6.5.2 现场搅拌的灌浆用水泥浆的性能应符合下列规定：",
+        "page_start": 43,
+        "page_end": 42,
+        "children": []
+      },
+      {
+        "id": "6.5.3",
+        "structure": "6.5.3",
+        "title": "6.5.3 现场留置的水泥浆试块的抗压强度不应小于30 MPa。",
+        "level": 3,
+        "summary": "6.5.3 现场留置的水泥浆试块的抗压强度不应小于30 MPa。",
+        "page_start": 43,
+        "page_end": 43,
+        "children": []
+      },
+      {
+        "id": "30",
+        "structure": "30",
+        "title": "30MPa。",
+        "level": 1,
+        "summary": "30MPa。",
+        "page_start": 43,
+        "page_end": 43,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "38",
+        "level": 1,
+        "summary": "38",
+        "page_start": 44,
+        "page_end": 44,
+        "children": []
+      },
+      {
+        "id": "6.5.4",
+        "structure": "6.5.4",
+        "title": "6.5.4 锚具的封闭保护措施应符合设计要求，当设计无要求时，外露锚具和预应",
+        "level": 3,
+        "summary": "6.5.4 锚具的封闭保护措施应符合设计要求，当设计无要求时，外露锚具和预应",
+        "page_start": 44,
+        "page_end": 43,
+        "children": []
+      },
+      {
+        "id": "6.5.5",
+        "structure": "6.5.5",
+        "title": "6.5.5 后张法预应力筋锚固后的外露长度不应小于30mm。",
+        "level": 3,
+        "summary": "6.5.5 后张法预应力筋锚固后的外露长度不应小于30mm。",
+        "page_start": 44,
+        "page_end": 45,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "39",
+        "level": 1,
+        "summary": "39",
+        "page_start": 45,
+        "page_end": 44,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1",
+        "level": 1,
+        "summary": "7.1",
+        "page_start": 45,
+        "page_end": 44,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1.1",
+        "level": 1,
+        "summary": "7.1.1",
+        "page_start": 45,
+        "page_end": 44,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1.2",
+        "level": 1,
+        "summary": "7.1.2",
+        "page_start": 45,
+        "page_end": 45,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40",
+        "level": 1,
+        "summary": "40",
+        "page_start": 46,
+        "page_end": 45,
+        "children": []
+      },
+      {
+        "id": "7.1.3",
+        "structure": "7.1.3",
+        "title": "7.1.3 混凝土强度应按现行国家标准《混凝土强度检验评定标准》GB/T 50107 的",
+        "level": 3,
+        "summary": "7.1.3 混凝土强度应按现行国家标准《混凝土强度检验评定标准》GB/T 50107 的",
+        "page_start": 46,
+        "page_end": 45,
+        "children": []
+      },
+      {
+        "id": "7.1.4",
+        "structure": "7.1.4",
+        "title": "7.1.4 对混凝土的耐久性指标有要求时，应按现行行业标准《混凝土耐久性检验",
+        "level": 3,
+        "summary": "7.1.4 对混凝土的耐久性指标有要求时，应按现行行业标准《混凝土耐久性检验",
+        "page_start": 46,
+        "page_end": 45,
+        "children": []
+      },
+      {
+        "id": "7.1.5",
+        "structure": "7.1.5",
+        "title": "7.1.5 大批量、连续生产的同一配合比混凝土，混凝土生产方应提供基本性能试",
+        "level": 3,
+        "summary": "7.1.5 大批量、连续生产的同一配合比混凝土，混凝土生产方应提供基本性能试",
+        "page_start": 46,
+        "page_end": 47,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2",
+        "level": 1,
+        "summary": "7.2",
+        "page_start": 46,
+        "page_end": 45,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2.1",
+        "level": 1,
+        "summary": "7.2.1",
+        "page_start": 46,
+        "page_end": 46,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "41",
+        "level": 1,
+        "summary": "41",
+        "page_start": 47,
+        "page_end": 46,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2.2",
+        "level": 1,
+        "summary": "7.2.2",
+        "page_start": 47,
+        "page_end": 46,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2.3",
+        "level": 1,
+        "summary": "7.2.3",
+        "page_start": 47,
+        "page_end": 47,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "42",
+        "level": 1,
+        "summary": "42",
+        "page_start": 48,
+        "page_end": 47,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2.6",
+        "level": 1,
+        "summary": "7.2.6",
+        "page_start": 48,
+        "page_end": 47,
+        "children": []
+      },
+      {
+        "id": "7.2.7",
+        "structure": "7.2.7",
+        "title": "7.2.7 混凝土拌制及养护用水应符合现行行业标准《混凝土用水标准》JGJ 63 的",
+        "level": 3,
+        "summary": "7.2.7 混凝土拌制及养护用水应符合现行行业标准《混凝土用水标准》JGJ 63 的",
+        "page_start": 48,
+        "page_end": 47,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3",
+        "level": 1,
+        "summary": "7.3",
+        "page_start": 48,
+        "page_end": 48,
+        "children": []
+      },
+      {
+        "id": "7.3.1",
+        "structure": "7.3.1",
+        "title": "7.3.1 采用预拌混凝土时，其原材料质量、混凝土制备与质量检验等均应符合现",
+        "level": 3,
+        "summary": "7.3.1 采用预拌混凝土时，其原材料质量、混凝土制备与质量检验等均应符合现",
+        "page_start": 48,
+        "page_end": 49,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "43",
+        "level": 1,
+        "summary": "43",
+        "page_start": 49,
+        "page_end": 48,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.2",
+        "level": 1,
+        "summary": "7.3.2",
+        "page_start": 49,
+        "page_end": 48,
+        "children": []
+      },
+      {
+        "id": "3.5",
+        "structure": "3.5",
+        "title": "3.5 节“耐久性设计”中对混凝土中最大氯离子含量和最大碱含量进行了规定。",
+        "level": 2,
+        "summary": "3.5 节“耐久性设计”中对混凝土中最大氯离子含量和最大碱含量进行了规定。",
+        "page_start": 49,
+        "page_end": 67,
+        "children": [
+          "7.3.5",
+          "9.1.1",
+          "9.1.2",
+          "9.1.3",
+          "9.2.1",
+          "9.2.2",
+          "9.2.3",
+          "9.2.4",
+          "9.2.5",
+          "9.2.6",
+          "9.3.1",
+          "9.3.2",
+          "9.3.3",
+          "10.2.3"
+        ]
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.3",
+        "level": 1,
+        "summary": "7.3.3",
+        "page_start": 49,
+        "page_end": 49,
+        "children": [
+          "3.5"
+        ]
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "44",
+        "level": 1,
+        "summary": "44",
+        "page_start": 50,
+        "page_end": 49,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.4",
+        "level": 1,
+        "summary": "7.3.4",
+        "page_start": 50,
+        "page_end": 49,
+        "children": []
+      },
+      {
+        "id": "7.3.5",
+        "structure": "7.3.5",
+        "title": "7.3.5 有耐久性要求的混凝土，应在施工现场随机抽取试件检查耐久性能，其质",
+        "level": 3,
+        "summary": "7.3.5 有耐久性要求的混凝土，应在施工现场随机抽取试件检查耐久性能，其质",
+        "page_start": 50,
+        "page_end": 54,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.6",
+        "level": 1,
+        "summary": "7.3.6",
+        "page_start": 50,
+        "page_end": 50,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "45",
+        "level": 1,
+        "summary": "45",
+        "page_start": 51,
+        "page_end": 50,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1",
+        "level": 1,
+        "summary": "8.1",
+        "page_start": 51,
+        "page_end": 50,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1.1",
+        "level": 1,
+        "summary": "8.1.1",
+        "page_start": 51,
+        "page_end": 50,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1.2",
+        "level": 1,
+        "summary": "8.1.2",
+        "page_start": 51,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "46",
+        "level": 1,
+        "summary": "46",
+        "page_start": 52,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1.3",
+        "level": 1,
+        "summary": "8.1.3",
+        "page_start": 52,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1.4",
+        "level": 1,
+        "summary": "8.1.4",
+        "page_start": 52,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2",
+        "level": 1,
+        "summary": "8.2",
+        "page_start": 52,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2.1",
+        "level": 1,
+        "summary": "8.2.1",
+        "page_start": 52,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2.2",
+        "level": 1,
+        "summary": "8.2.2",
+        "page_start": 52,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3",
+        "level": 1,
+        "summary": "8.3",
+        "page_start": 52,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3.1",
+        "level": 1,
+        "summary": "8.3.1",
+        "page_start": 52,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "47",
+        "level": 1,
+        "summary": "47",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3.2",
+        "level": 1,
+        "summary": "8.3.2",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3.2-1、表8.3.2-2 的规定。",
+        "level": 1,
+        "summary": "8.3.2-1、表8.3.2-2 的规定。",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 53,
+        "page_end": 53,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "48",
+        "level": 1,
+        "summary": "48",
+        "page_start": 54,
+        "page_end": 53,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 54,
+        "page_end": 53,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 54,
+        "page_end": 53,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 54,
+        "page_end": 53,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 54,
+        "page_end": 54,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "49",
+        "level": 1,
+        "summary": "49",
+        "page_start": 55,
+        "page_end": 54,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.1",
+        "level": 1,
+        "summary": "9.1",
+        "page_start": 55,
+        "page_end": 55,
+        "children": []
+      },
+      {
+        "id": "9.1.1",
+        "structure": "9.1.1",
+        "title": "9.1.1 在连接节点及叠合构件浇筑混凝土之前，应进行隐蔽工程验收，其内容应",
+        "level": 3,
+        "summary": "9.1.1 在连接节点及叠合构件浇筑混凝土之前，应进行隐蔽工程验收，其内容应",
+        "page_start": 55,
+        "page_end": 54,
+        "children": []
+      },
+      {
+        "id": "9.1.2",
+        "structure": "9.1.2",
+        "title": "9.1.2 预应力混凝土简支预制构件应定期进行结构性能检验。对生产数量较少的",
+        "level": 3,
+        "summary": "9.1.2 预应力混凝土简支预制构件应定期进行结构性能检验。对生产数量较少的",
+        "page_start": 55,
+        "page_end": 55,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "50",
+        "level": 1,
+        "summary": "50",
+        "page_start": 56,
+        "page_end": 55,
+        "children": []
+      },
+      {
+        "id": "9.1.3",
+        "structure": "9.1.3",
+        "title": "9.1.3 装配式结构采用钢件焊接、螺栓等连接方式时，其材料性能及施工质量验",
+        "level": 3,
+        "summary": "9.1.3 装配式结构采用钢件焊接、螺栓等连接方式时，其材料性能及施工质量验",
+        "page_start": 56,
+        "page_end": 55,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.2",
+        "level": 1,
+        "summary": "9.2",
+        "page_start": 56,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "9.2.1",
+        "structure": "9.2.1",
+        "title": "9.2.1 对工厂生产的预制构件，进场时应检查其质量证明文件和表面标识。预制",
+        "level": 3,
+        "summary": "9.2.1 对工厂生产的预制构件，进场时应检查其质量证明文件和表面标识。预制",
+        "page_start": 56,
+        "page_end": 55,
+        "children": []
+      },
+      {
+        "id": "9.2.2",
+        "structure": "9.2.2",
+        "title": "9.2.2 预制构件的外观质量不应有严重缺陷，且不应有影响结构性能和安装、使",
+        "level": 3,
+        "summary": "9.2.2 预制构件的外观质量不应有严重缺陷，且不应有影响结构性能和安装、使",
+        "page_start": 56,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "51",
+        "level": 1,
+        "summary": "51",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "9.2.3",
+        "structure": "9.2.3",
+        "title": "9.2.3 预制构件的外观质量不应有一般缺陷。",
+        "level": 3,
+        "summary": "9.2.3 预制构件的外观质量不应有一般缺陷。",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "9.2.4",
+        "structure": "9.2.4",
+        "title": "9.2.4 预制构件的尺寸偏差应符合表9.2.4 的规定。对于施工过程用临时使用的预",
+        "level": 3,
+        "summary": "9.2.4 预制构件的尺寸偏差应符合表9.2.4 的规定。对于施工过程用临时使用的预",
+        "page_start": 57,
+        "page_end": 57,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "18",
+        "level": 1,
+        "summary": "18",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "18",
+        "level": 1,
+        "summary": "18",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 57,
+        "page_end": 57,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "52",
+        "level": 1,
+        "summary": "52",
+        "page_start": 58,
+        "page_end": 57,
+        "children": []
+      },
+      {
+        "id": "9.2.5",
+        "structure": "9.2.5",
+        "title": "9.2.5 预制构件上的预埋件、预留钢筋、预埋管线及预留孔洞等规格、位置和数",
+        "level": 3,
+        "summary": "9.2.5 预制构件上的预埋件、预留钢筋、预埋管线及预留孔洞等规格、位置和数",
+        "page_start": 58,
+        "page_end": 57,
+        "children": []
+      },
+      {
+        "id": "9.2.6",
+        "structure": "9.2.6",
+        "title": "9.2.6 预制构件的结合面应符合设计要求。",
+        "level": 3,
+        "summary": "9.2.6 预制构件的结合面应符合设计要求。",
+        "page_start": 58,
+        "page_end": 57,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3",
+        "level": 1,
+        "summary": "9.3",
+        "page_start": 58,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "9.3.1",
+        "structure": "9.3.1",
+        "title": "9.3.1 预制构件与结构之间的连接应符合设计要求。",
+        "level": 3,
+        "summary": "9.3.1 预制构件与结构之间的连接应符合设计要求。",
+        "page_start": 58,
+        "page_end": 57,
+        "children": []
+      },
+      {
+        "id": "9.3.2",
+        "structure": "9.3.2",
+        "title": "9.3.2 承受内力的接头和拼缝，当其混凝土强度未达到设计要求时，不得吊装上",
+        "level": 3,
+        "summary": "9.3.2 承受内力的接头和拼缝，当其混凝土强度未达到设计要求时，不得吊装上",
+        "page_start": 58,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "53",
+        "level": 1,
+        "summary": "53",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "9.3.3",
+        "structure": "9.3.3",
+        "title": "9.3.3 装配式结构安装完毕后，尺寸偏差应符合表9.3.3 要求。",
+        "level": 3,
+        "summary": "9.3.3 装配式结构安装完毕后，尺寸偏差应符合表9.3.3 要求。",
+        "page_start": 59,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 59,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "54",
+        "level": 1,
+        "summary": "54",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1",
+        "level": 1,
+        "summary": "10.1",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1.1",
+        "level": 1,
+        "summary": "10.1.1",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1.2",
+        "level": 1,
+        "summary": "10.1.2",
+        "page_start": 60,
+        "page_end": 60,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "55",
+        "level": 1,
+        "summary": "55",
+        "page_start": 61,
+        "page_end": 60,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1.3",
+        "level": 1,
+        "summary": "10.1.3",
+        "page_start": 61,
+        "page_end": 60,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1.4",
+        "level": 1,
+        "summary": "10.1.4",
+        "page_start": 61,
+        "page_end": 60,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2",
+        "level": 1,
+        "summary": "10.2",
+        "page_start": 61,
+        "page_end": 60,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2.1",
+        "level": 1,
+        "summary": "10.2.1",
+        "page_start": 61,
+        "page_end": 60,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2.2",
+        "level": 1,
+        "summary": "10.2.2",
+        "page_start": 61,
+        "page_end": 60,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2.3",
+        "level": 1,
+        "summary": "10.2.3",
+        "page_start": 61,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "56",
+        "level": 1,
+        "summary": "56",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "37",
+        "structure": "37",
+        "title": "375",
+        "level": 1,
+        "summary": "375",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "68",
+        "level": 1,
+        "summary": "68",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "10.2.3",
+        "structure": "10.2.3",
+        "title": "10.2.3 采用；",
+        "level": 3,
+        "summary": "10.2.3 采用；",
+        "page_start": 62,
+        "page_end": 79,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "50",
+        "level": 1,
+        "summary": "50",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.95",
+        "level": 1,
+        "summary": "2.95",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "28",
+        "level": 1,
+        "summary": "28",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.41",
+        "level": 1,
+        "summary": "1.41",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.45",
+        "level": 1,
+        "summary": "0.45",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "49",
+        "level": 1,
+        "summary": "49",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.87",
+        "level": 1,
+        "summary": "2.87",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "27",
+        "level": 1,
+        "summary": "27",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.36",
+        "level": 1,
+        "summary": "1.36",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.42",
+        "level": 1,
+        "summary": "0.42",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "48",
+        "level": 1,
+        "summary": "48",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.78",
+        "level": 1,
+        "summary": "2.78",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "26",
+        "level": 1,
+        "summary": "26",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.30",
+        "level": 1,
+        "summary": "1.30",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.39",
+        "level": 1,
+        "summary": "0.39",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "47",
+        "level": 1,
+        "summary": "47",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.71",
+        "level": 1,
+        "summary": "2.71",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "25",
+        "level": 1,
+        "summary": "25",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.25",
+        "level": 1,
+        "summary": "1.25",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.35",
+        "level": 1,
+        "summary": "0.35",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "46",
+        "level": 1,
+        "summary": "46",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.63",
+        "level": 1,
+        "summary": "2.63",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "24",
+        "level": 1,
+        "summary": "24",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.20",
+        "level": 1,
+        "summary": "1.20",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.33",
+        "level": 1,
+        "summary": "0.33",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "45",
+        "level": 1,
+        "summary": "45",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.55",
+        "level": 1,
+        "summary": "2.55",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "23",
+        "level": 1,
+        "summary": "23",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.15",
+        "level": 1,
+        "summary": "1.15",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.31",
+        "level": 1,
+        "summary": "0.31",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "44",
+        "level": 1,
+        "summary": "44",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.48",
+        "level": 1,
+        "summary": "2.48",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "22",
+        "level": 1,
+        "summary": "22",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.10",
+        "level": 1,
+        "summary": "1.10",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.28",
+        "level": 1,
+        "summary": "0.28",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "43",
+        "level": 1,
+        "summary": "43",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.40",
+        "level": 1,
+        "summary": "2.40",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "21",
+        "level": 1,
+        "summary": "21",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.05",
+        "level": 1,
+        "summary": "1.05",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.26",
+        "level": 1,
+        "summary": "0.26",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "42",
+        "level": 1,
+        "summary": "42",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.32",
+        "level": 1,
+        "summary": "2.32",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.00",
+        "level": 1,
+        "summary": "1.00",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.24",
+        "level": 1,
+        "summary": "0.24",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "41",
+        "level": 1,
+        "summary": "41",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.25",
+        "level": 1,
+        "summary": "2.25",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "19",
+        "level": 1,
+        "summary": "19",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.95",
+        "level": 1,
+        "summary": "0.95",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.22",
+        "level": 1,
+        "summary": "0.22",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40",
+        "level": 1,
+        "summary": "40",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.19",
+        "level": 1,
+        "summary": "2.19",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "18",
+        "level": 1,
+        "summary": "18",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.90",
+        "level": 1,
+        "summary": "0.90",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.20",
+        "level": 1,
+        "summary": "0.20",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "39",
+        "level": 1,
+        "summary": "39",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.12",
+        "level": 1,
+        "summary": "2.12",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "17",
+        "level": 1,
+        "summary": "17",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.86",
+        "level": 1,
+        "summary": "0.86",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.18",
+        "level": 1,
+        "summary": "0.18",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "38",
+        "level": 1,
+        "summary": "38",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.04",
+        "level": 1,
+        "summary": "2.04",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.81",
+        "level": 1,
+        "summary": "0.81",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.17",
+        "level": 1,
+        "summary": "0.17",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "37",
+        "level": 1,
+        "summary": "37",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.98",
+        "level": 1,
+        "summary": "1.98",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.77",
+        "level": 1,
+        "summary": "0.77",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.15",
+        "level": 1,
+        "summary": "0.15",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "36",
+        "level": 1,
+        "summary": "36",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.92",
+        "level": 1,
+        "summary": "1.92",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.74",
+        "level": 1,
+        "summary": "0.74",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.13",
+        "level": 1,
+        "summary": "0.13",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "35",
+        "level": 1,
+        "summary": "35",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.84",
+        "level": 1,
+        "summary": "1.84",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.70",
+        "level": 1,
+        "summary": "0.70",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.12",
+        "level": 1,
+        "summary": "0.12",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "34",
+        "level": 1,
+        "summary": "34",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.77",
+        "level": 1,
+        "summary": "1.77",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.66",
+        "level": 1,
+        "summary": "0.66",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.11",
+        "level": 1,
+        "summary": "0.11",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "33",
+        "level": 1,
+        "summary": "33",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.72",
+        "level": 1,
+        "summary": "1.72",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.62",
+        "level": 1,
+        "summary": "0.62",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.10",
+        "level": 1,
+        "summary": "0.10",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "32",
+        "level": 1,
+        "summary": "32",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.66",
+        "level": 1,
+        "summary": "1.66",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.58",
+        "level": 1,
+        "summary": "0.58",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.08",
+        "level": 1,
+        "summary": "0.08",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "31",
+        "level": 1,
+        "summary": "31",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.59",
+        "level": 1,
+        "summary": "1.59",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.55",
+        "level": 1,
+        "summary": "0.55",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.08",
+        "level": 1,
+        "summary": "0.08",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30",
+        "level": 1,
+        "summary": "30",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.53",
+        "level": 1,
+        "summary": "1.53",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.51",
+        "level": 1,
+        "summary": "0.51",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.07",
+        "level": 1,
+        "summary": "0.07",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "29",
+        "level": 1,
+        "summary": "29",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.47",
+        "level": 1,
+        "summary": "1.47",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.48",
+        "level": 1,
+        "summary": "0.48",
+        "page_start": 62,
+        "page_end": 61,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.06",
+        "level": 1,
+        "summary": "0.06",
+        "page_start": 62,
+        "page_end": 62,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "57",
+        "level": 1,
+        "summary": "57",
+        "page_start": 63,
+        "page_end": 62,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2.4",
+        "level": 1,
+        "summary": "10.2.4",
+        "page_start": 63,
+        "page_end": 62,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2.5",
+        "level": 1,
+        "summary": "10.2.5",
+        "page_start": 63,
+        "page_end": 63,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "58",
+        "level": 1,
+        "summary": "58",
+        "page_start": 64,
+        "page_end": 64,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "59",
+        "level": 1,
+        "summary": "59",
+        "page_start": 65,
+        "page_end": 65,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60",
+        "level": 1,
+        "summary": "60",
+        "page_start": 66,
+        "page_end": 66,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "61",
+        "level": 1,
+        "summary": "61",
+        "page_start": 67,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "62",
+        "level": 1,
+        "summary": "62",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.20",
+        "level": 1,
+        "summary": "1.20",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.35",
+        "level": 1,
+        "summary": "1.35",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.30",
+        "level": 1,
+        "summary": "1.30",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.45",
+        "level": 1,
+        "summary": "1.45",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.50",
+        "level": 1,
+        "summary": "1.50",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.40",
+        "level": 1,
+        "summary": "1.40",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.55",
+        "level": 1,
+        "summary": "1.55",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.50",
+        "level": 1,
+        "summary": "1.50",
+        "page_start": 68,
+        "page_end": 68,
+        "children": [
+          "2.1"
+        ]
+      },
+      {
+        "id": "2.1",
+        "structure": "2.1",
+        "title": "2.1 a",
+        "level": 2,
+        "summary": "2.1 a",
+        "page_start": 68,
+        "page_end": 79,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "63",
+        "level": 1,
+        "summary": "63",
+        "page_start": 69,
+        "page_end": 68,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "50010 确定。",
+        "level": 1,
+        "summary": "50010 确定。",
+        "page_start": 69,
+        "page_end": 68,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.95",
+        "level": 1,
+        "summary": "0.95",
+        "page_start": 69,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "64",
+        "level": 1,
+        "summary": "64",
+        "page_start": 70,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.1",
+        "level": 1,
+        "summary": "0.1",
+        "page_start": 70,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.2",
+        "level": 1,
+        "summary": "0.2",
+        "page_start": 70,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.3",
+        "level": 1,
+        "summary": "0.3",
+        "page_start": 70,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.4",
+        "level": 1,
+        "summary": "0.4",
+        "page_start": 70,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.07",
+        "level": 1,
+        "summary": "0.07",
+        "page_start": 70,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.15",
+        "level": 1,
+        "summary": "0.15",
+        "page_start": 70,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.20",
+        "level": 1,
+        "summary": "0.20",
+        "page_start": 70,
+        "page_end": 69,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.25",
+        "level": 1,
+        "summary": "0.25",
+        "page_start": 70,
+        "page_end": 70,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "65",
+        "level": 1,
+        "summary": "65",
+        "page_start": 71,
+        "page_end": 70,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "100%以上；",
+        "level": 1,
+        "summary": "100%以上；",
+        "page_start": 71,
+        "page_end": 71,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "66",
+        "level": 1,
+        "summary": "66",
+        "page_start": 72,
+        "page_end": 72,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "67",
+        "level": 1,
+        "summary": "67",
+        "page_start": 73,
+        "page_end": 73,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "68",
+        "level": 1,
+        "summary": "68",
+        "page_start": 74,
+        "page_end": 74,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "69",
+        "level": 1,
+        "summary": "69",
+        "page_start": 75,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "70",
+        "level": 1,
+        "summary": "70",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16~25",
+        "level": 1,
+        "summary": "16~25",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "26~90",
+        "level": 1,
+        "summary": "26~90",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "91~150",
+        "level": 1,
+        "summary": "91~150",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "151~280",
+        "level": 1,
+        "summary": "151~280",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "28",
+        "structure": "28",
+        "title": "281~500",
+        "level": 1,
+        "summary": "281~500",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "501~1200",
+        "level": 1,
+        "summary": "501~1200",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "32",
+        "level": 1,
+        "summary": "32",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "1201~",
+        "level": 1,
+        "summary": "1201~",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "32",
+        "structure": "32",
+        "title": "3200",
+        "level": 1,
+        "summary": "3200",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "32",
+        "structure": "32",
+        "title": "3201~1",
+        "level": 1,
+        "summary": "3201~1",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "00",
+        "structure": "00",
+        "title": "0000",
+        "level": 1,
+        "summary": "0000",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10001~",
+        "level": 1,
+        "summary": "10001~",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "35",
+        "structure": "35",
+        "title": "35000",
+        "level": 1,
+        "summary": "35000",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "35",
+        "structure": "35",
+        "title": "35001~",
+        "level": 1,
+        "summary": "35001~",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "150000",
+        "level": 1,
+        "summary": "150000",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "150001",
+        "level": 1,
+        "summary": "150001",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "50",
+        "level": 1,
+        "summary": "50",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "80",
+        "level": 1,
+        "summary": "80",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "125",
+        "level": 1,
+        "summary": "125",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "200",
+        "level": 1,
+        "summary": "200",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "31",
+        "structure": "31",
+        "title": "315",
+        "level": 1,
+        "summary": "315",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "500",
+        "level": 1,
+        "summary": "500",
+        "page_start": 76,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "71",
+        "level": 1,
+        "summary": "71",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 用游标卡尺在芯样试件中部互相垂直的两个位置测量直径，取其算术平均",
+        "level": 1,
+        "summary": "1 用游标卡尺在芯样试件中部互相垂直的两个位置测量直径，取其算术平均",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 用钢板尺测量芯样试件的高度，精确至1mm；",
+        "level": 1,
+        "summary": "2 用钢板尺测量芯样试件的高度，精确至1mm；",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 垂直度采用游标量角器测量芯样试件两个端线与轴线的夹角，精确至",
+        "level": 1,
+        "summary": "3 垂直度采用游标量角器测量芯样试件两个端线与轴线的夹角，精确至",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.1°；",
+        "level": 1,
+        "summary": "0.1°；",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 平整度采用钢板尺或角尺紧靠在芯样试件端面上，一面转动钢板尺，一面",
+        "level": 1,
+        "summary": "4 平整度采用钢板尺或角尺紧靠在芯样试件端面上，一面转动钢板尺，一面",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 芯样试件的高度与直径之比实测值不应小于0.98，也不应大于1.02；",
+        "level": 1,
+        "summary": "1 芯样试件的高度与直径之比实测值不应小于0.98，也不应大于1.02；",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 沿芯样高度的任一直径与其平均值之差不应大于2mm；",
+        "level": 1,
+        "summary": "2 沿芯样高度的任一直径与其平均值之差不应大于2mm；",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 芯样试件端面的不平整度在100mm 长度内不应大于0.1mm；",
+        "level": 1,
+        "summary": "3 芯样试件端面的不平整度在100mm 长度内不应大于0.1mm；",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 芯样试件端面与轴线的不垂直度不应大于1°；",
+        "level": 1,
+        "summary": "4 芯样试件端面与轴线的不垂直度不应大于1°；",
+        "page_start": 77,
+        "page_end": 76,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 芯样不应有裂缝、缺陷及钢筋等其他杂物。",
+        "level": 1,
+        "summary": "5 芯样不应有裂缝、缺陷及钢筋等其他杂物。",
+        "page_start": 77,
+        "page_end": 77,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "72",
+        "level": 1,
+        "summary": "72",
+        "page_start": 78,
+        "page_end": 77,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "85%，基于与《混凝土结构设计规范》GB50010-2010 第4.1.3 条的条文解释相同",
+        "level": 1,
+        "summary": "85%，基于与《混凝土结构设计规范》GB50010-2010 第4.1.3 条的条文解释相同",
+        "page_start": 78,
+        "page_end": 78,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "73",
+        "level": 1,
+        "summary": "73",
+        "page_start": 79,
+        "page_end": 79,
+        "children": []
+      }
+    ],
+    "stats": {
+      "page_count": 79,
+      "node_count": 497,
+      "depth": 3
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<!-- ⑦ 修改保存 screen-edit（定稿 L152-166）：仅判别人本人；时间/判别人不在表单内 -->
+<view class="page">
+  <view class="topbar">
+    <view class="back" bindtap="onBack">←</view>
+    <view class="ptitle">修改 · {{code || taskId}}</view>
+  </view>
+
+  <!-- 三态：错误（可重试）/ 加载中 / 表单（评审 W6#5，与 ⑥ result 同口径） -->
+  <view wx:if="{{loadError}}" class="errbox">
+    <view class="muted">加载失败：{{loadError}}</view>
+    <button class="btn ghost small" bindtap="onRetry">重试</button>
+  </view>
+  <view wx:elif="{{!ready}}" class="muted">加载中…</view>
+
+  <block wx:else>
+    <view class="card">
+      <view class="label">标签</view>
+      <view class="tags">
+        <text wx:for="{{tags}}" wx:key="*this" class="tag" bindtap="onRemoveTag"
+              data-idx="{{index}}">#{{item}} ×</text>
+      </view>
+      <view class="row">
+        <input class="input" placeholder="输入标签后点 +加标签" value="{{tagInput}}"
+               bindinput="onTagInput" maxlength="20" />
+        <button class="btn ghost small" bindtap="onAddTag">+ 加标签</button>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="label">紧急等级</view>
+      <!-- 未判别（原记录无等级）时首位为「未判别」占位：不改动即保存 → 不提交 urgency（不改等级） -->
+      <picker mode="selector" range="{{levelOptions}}" value="{{levelIndex}}" bindchange="onLevelChange">
+        <view class="picker">{{levelOptions[levelIndex]}} ▾</view>
+      </picker>
+      <view wx:if="{{levelOffset}}" class="muted">本条尚无等级：保持「未判别」保存则本次不改动等级。</view>
+    </view>
+
+    <view class="card">
+      <view class="label">灾种</view>
+      <input class="input" value="{{hazard}}" bindinput="onInput" data-field="hazard" maxlength="50" />
+      <view class="label">专业描述</view>
+      <textarea class="area" value="{{description}}" bindinput="onInput" data-field="description"
+                maxlength="2000"></textarea>
+      <view class="label">成因要点</view>
+      <textarea class="area" value="{{causeSummary}}" bindinput="onInput" data-field="causeSummary"
+                maxlength="1000"></textarea>
+      <view class="label">治理方案要点</view>
+      <textarea class="area" value="{{planSummary}}" bindinput="onInput" data-field="planSummary"
+                maxlength="1000"></textarea>
+      <view class="label">造价暂估</view>
+      <input class="input" value="{{costDigest}}" bindinput="onInput" data-field="costDigest"
+             maxlength="100" />
+    </view>
+
+    <view class="card muted">时间与判别人是记录的固有属性，不可修改（保存后立即生效，可再次修改）。</view>
+
+    <view class="footer">
+      <button class="btn" bindtap="onSave" disabled="{{saving}}">保存并生效</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG_T D33-2012 公路排水设计规范.pdf",
+    "filename": "JTG_T D33-2012 公路排水设计规范.pdf",
+    "sha256": "1cc2d3d73132468deaddbd1299a7dea61a3e20613d608e47d3c2758bbdc0509d",
+    "page_count": 66,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T D33",
+    "year": "2012",
+    "title": "公路排水设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG_T D33-2012 公路排水设计规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 66,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

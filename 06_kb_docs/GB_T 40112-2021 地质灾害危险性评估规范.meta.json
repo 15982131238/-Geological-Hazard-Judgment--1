@@ -1,0 +1,4827 @@
+{
+  "metadata": {
+    "rel": "05_standards/GB_T 40112-2021 地质灾害危险性评估规范.pdf",
+    "filename": "GB_T 40112-2021 地质灾害危险性评估规范.pdf",
+    "sha256": "1d3060b12665d0eac9a102044f8f341148c044b7f4205a187862342ddd1db281",
+    "page_count": 43,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "GB/T 40112",
+    "year": "2021",
+    "title": "地质灾害危险性评估规范",
+    "domain": "national",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/GB_T 40112-2021 地质灾害危险性评估规范.pdf",
+    "sections": [
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2021-05-21发布",
+        "level": 1,
+        "summary": "2021-05-21发布",
+        "page_start": 1,
+        "page_end": 0,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2021-12-01实施",
+        "level": 1,
+        "summary": "2021-12-01实施",
+        "page_start": 1,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2规范性引用文件",
+        "level": 1,
+        "summary": "2规范性引用文件",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3术语和定义",
+        "level": 1,
+        "summary": "3术语和定义",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1",
+        "level": 1,
+        "summary": "4.1",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.2",
+        "level": 1,
+        "summary": "4.2",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3",
+        "level": 1,
+        "summary": "4.3",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4",
+        "level": 1,
+        "summary": "4.4",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5",
+        "level": 1,
+        "summary": "4.5",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.6",
+        "level": 1,
+        "summary": "4.6",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.7",
+        "level": 1,
+        "summary": "4.7",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5地质环境条件调查·",
+        "level": 1,
+        "summary": "5地质环境条件调查·",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1",
+        "level": 1,
+        "summary": "5.1",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2",
+        "level": 1,
+        "summary": "5.2",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3",
+        "level": 1,
+        "summary": "5.3",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4",
+        "level": 1,
+        "summary": "5.4",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.5",
+        "level": 1,
+        "summary": "5.5",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6",
+        "level": 1,
+        "summary": "5.6",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.7",
+        "level": 1,
+        "summary": "5.7",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.8",
+        "level": 1,
+        "summary": "5.8",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.9",
+        "level": 1,
+        "summary": "5.9",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.10",
+        "level": 1,
+        "summary": "5.10",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6地质灾害调查......…·.",
+        "level": 1,
+        "summary": "6地质灾害调查......…·.",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1",
+        "level": 1,
+        "summary": "6.1",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2",
+        "level": 1,
+        "summary": "6.2",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3",
+        "level": 1,
+        "summary": "6.3",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4",
+        "level": 1,
+        "summary": "6.4",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.5",
+        "level": 1,
+        "summary": "6.5",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.6",
+        "level": 1,
+        "summary": "6.6",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.7",
+        "level": 1,
+        "summary": "6.7",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8",
+        "level": 1,
+        "summary": "6.8",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9",
+        "level": 1,
+        "summary": "6.9",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7地质灾害危险性现状评估·",
+        "level": 1,
+        "summary": "7地质灾害危险性现状评估·",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1一般规定·",
+        "level": 1,
+        "summary": "7.1一般规定·",
+        "page_start": 2,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2滑坡….….",
+        "level": 1,
+        "summary": "7.2滑坡….….",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3",
+        "level": 1,
+        "summary": "7.3",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.4",
+        "level": 1,
+        "summary": "7.4",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.5",
+        "level": 1,
+        "summary": "7.5",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "17",
+        "level": 1,
+        "summary": "17",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.6",
+        "level": 1,
+        "summary": "7.6",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "17",
+        "level": 1,
+        "summary": "17",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.7",
+        "level": 1,
+        "summary": "7.7",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "17",
+        "level": 1,
+        "summary": "17",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.8",
+        "level": 1,
+        "summary": "7.8",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.9",
+        "level": 1,
+        "summary": "7.9",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1",
+        "level": 1,
+        "summary": "8.1",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "17",
+        "level": 1,
+        "summary": "17",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2",
+        "level": 1,
+        "summary": "8.2",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "18",
+        "level": 1,
+        "summary": "18",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3",
+        "level": 1,
+        "summary": "8.3",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "18",
+        "level": 1,
+        "summary": "18",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.4",
+        "level": 1,
+        "summary": "8.4",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "19",
+        "level": 1,
+        "summary": "19",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.5",
+        "level": 1,
+        "summary": "8.5",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 9",
+        "level": 1,
+        "summary": "1 9",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.6",
+        "level": 1,
+        "summary": "8.6",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.7",
+        "level": 1,
+        "summary": "8.7",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.8",
+        "level": 1,
+        "summary": "8.8",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "21",
+        "level": 1,
+        "summary": "21",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.9",
+        "level": 1,
+        "summary": "8.9",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "22",
+        "level": 1,
+        "summary": "22",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "23",
+        "level": 1,
+        "summary": "23",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.1",
+        "level": 1,
+        "summary": "9.1",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "23",
+        "level": 1,
+        "summary": "23",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.2",
+        "level": 1,
+        "summary": "9.2",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3",
+        "level": 1,
+        "summary": "9.3",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.4",
+        "level": 1,
+        "summary": "9.4",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "25",
+        "level": 1,
+        "summary": "25",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.5",
+        "level": 1,
+        "summary": "9.5",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.6",
+        "level": 1,
+        "summary": "9.6",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.7城市总体规划、村庄和集镇规划区",
+        "level": 1,
+        "summary": "9.7城市总体规划、村庄和集镇规划区",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10地质灾害危险性综合评估及建设用地适宜性评价",
+        "level": 1,
+        "summary": "10地质灾害危险性综合评估及建设用地适宜性评价",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "28",
+        "level": 1,
+        "summary": "28",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1一般规定.....·.",
+        "level": 1,
+        "summary": "10.1一般规定.....·.",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2地质灾害危险性综合评估",
+        "level": 1,
+        "summary": "10.2地质灾害危险性综合评估",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.3建设用地适宜性评价",
+        "level": 1,
+        "summary": "10.3建设用地适宜性评价",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.4地质灾害防治措施建议",
+        "level": 1,
+        "summary": "10.4地质灾害防治措施建议",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11成果提交......",
+        "level": 1,
+        "summary": "11成果提交......",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.1一般规定",
+        "level": 1,
+        "summary": "11.1一般规定",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "29",
+        "level": 1,
+        "summary": "29",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.2报告",
+        "level": 1,
+        "summary": "11.2报告",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "29",
+        "level": 1,
+        "summary": "29",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.3附图",
+        "level": 1,
+        "summary": "11.3附图",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.4附件",
+        "level": 1,
+        "summary": "11.4附件",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "31",
+        "level": 1,
+        "summary": "31",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "32",
+        "level": 1,
+        "summary": "32",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "33",
+        "level": 1,
+        "summary": "33",
+        "page_start": 3,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "36",
+        "level": 1,
+        "summary": "36",
+        "page_start": 3,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1范围",
+        "level": 1,
+        "summary": "1范围",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2规范性引用文件",
+        "level": 1,
+        "summary": "2规范性引用文件",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3术语和定义",
+        "level": 1,
+        "summary": "3术语和定义",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3. 1",
+        "level": 1,
+        "summary": "3. 1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.2",
+        "level": 1,
+        "summary": "3.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.3",
+        "level": 1,
+        "summary": "3.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.4",
+        "level": 1,
+        "summary": "3.4",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.5",
+        "level": 1,
+        "summary": "3.5",
+        "page_start": 6,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.6",
+        "level": 1,
+        "summary": "3.6",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.7",
+        "level": 1,
+        "summary": "3.7",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.8",
+        "level": 1,
+        "summary": "3.8",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.9",
+        "level": 1,
+        "summary": "3.9",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.10",
+        "level": 1,
+        "summary": "3.10",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.11",
+        "level": 1,
+        "summary": "3.11",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4基本规定",
+        "level": 1,
+        "summary": "4基本规定",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1工作内容",
+        "level": 1,
+        "summary": "4.1工作内容",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1.1收集评估区工程建设规划、设计等相关文件，以及环境地质条件和前期地质灾害调查等相关",
+        "level": 1,
+        "summary": "4.1.1收集评估区工程建设规划、设计等相关文件，以及环境地质条件和前期地质灾害调查等相关",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1.2调查评估区地质环境条件和基本特征。",
+        "level": 1,
+        "summary": "4.1.2调查评估区地质环境条件和基本特征。",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1.3调查分析评估区各类地质灾害的发育程度、危害程度和诱发因素。",
+        "level": 1,
+        "summary": "4.1.3调查分析评估区各类地质灾害的发育程度、危害程度和诱发因素。",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1.4对评估区各类地质灾害危险性进行现状评估、预测评估和综合评估。",
+        "level": 1,
+        "summary": "4.1.4对评估区各类地质灾害危险性进行现状评估、预测评估和综合评估。",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1.5对建设场地的适宜性进行评价。",
+        "level": 1,
+        "summary": "4.1.5对建设场地的适宜性进行评价。",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1.6提出地质灾害防治措施建议。",
+        "level": 1,
+        "summary": "4.1.6提出地质灾害防治措施建议。",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.2工作方法",
+        "level": 1,
+        "summary": "4.2工作方法",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.2.1采用调查测量、工程地质类比、成因历史分析、层次分析、数学统计法等方法进行。",
+        "level": 1,
+        "summary": "4.2.1采用调查测量、工程地质类比、成因历史分析、层次分析、数学统计法等方法进行。",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3工作要求",
+        "level": 1,
+        "summary": "4.3工作要求",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3.1评估工作结束后两年工程建设仍未进行、建设规划或有关规定发生变化时，应重新进行评估",
+        "level": 1,
+        "summary": "4.3.1评估工作结束后两年工程建设仍未进行、建设规划或有关规定发生变化时，应重新进行评估",
+        "page_start": 7,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3.2评估工作结束后评估区地质环境条件发生重大变化或工程建设方案变化大时，应根据建设工程",
+        "level": 1,
+        "summary": "4.3.2评估工作结束后评估区地质环境条件发生重大变化或工程建设方案变化大时，应根据建设工程",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4工作程序",
+        "level": 1,
+        "summary": "4.4工作程序",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.1接受评估工作任务后，应根据建设工程的类型和特点，收集有关资料和现场踏勘，对评估区地质",
+        "level": 1,
+        "summary": "4.4.1接受评估工作任务后，应根据建设工程的类型和特点，收集有关资料和现场踏勘，对评估区地质",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.2根据地质环境条件和地质灾害类型确定评估区面积、划分评估级别、编制评估工作大纲。",
+        "level": 1,
+        "summary": "4.4.2根据地质环境条件和地质灾害类型确定评估区面积、划分评估级别、编制评估工作大纲。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.3调查区域和评估区地质环境条件，分析与地质灾害形成的关系。",
+        "level": 1,
+        "summary": "4.4.3调查区域和评估区地质环境条件，分析与地质灾害形成的关系。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.4调查评估区地质灾害特征，对地质灾害危险性进行评估。",
+        "level": 1,
+        "summary": "4.4.4调查评估区地质灾害特征，对地质灾害危险性进行评估。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.5根据评估区地质灾害的危险性，结合建设工程特点对建设用地适宜性做出评价。",
+        "level": 1,
+        "summary": "4.4.5根据评估区地质灾害的危险性，结合建设工程特点对建设用地适宜性做出评价。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.6提交地质灾害危险性评估报告。",
+        "level": 1,
+        "summary": "4.4.6提交地质灾害危险性评估报告。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.7地质灾害危险性评估技术工作程序框图参见附录A的图A.1。",
+        "level": 1,
+        "summary": "4.4.7地质灾害危险性评估技术工作程序框图参见附录A的图A.1。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5评估区范围",
+        "level": 1,
+        "summary": "4.5评估区范围",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5.1应根据建设工程用地及规划区范围、地质环境条件、地质灾害类型及其影响范围确定。",
+        "level": 1,
+        "summary": "4.5.1应根据建设工程用地及规划区范围、地质环境条件、地质灾害类型及其影响范围确定。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5.2线状工程评估区由线路中心向两侧宜大于500m,具体应根据地质灾害类型和工程特点扩展到",
+        "level": 1,
+        "summary": "4.5.2线状工程评估区由线路中心向两侧宜大于500m,具体应根据地质灾害类型和工程特点扩展到",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5.3滑坡、崩塌、不稳定斜坡评估区应包括地质灾害体的影响范围。",
+        "level": 1,
+        "summary": "4.5.3滑坡、崩塌、不稳定斜坡评估区应包括地质灾害体的影响范围。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5.4泥石流评估区应包括所在的河、沟以上至地表分水岭及泥石流的影响范围。",
+        "level": 1,
+        "summary": "4.5.4泥石流评估区应包括所在的河、沟以上至地表分水岭及泥石流的影响范围。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5.5岩溶塌陷评估区应根据所在的岩溶水文地质单元划分，结合可溶岩的埋深和分布特征、地下水",
+        "level": 1,
+        "summary": "4.5.5岩溶塌陷评估区应根据所在的岩溶水文地质单元划分，结合可溶岩的埋深和分布特征、地下水",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5.6采空塌陷评估区应通过搜集矿山开采历史、规划和设计等资料，通过地面调查分析确定。有古",
+        "level": 1,
+        "summary": "4.5.6采空塌陷评估区应通过搜集矿山开采历史、规划和设计等资料，通过地面调查分析确定。有古",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5.7地裂缝评估区应划至纵向延展与横向错动的影响边界。有全新世活动断裂或发震断裂分布时，",
+        "level": 1,
+        "summary": "4.5.7地裂缝评估区应划至纵向延展与横向错动的影响边界。有全新世活动断裂或发震断裂分布时，",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5.8地面沉降评估区应以地下水降落漏斗(或沉降盆地)的影响边界和地下水开采规划综合确定。",
+        "level": 1,
+        "summary": "4.5.8地面沉降评估区应以地下水降落漏斗(或沉降盆地)的影响边界和地下水开采规划综合确定。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.6评估工作级别",
+        "level": 1,
+        "summary": "4.6评估工作级别",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.6.1根据地质环境条件复杂程度与建设工程重要性，将地质灾害危险性评估划分为一级评估、二级",
+        "level": 1,
+        "summary": "4.6.1根据地质环境条件复杂程度与建设工程重要性，将地质灾害危险性评估划分为一级评估、二级",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.6.2地质环境条件复杂程度根据区域地质背景、地形地貌、地层岩性和岩土工程地质性质、地质构",
+        "level": 1,
+        "summary": "4.6.2地质环境条件复杂程度根据区域地质背景、地形地貌、地层岩性和岩土工程地质性质、地质构",
+        "page_start": 8,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "200m,地面坡度以8°～25°的",
+        "level": 1,
+        "summary": "200m,地面坡度以8°～25°的",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.6.3建设工程重要性根据工程类别划分为重要、较重要和一般三类，见表3。",
+        "level": 1,
+        "summary": "4.6.3建设工程重要性根据工程类别划分为重要、较重要和一般三类，见表3。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.7评估指标分级",
+        "level": 1,
+        "summary": "4.7评估指标分级",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.7.1地质灾害危险性根据发育程度、危害程度和诱发因素三个指标确定。",
+        "level": 1,
+        "summary": "4.7.1地质灾害危险性根据发育程度、危害程度和诱发因素三个指标确定。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.7.2",
+        "level": 1,
+        "summary": "4.7.2",
+        "page_start": 9,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "21",
+        "level": 1,
+        "summary": "21",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 11,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~30",
+        "level": 1,
+        "summary": "60~30",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30~10",
+        "level": 1,
+        "summary": "30~10",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12°~ 6°",
+        "level": 1,
+        "summary": "12°~ 6°",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10 ~30",
+        "level": 1,
+        "summary": "10 ~30",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30~60",
+        "level": 1,
+        "summary": "30~60",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~5",
+        "level": 1,
+        "summary": "10~5",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "32~25",
+        "level": 1,
+        "summary": "32~25",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "25~15",
+        "level": 1,
+        "summary": "25~15",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "62.5",
+        "structure": "62.5",
+        "title": "62.5 ~46.6",
+        "level": 2,
+        "summary": "62.5 ~46.6",
+        "page_start": 12,
+        "page_end": 43,
+        "children": []
+      },
+      {
+        "id": "46",
+        "structure": "46",
+        "title": "46.6~26.8",
+        "level": 1,
+        "summary": "46.6~26.8",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~5",
+        "level": 1,
+        "summary": "10~5",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.2~5",
+        "level": 1,
+        "summary": "0.2~5",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~ 100",
+        "level": 1,
+        "summary": "10~ 100",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "00",
+        "structure": "00",
+        "title": "00S<",
+        "level": 1,
+        "summary": "00S<",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "500~300",
+        "level": 1,
+        "summary": "500~300",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "30",
+        "structure": "30",
+        "title": "300~100",
+        "level": 1,
+        "summary": "300~100",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "116~ 130",
+        "level": 1,
+        "summary": "116~ 130",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "87~115",
+        "level": 1,
+        "summary": "87~115",
+        "page_start": 12,
+        "page_end": 12,
+        "children": [
+          "62.5"
+        ]
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20~60",
+        "level": 1,
+        "summary": "20~60",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.2~0.3",
+        "level": 1,
+        "summary": "0.2~0.3",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "80~120",
+        "level": 1,
+        "summary": "80~120",
+        "page_start": 13,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~30",
+        "level": 1,
+        "summary": "10~30",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "30",
+        "structure": "30",
+        "title": "300~800",
+        "level": 1,
+        "summary": "300~800",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~20",
+        "level": 1,
+        "summary": "10~20",
+        "page_start": 14,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10°~15°",
+        "level": 1,
+        "summary": "10°~15°",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~15",
+        "level": 1,
+        "summary": "10~15",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12°~18°",
+        "level": 1,
+        "summary": "12°~18°",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15~20",
+        "level": 1,
+        "summary": "15~20",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12°~18°",
+        "level": 1,
+        "summary": "12°~18°",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~20",
+        "level": 1,
+        "summary": "10~20",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15°~20°",
+        "level": 1,
+        "summary": "15°~20°",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15~30",
+        "level": 1,
+        "summary": "15~30",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15°~20°",
+        "level": 1,
+        "summary": "15°~20°",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15~25",
+        "level": 1,
+        "summary": "15~25",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15°~20°",
+        "level": 1,
+        "summary": "15°~20°",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20~40",
+        "level": 1,
+        "summary": "20~40",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.7.3",
+        "level": 1,
+        "summary": "4.7.3",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 15,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "100~500",
+        "level": 1,
+        "summary": "100~500",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~100",
+        "level": 1,
+        "summary": "10~100",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "100~500",
+        "level": 1,
+        "summary": "100~500",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.7.4地质灾害诱发因素根据成因分为自然和人为因素两类，见表16。",
+        "level": 1,
+        "summary": "4.7.4地质灾害诱发因素根据成因分为自然和人为因素两类，见表16。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.7.5地质灾害危险性根据地质灾害发育程度、危害程度和诱发因素分为危险性大、危险性中等和危",
+        "level": 1,
+        "summary": "4.7.5地质灾害危险性根据地质灾害发育程度、危害程度和诱发因素分为危险性大、危险性中等和危",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.8不同级别评估的技术要求",
+        "level": 1,
+        "summary": "4.8不同级别评估的技术要求",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.8.1一级评估应有充足的基础资料，进行充分论证。内容包括：",
+        "level": 1,
+        "summary": "4.8.1一级评估应有充足的基础资料，进行充分论证。内容包括：",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 16,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.8.2二级评估应有充足的基础资料，进行综合分析。内容包括：",
+        "level": 1,
+        "summary": "4.8.2二级评估应有充足的基础资料，进行综合分析。内容包括：",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5地质环境条件调查",
+        "level": 1,
+        "summary": "5地质环境条件调查",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1一般规定",
+        "level": 1,
+        "summary": "5.1一般规定",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1.1在收集和分析评估区已有地质环境资料的基础上，对评估区地质环境条件进行调查。",
+        "level": 1,
+        "summary": "5.1.1在收集和分析评估区已有地质环境资料的基础上，对评估区地质环境条件进行调查。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1.2调查用图应能反映评估区地质环境条件和灾害体的影响范围，比例尺不应小于1：50000。",
+        "level": 1,
+        "summary": "5.1.2调查用图应能反映评估区地质环境条件和灾害体的影响范围，比例尺不应小于1：50000。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1.3在图幅面积10cm×10cm的范围内，调查点不应少于8个。对影响地质灾害体稳定的结构面、",
+        "level": 1,
+        "summary": "5.1.3在图幅面积10cm×10cm的范围内，调查点不应少于8个。对影响地质灾害体稳定的结构面、",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1.4调查地质环境条件对地质灾害形成、分布和发育的影响作用。",
+        "level": 1,
+        "summary": "5.1.4调查地质环境条件对地质灾害形成、分布和发育的影响作用。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1.5通过综合分析，确定地质环境条件复杂程度。",
+        "level": 1,
+        "summary": "5.1.5通过综合分析，确定地质环境条件复杂程度。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2区域地质背景",
+        "level": 1,
+        "summary": "5.2区域地质背景",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2.1收集区域地质及构造背景资料，分析判断在其背景下可能发育的地质灾害及与评估区的关系。",
+        "level": 1,
+        "summary": "5.2.1收集区域地质及构造背景资料，分析判断在其背景下可能发育的地质灾害及与评估区的关系。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2.2收集区域及评估区活动断裂资料，分析判断对评估区的影响。",
+        "level": 1,
+        "summary": "5.2.2收集区域及评估区活动断裂资料，分析判断对评估区的影响。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2.3收集区域地震历史资料，分析判断地震活动对评估区的影响及地壳稳定性。",
+        "level": 1,
+        "summary": "5.2.3收集区域地震历史资料，分析判断地震活动对评估区的影响及地壳稳定性。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2.4收集区域及评估区地应力场分布特征，确定评估区主应力方向，分析判断地应力对评估区影响",
+        "level": 1,
+        "summary": "5.2.4收集区域及评估区地应力场分布特征，确定评估区主应力方向，分析判断地应力对评估区影响",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3气象水文",
+        "level": 1,
+        "summary": "5.3气象水文",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3.1收集评估区气候类型和气象要素，气象要素包括降水、气温、蒸发、湿度、冻土深度等，分析气象",
+        "level": 1,
+        "summary": "5.3.1收集评估区气候类型和气象要素，气象要素包括降水、气温、蒸发、湿度、冻土深度等，分析气象",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3.2收集评估区地表水水文要素，包括流域特征、流量、水位、含沙量、历史洪水及洪涝灾情等，分析",
+        "level": 1,
+        "summary": "5.3.2收集评估区地表水水文要素，包括流域特征、流量、水位、含沙量、历史洪水及洪涝灾情等，分析",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4地形地貌",
+        "level": 1,
+        "summary": "5.4地形地貌",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4.1收集评估区地形地貌资料，确定评估区地形地貌类型。",
+        "level": 1,
+        "summary": "5.4.1收集评估区地形地貌资料，确定评估区地形地貌类型。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4.2调查评估区地形地貌特征，包括海拔高度、相对高差、岩土体组成和成因、特征、微地貌类型、形",
+        "level": 1,
+        "summary": "5.4.2调查评估区地形地貌特征，包括海拔高度、相对高差、岩土体组成和成因、特征、微地貌类型、形",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4.3重点调查与地质灾害相关的地形地貌特征，主要包括以下内容：",
+        "level": 1,
+        "summary": "5.4.3重点调查与地质灾害相关的地形地貌特征，主要包括以下内容：",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 17,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.5地质构造",
+        "level": 1,
+        "summary": "5.5地质构造",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.5.2调查评估区节理和裂隙（或卸荷裂隙)的分布位置、产状、性质、密度、充填物特征和胶结程度、组",
+        "level": 1,
+        "summary": "5.5.2调查评估区节理和裂隙（或卸荷裂隙)的分布位置、产状、性质、密度、充填物特征和胶结程度、组",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6地层岩性",
+        "level": 1,
+        "summary": "5.6地层岩性",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6.1收集评估区地层分布与地层岩性资料，确定评估区与周边地层的变化关系。",
+        "level": 1,
+        "summary": "5.6.1收集评估区地层分布与地层岩性资料，确定评估区与周边地层的变化关系。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6.2调查评估区地层的地质年代、成因、岩性、产状、厚度、分布及接触关系等。",
+        "level": 1,
+        "summary": "5.6.2调查评估区地层的地质年代、成因、岩性、产状、厚度、分布及接触关系等。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6.3调查评估区对地质灾害体有控制作用的泥岩、页岩、泥质层面、岩土接触面、不整合面等。",
+        "level": 1,
+        "summary": "5.6.3调查评估区对地质灾害体有控制作用的泥岩、页岩、泥质层面、岩土接触面、不整合面等。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.7工程地质条件",
+        "level": 1,
+        "summary": "5.7工程地质条件",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.7.1根据评估区地层调查资料，按GB50021规定划分岩土类型。阐明各岩土体的工程地质特征。",
+        "level": 1,
+        "summary": "5.7.1根据评估区地层调查资料，按GB50021规定划分岩土类型。阐明各岩土体的工程地质特征。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.7.2通过收集、调查或采样测试，阐明各岩土体工程地质特征与物理力学性质，结合工程建设的特点",
+        "level": 1,
+        "summary": "5.7.2通过收集、调查或采样测试，阐明各岩土体工程地质特征与物理力学性质，结合工程建设的特点",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.8水文地质条件",
+        "level": 1,
+        "summary": "5.8水文地质条件",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.8.1调查评估区含水层的分布、类型、富水性、透水性，隔水层的岩性、厚度和分布。",
+        "level": 1,
+        "summary": "5.8.1调查评估区含水层的分布、类型、富水性、透水性，隔水层的岩性、厚度和分布。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.8.2调查地下水类型及水位、水量、水质、水温等动态特征。",
+        "level": 1,
+        "summary": "5.8.2调查地下水类型及水位、水量、水质、水温等动态特征。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.8.3分析地下水对评估区岩土体稳定性影响及与地质灾害的关系。",
+        "level": 1,
+        "summary": "5.8.3分析地下水对评估区岩土体稳定性影响及与地质灾害的关系。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.9特殊工程地质问题",
+        "level": 1,
+        "summary": "5.9特殊工程地质问题",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.9.1对特殊工程地质问题不作为地质灾害评估内容，应在工程地质条件中进行论述，分析在工程建",
+        "level": 1,
+        "summary": "5.9.1对特殊工程地质问题不作为地质灾害评估内容，应在工程地质条件中进行论述，分析在工程建",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.9.3对评估区影响大时，应在评估报告中建议开展专项评价。",
+        "level": 1,
+        "summary": "5.9.3对评估区影响大时，应在评估报告中建议开展专项评价。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.10人类工程活动对地质环境的影响",
+        "level": 1,
+        "summary": "5.10人类工程活动对地质环境的影响",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.10.1调查评估区人类工程活动的位置、类型、强度、规模及对地质环境条件的影响。",
+        "level": 1,
+        "summary": "5.10.1调查评估区人类工程活动的位置、类型、强度、规模及对地质环境条件的影响。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.10.2调查评估区人类工程活动引发地质灾害的可能性。",
+        "level": 1,
+        "summary": "5.10.2调查评估区人类工程活动引发地质灾害的可能性。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 18,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.10.3分析评估区人类工程活动对建设工程的影响。",
+        "level": 1,
+        "summary": "5.10.3分析评估区人类工程活动对建设工程的影响。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6地质灾害调查",
+        "level": 1,
+        "summary": "6地质灾害调查",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1一般规定",
+        "level": 1,
+        "summary": "6.1一般规定",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1.2调查评估区地质灾害类型、形成条件、分布特征、规模、结构、发育程度、危害程度和诱发因素。",
+        "level": 1,
+        "summary": "6.1.2调查评估区地质灾害类型、形成条件、分布特征、规模、结构、发育程度、危害程度和诱发因素。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1.3收集和调查评估区地质灾害防治工程的类型、效果和经验。",
+        "level": 1,
+        "summary": "6.1.3收集和调查评估区地质灾害防治工程的类型、效果和经验。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1.4调查时应现场填写地质灾害调查表，见附录B的表B.1。",
+        "level": 1,
+        "summary": "6.1.4调查时应现场填写地质灾害调查表，见附录B的表B.1。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2滑坡",
+        "level": 1,
+        "summary": "6.2滑坡",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2.1调查滑坡体的影响范围、分析确定滑动面的空间分布特征，初步估算滑坡体体积。",
+        "level": 1,
+        "summary": "6.2.1调查滑坡体的影响范围、分析确定滑动面的空间分布特征，初步估算滑坡体体积。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2.2根据评估区地层出露和分布判断滑坡体结构组合特征。",
+        "level": 1,
+        "summary": "6.2.2根据评估区地层出露和分布判断滑坡体结构组合特征。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2.3调查滑坡前缘挤压变形、地鼓、水体、湿地分布及变迁情况，分析判断剪出口埋深和位置。",
+        "level": 1,
+        "summary": "6.2.3调查滑坡前缘挤压变形、地鼓、水体、湿地分布及变迁情况，分析判断剪出口埋深和位置。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2.4调查滑坡后缘拉张裂缝带宽度和后期充填现状、滑坡体两侧岩土体错裂位移情况，分析判断滑",
+        "level": 1,
+        "summary": "6.2.4调查滑坡后缘拉张裂缝带宽度和后期充填现状、滑坡体两侧岩土体错裂位移情况，分析判断滑",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2.5调查滑坡体前部、中部、后部裂缝空间分布特征、力学属性、密度，分析确定滑坡的抗滑段、主滑",
+        "level": 1,
+        "summary": "6.2.5调查滑坡体前部、中部、后部裂缝空间分布特征、力学属性、密度，分析确定滑坡的抗滑段、主滑",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2.6调查滑坡灾情和险情，确定现状条件下的危害程度。",
+        "level": 1,
+        "summary": "6.2.6调查滑坡灾情和险情，确定现状条件下的危害程度。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2.7根据滑坡的发育程度和危害程度，结合评估区地质环境条件，分析滑坡的成因，确定滑坡的诱发",
+        "level": 1,
+        "summary": "6.2.7根据滑坡的发育程度和危害程度，结合评估区地质环境条件，分析滑坡的成因，确定滑坡的诱发",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2.8根据调查、勘查、测试或经验值初步确定岩土体物理力学参数，初步分析滑坡的稳定性。",
+        "level": 1,
+        "summary": "6.2.8根据调查、勘查、测试或经验值初步确定岩土体物理力学参数，初步分析滑坡的稳定性。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3崩塌",
+        "level": 1,
+        "summary": "6.3崩塌",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.1调查崩塌体的影响和分布范围，确定主控结构面延展贯穿和分布高度，估算崩塌体体积。",
+        "level": 1,
+        "summary": "6.3.1调查崩塌体的影响和分布范围，确定主控结构面延展贯穿和分布高度，估算崩塌体体积。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.2根据评估区地层出露和分布确定崩塌体结构组合特征。",
+        "level": 1,
+        "summary": "6.3.2根据评估区地层出露和分布确定崩塌体结构组合特征。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.3根据调查、测试或经验值确定岩土体比重，估算崩塌体总重度。",
+        "level": 1,
+        "summary": "6.3.3根据调查、测试或经验值确定岩土体比重，估算崩塌体总重度。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.4调查崩塌体坡面产状和各剖面岩土体形态变化特征。",
+        "level": 1,
+        "summary": "6.3.4调查崩塌体坡面产状和各剖面岩土体形态变化特征。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.5调查崩塌体上方裂缝开裂、自然或人为充填、灌木杂草生长、降水或地表水下渗等；调查崩塌体",
+        "level": 1,
+        "summary": "6.3.5调查崩塌体上方裂缝开裂、自然或人为充填、灌木杂草生长、降水或地表水下渗等；调查崩塌体",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.6调查崩塌的灾情和险情，确定现状条件下的危害程度。",
+        "level": 1,
+        "summary": "6.3.6调查崩塌的灾情和险情，确定现状条件下的危害程度。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.7根据崩塌的发育程度和危害程度，结合评估区地质环境条件，分析崩塌成因，确定崩塌的诱发",
+        "level": 1,
+        "summary": "6.3.7根据崩塌的发育程度和危害程度，结合评估区地质环境条件，分析崩塌成因，确定崩塌的诱发",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.8根据崩塌体的规模、掉块和崩塌方式、诱发因素，分析崩塌体的崩落方向和影响范围。",
+        "level": 1,
+        "summary": "6.3.8根据崩塌体的规模、掉块和崩塌方式、诱发因素，分析崩塌体的崩落方向和影响范围。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4泥石流",
+        "level": 1,
+        "summary": "6.4泥石流",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4.1调查范围应包括评估区所在的河、沟以上至地表分水岭及泥石流影响地段。",
+        "level": 1,
+        "summary": "6.4.1调查范围应包括评估区所在的河、沟以上至地表分水岭及泥石流影响地段。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4.2调查泥石流的汇水面积、纵坡比、岩土体组合及植被发育特征。",
+        "level": 1,
+        "summary": "6.4.2调查泥石流的汇水面积、纵坡比、岩土体组合及植被发育特征。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4.3调查泥石流河、沟汇水范围内岩土体风化剥落、滑坡、崩塌对河、沟的堵塞程度。",
+        "level": 1,
+        "summary": "6.4.3调查泥石流河、沟汇水范围内岩土体风化剥落、滑坡、崩塌对河、沟的堵塞程度。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4.4收集评估区气象资料，分析多年平均降水量、最大降水量、最小降水量、小时降水强度等与泥石",
+        "level": 1,
+        "summary": "6.4.4收集评估区气象资料，分析多年平均降水量、最大降水量、最小降水量、小时降水强度等与泥石",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4.5收集泥石流区气象水文条件，分析水源类型、多年平均流量、最大洪峰流量、最小流量、积水与泥",
+        "level": 1,
+        "summary": "6.4.5收集泥石流区气象水文条件，分析水源类型、多年平均流量、最大洪峰流量、最小流量、积水与泥",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 19,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.4.6调查泥石流的发生时间、频率、规模、泥位、形成过程、延续时间、流体性质、降水与河水条件、已",
+        "level": 1,
+        "summary": "6.4.6调查泥石流的发生时间、频率、规模、泥位、形成过程、延续时间、流体性质、降水与河水条件、已",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.5岩溶塌陷",
+        "level": 1,
+        "summary": "6.5岩溶塌陷",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.5.1调查评估区可溶岩分布范围、岩溶发育程度和空间位置、上覆松散层厚度与岩性特征。",
+        "level": 1,
+        "summary": "6.5.1调查评估区可溶岩分布范围、岩溶发育程度和空间位置、上覆松散层厚度与岩性特征。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.5.2调查地表水与地下水的水力联系及其动态变化、地下水开采（疏排)情况，分析与岩溶塌陷的",
+        "level": 1,
+        "summary": "6.5.2调查地表水与地下水的水力联系及其动态变化、地下水开采（疏排)情况，分析与岩溶塌陷的",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.5.4根据岩溶塌陷发生的时间规律，结合地质环境条件分析岩溶塌陷成因，确定岩溶塌陷的诱发",
+        "level": 1,
+        "summary": "6.5.4根据岩溶塌陷发生的时间规律，结合地质环境条件分析岩溶塌陷成因，确定岩溶塌陷的诱发",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.6采空塌陷",
+        "level": 1,
+        "summary": "6.6采空塌陷",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.6.1调查矿山开采历史与现状、规划设计，调查采掘工作面的布置、采深、采厚、开采方式、开采强度、",
+        "level": 1,
+        "summary": "6.6.1调查矿山开采历史与现状、规划设计，调查采掘工作面的布置、采深、采厚、开采方式、开采强度、",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.6.2调查矿层的种类、分布、层数、单层厚度和总厚度、埋藏深度。",
+        "level": 1,
+        "summary": "6.6.2调查矿层的种类、分布、层数、单层厚度和总厚度、埋藏深度。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.6.3调查开采层顶底板和上覆松散层岩性、厚度及工程地质特征。",
+        "level": 1,
+        "summary": "6.6.3调查开采层顶底板和上覆松散层岩性、厚度及工程地质特征。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.6.5调查采空区的总面积、空间展布、冒落、积水、抽排水情况。",
+        "level": 1,
+        "summary": "6.6.5调查采空区的总面积、空间展布、冒落、积水、抽排水情况。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.6.8根据地面塌陷形成过程和特点，分析地面塌陷所处阶段和发展趋势。",
+        "level": 1,
+        "summary": "6.6.8根据地面塌陷形成过程和特点，分析地面塌陷所处阶段和发展趋势。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.7地裂缝",
+        "level": 1,
+        "summary": "6.7地裂缝",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.7.1调查地裂缝所处的地质构造位置和地震区划烈度，分析地裂缝与地质构造和地震活动的关系。",
+        "level": 1,
+        "summary": "6.7.1调查地裂缝所处的地质构造位置和地震区划烈度，分析地裂缝与地质构造和地震活动的关系。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.7.2调查地层的沉积类型、地貌特征、地层厚度和岩性特征。",
+        "level": 1,
+        "summary": "6.7.2调查地层的沉积类型、地貌特征、地层厚度和岩性特征。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.7.3调查地裂缝发育区周边松散层孔隙水开采强度和降落漏斗的分布范围，确定地裂缝与降落漏斗",
+        "level": 1,
+        "summary": "6.7.3调查地裂缝发育区周边松散层孔隙水开采强度和降落漏斗的分布范围，确定地裂缝与降落漏斗",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.7.4调查地裂缝宽度、长度、深度、产状和密度，分析确定地裂缝发育程度。",
+        "level": 1,
+        "summary": "6.7.4调查地裂缝宽度、长度、深度、产状和密度，分析确定地裂缝发育程度。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.7.5调查地裂缝对地面的破坏特征、影响范围、已造成和潜在的危害，确定地裂缝发育程度和危害",
+        "level": 1,
+        "summary": "6.7.5调查地裂缝对地面的破坏特征、影响范围、已造成和潜在的危害，确定地裂缝发育程度和危害",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.7.6搜集和调查地裂缝出现的时间、历史出现的时间间隔，分析地裂缝的发展趋势和活跃程度。",
+        "level": 1,
+        "summary": "6.7.6搜集和调查地裂缝出现的时间、历史出现的时间间隔，分析地裂缝的发展趋势和活跃程度。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8地面沉降",
+        "level": 1,
+        "summary": "6.8地面沉降",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8.1调查地面沉降所处的地形地貌和地质构造位置。",
+        "level": 1,
+        "summary": "6.8.1调查地面沉降所处的地形地貌和地质构造位置。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8.2调查松散层沉积类型、地貌特征、地层厚度和岩性特征。",
+        "level": 1,
+        "summary": "6.8.2调查松散层沉积类型、地貌特征、地层厚度和岩性特征。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8.3调查压缩层的厚度、岩性特征、埋藏深度和分布条件。",
+        "level": 1,
+        "summary": "6.8.3调查压缩层的厚度、岩性特征、埋藏深度和分布条件。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8.4调查松散层水文地质条件，确定含水层厚度、岩性特征、埋藏深度和分布条件。",
+        "level": 1,
+        "summary": "6.8.4调查松散层水文地质条件，确定含水层厚度、岩性特征、埋藏深度和分布条件。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 20,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8.5收集地下水开采历史、开采量、地下水位动态，绘制地下水位等值线图。",
+        "level": 1,
+        "summary": "6.8.5收集地下水开采历史、开采量、地下水位动态，绘制地下水位等值线图。",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8.6收集地面沉降观测、构筑物变形破坏等资料，绘制地面沉降等值线图。结合地质环境条件，确定",
+        "level": 1,
+        "summary": "6.8.6收集地面沉降观测、构筑物变形破坏等资料，绘制地面沉降等值线图。结合地质环境条件，确定",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.8.7分析地面沉降与地下水开采强度的关系，确定地面沉降的成因和诱发因素。",
+        "level": 1,
+        "summary": "6.8.7分析地面沉降与地下水开采强度的关系，确定地面沉降的成因和诱发因素。",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9不稳定斜坡",
+        "level": 1,
+        "summary": "6.9不稳定斜坡",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9.1调查评估区内自然斜坡或人工边坡分布范围和规模。",
+        "level": 1,
+        "summary": "6.9.1调查评估区内自然斜坡或人工边坡分布范围和规模。",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9.2调查斜坡坡度、坡向、地层倾向、结构面与斜坡坡向的组合关系。",
+        "level": 1,
+        "summary": "6.9.2调查斜坡坡度、坡向、地层倾向、结构面与斜坡坡向的组合关系。",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9.3调查坡体地层分布、厚度、岩性特征、风化层或松散层厚度。",
+        "level": 1,
+        "summary": "6.9.3调查坡体地层分布、厚度、岩性特征、风化层或松散层厚度。",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9.4调查坡体含水层与隔水层分布、出水或渗水点位置、地下水对岩土体的软化程度。",
+        "level": 1,
+        "summary": "6.9.4调查坡体含水层与隔水层分布、出水或渗水点位置、地下水对岩土体的软化程度。",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9.5调查坡体上方裂缝发育程度、坡面掉块流土现象、坡脚挤压变形特征、潜在的危害，确定斜坡的",
+        "level": 1,
+        "summary": "6.9.5调查坡体上方裂缝发育程度、坡面掉块流土现象、坡脚挤压变形特征、潜在的危害，确定斜坡的",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9.6根据坡体及周边人类工程活动、河岸侵蚀、降水对坡体的影响程度等，确定不稳定斜坡变形的诱",
+        "level": 1,
+        "summary": "6.9.6根据坡体及周边人类工程活动、河岸侵蚀、降水对坡体的影响程度等，确定不稳定斜坡变形的诱",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.9.7有下列情况之一者，应确定为不稳定斜坡：",
+        "level": 1,
+        "summary": "6.9.7有下列情况之一者，应确定为不稳定斜坡：",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7地质灾害危险性现状评估",
+        "level": 1,
+        "summary": "7地质灾害危险性现状评估",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1一般规定",
+        "level": 1,
+        "summary": "7.1一般规定",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1.1在地质灾害调查的基础上，应对滑坡、崩塌、泥石流、岩溶塌陷、采空塌陷、地裂缝、地面沉降、不",
+        "level": 1,
+        "summary": "7.1.1在地质灾害调查的基础上，应对滑坡、崩塌、泥石流、岩溶塌陷、采空塌陷、地裂缝、地面沉降、不",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1.2根据地质灾害体的发育程度、危害程度和诱发因素，结合地质环境条件，进行地质灾害危险性现",
+        "level": 1,
+        "summary": "7.1.2根据地质灾害体的发育程度、危害程度和诱发因素，结合地质环境条件，进行地质灾害危险性现",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2滑坡",
+        "level": 1,
+        "summary": "7.2滑坡",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2.2根据滑坡的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行滑坡地质灾害危",
+        "level": 1,
+        "summary": "7.2.2根据滑坡的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行滑坡地质灾害危",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3崩塌",
+        "level": 1,
+        "summary": "7.3崩塌",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.1根据崩塌的调查资料，按表6确定崩塌的发育程度；按表15确定崩塌的危害程度；按表16确定",
+        "level": 1,
+        "summary": "7.3.1根据崩塌的调查资料，按表6确定崩塌的发育程度；按表15确定崩塌的危害程度；按表16确定",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 21,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.2根据崩塌的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行崩塌地质灾害危",
+        "level": 1,
+        "summary": "7.3.2根据崩塌的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行崩塌地质灾害危",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.4泥石流",
+        "level": 1,
+        "summary": "7.4泥石流",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.4.1根据泥石流的调查资料，按表7、表8和表9确定泥石流的发育程度；按表15确定泥石流的危害",
+        "level": 1,
+        "summary": "7.4.1根据泥石流的调查资料，按表7、表8和表9确定泥石流的发育程度；按表15确定泥石流的危害",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.4.2根据泥石流的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行泥石流地质灾",
+        "level": 1,
+        "summary": "7.4.2根据泥石流的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行泥石流地质灾",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.5岩溶塌陷",
+        "level": 1,
+        "summary": "7.5岩溶塌陷",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.5.1根据岩溶塌陷的调查资料，按表10确定岩溶塌陷的发育程度；按表15确定岩溶塌陷的危害程",
+        "level": 1,
+        "summary": "7.5.1根据岩溶塌陷的调查资料，按表10确定岩溶塌陷的发育程度；按表15确定岩溶塌陷的危害程",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.5.2根据岩溶塌陷的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行岩溶塌陷地",
+        "level": 1,
+        "summary": "7.5.2根据岩溶塌陷的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行岩溶塌陷地",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.6采空塌陷",
+        "level": 1,
+        "summary": "7.6采空塌陷",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.6.1根据采空塌陷的调查资料，按表11确定采空塌陷的发育程度；按表15确定采空塌陷的危害程",
+        "level": 1,
+        "summary": "7.6.1根据采空塌陷的调查资料，按表11确定采空塌陷的发育程度；按表15确定采空塌陷的危害程",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.7地裂缝",
+        "level": 1,
+        "summary": "7.7地裂缝",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.7.1根据地裂缝的调查资料，按表12确定地裂缝的发育程度；按表15确定地裂缝的危害程度；按表",
+        "level": 1,
+        "summary": "7.7.1根据地裂缝的调查资料，按表12确定地裂缝的发育程度；按表15确定地裂缝的危害程度；按表",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "16",
+        "structure": "16",
+        "title": "16确定地裂缝的诱发因素。",
+        "level": 1,
+        "summary": "16确定地裂缝的诱发因素。",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.7.2根据地裂缝的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行地裂缝地质灾",
+        "level": 1,
+        "summary": "7.7.2根据地裂缝的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行地裂缝地质灾",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.8地面沉降",
+        "level": 1,
+        "summary": "7.8地面沉降",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.8.1根据地面沉降的调查资料，按表13确定地面沉降的发育程度；按表15确定地面沉降的危害程",
+        "level": 1,
+        "summary": "7.8.1根据地面沉降的调查资料，按表13确定地面沉降的发育程度；按表15确定地面沉降的危害程",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.9不稳定斜坡",
+        "level": 1,
+        "summary": "7.9不稳定斜坡",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.9.1根据不稳定斜坡的调查资料，按表14确定不稳定斜坡的发育程度；按表15确定不稳定斜坡的危",
+        "level": 1,
+        "summary": "7.9.1根据不稳定斜坡的调查资料，按表14确定不稳定斜坡的发育程度；按表15确定不稳定斜坡的危",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.9.2根据不稳定斜坡的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行不稳定斜",
+        "level": 1,
+        "summary": "7.9.2根据不稳定斜坡的发育程度、危害程度和诱发因素，结合地质环境条件，按表17进行不稳定斜",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8工程建设中、建成后引发地质灾害危险性预测评估",
+        "level": 1,
+        "summary": "8工程建设中、建成后引发地质灾害危险性预测评估",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1一般规定",
+        "level": 1,
+        "summary": "8.1一般规定",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1.1应在现状评估的基础上，结合工程建设类型和工程建设特点进行地质灾害危险性预测评估。",
+        "level": 1,
+        "summary": "8.1.1应在现状评估的基础上，结合工程建设类型和工程建设特点进行地质灾害危险性预测评估。",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "17",
+        "level": 1,
+        "summary": "17",
+        "page_start": 22,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1.2工程建设中至建成后的期间包括自征地到建设工程峻工验收，受灾对象为施工人员、设备和",
+        "level": 1,
+        "summary": "8.1.2工程建设中至建成后的期间包括自征地到建设工程峻工验收，受灾对象为施工人员、设备和",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.1.3应对工程建设中、建成后引发地质灾害危险性进行预测评估。",
+        "level": 1,
+        "summary": "8.1.3应对工程建设中、建成后引发地质灾害危险性进行预测评估。",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2滑坡",
+        "level": 1,
+        "summary": "8.2滑坡",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2.1",
+        "level": 1,
+        "summary": "8.2.1",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2.2",
+        "level": 1,
+        "summary": "8.2.2",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2.3根据滑坡的发育程度、危害程度和诱发因素，结合现状评估，按表18进行工程建设中、建成后引",
+        "level": 1,
+        "summary": "8.2.3根据滑坡的发育程度、危害程度和诱发因素，结合现状评估，按表18进行工程建设中、建成后引",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3崩塌",
+        "level": 1,
+        "summary": "8.3崩塌",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3.1确定工程建设与崩塌体的位置关系，分析工程建设中、建成后引发滑坡的可能性。",
+        "level": 1,
+        "summary": "8.3.1确定工程建设与崩塌体的位置关系，分析工程建设中、建成后引发滑坡的可能性。",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3.2按表6确定崩塌体的发育程度，按表15确定崩塌的危害程度，按表16确定崩塌的诱发因素。",
+        "level": 1,
+        "summary": "8.3.2按表6确定崩塌体的发育程度，按表15确定崩塌的危害程度，按表16确定崩塌的诱发因素。",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3.3根据崩塌的发育程度、危害程度和诱发因素，结合现状评估，按表19进行工程建设中、建成后引",
+        "level": 1,
+        "summary": "8.3.3根据崩塌的发育程度、危害程度和诱发因素，结合现状评估，按表19进行工程建设中、建成后引",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "18",
+        "level": 1,
+        "summary": "18",
+        "page_start": 23,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.4泥石流",
+        "level": 1,
+        "summary": "8.4泥石流",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.4.1确定工程建设与泥石流的位置关系，分析工程建设中、建成后引发泥石流的可能性。",
+        "level": 1,
+        "summary": "8.4.1确定工程建设与泥石流的位置关系，分析工程建设中、建成后引发泥石流的可能性。",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.4.2按表7、表8和表9确定泥石流的发育程度，按表15确定泥石流的危害程度，按表16确定泥石",
+        "level": 1,
+        "summary": "8.4.2按表7、表8和表9确定泥石流的发育程度，按表15确定泥石流的危害程度，按表16确定泥石",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.5岩溶塌陷",
+        "level": 1,
+        "summary": "8.5岩溶塌陷",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.5.1确定工程建设与岩溶塌陷的位置关系，分析工程建设中、建成后引发岩溶塌陷的可能性。",
+        "level": 1,
+        "summary": "8.5.1确定工程建设与岩溶塌陷的位置关系，分析工程建设中、建成后引发岩溶塌陷的可能性。",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.5.2按表10确定岩溶塌陷的发育程度，按表15确定岩溶塌陷的危害程度，按表16确定岩溶塌陷的",
+        "level": 1,
+        "summary": "8.5.2按表10确定岩溶塌陷的发育程度，按表15确定岩溶塌陷的危害程度，按表16确定岩溶塌陷的",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.5.3根据岩溶塌陷的发育程度、危害程度和诱发因素，结合现状评估，按表21进行工程建设中、建成",
+        "level": 1,
+        "summary": "8.5.3根据岩溶塌陷的发育程度、危害程度和诱发因素，结合现状评估，按表21进行工程建设中、建成",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "19",
+        "level": 1,
+        "summary": "19",
+        "page_start": 24,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.6采空塌陷",
+        "level": 1,
+        "summary": "8.6采空塌陷",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.6.1确定工程建设与采空塌陷的位置关系，分析工程建设中、建成后引发采空塌陷的可能性。",
+        "level": 1,
+        "summary": "8.6.1确定工程建设与采空塌陷的位置关系，分析工程建设中、建成后引发采空塌陷的可能性。",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.6.2按表11确定采空塌陷的发育程度，按表15确定采空塌陷的危害程度，按表16确定采空塌陷的",
+        "level": 1,
+        "summary": "8.6.2按表11确定采空塌陷的发育程度，按表15确定采空塌陷的危害程度，按表16确定采空塌陷的",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.6.3根据采空塌陷的发育程度、危害程度和诱发因素，结合现状评估，按表22进行工程建设中、建成",
+        "level": 1,
+        "summary": "8.6.3根据采空塌陷的发育程度、危害程度和诱发因素，结合现状评估，按表22进行工程建设中、建成",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.7地裂缝",
+        "level": 1,
+        "summary": "8.7地裂缝",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.7.1确定工程建设与地裂缝的位置关系，分析工程建设中、建成后引发地裂缝的可能性。",
+        "level": 1,
+        "summary": "8.7.1确定工程建设与地裂缝的位置关系，分析工程建设中、建成后引发地裂缝的可能性。",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 25,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.7.2按表12确定地裂缝的发育程度，按表15确定地裂缝的危害程度，按表16确定地裂缝的诱发",
+        "level": 1,
+        "summary": "8.7.2按表12确定地裂缝的发育程度，按表15确定地裂缝的危害程度，按表16确定地裂缝的诱发",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.7.3根据地裂缝的发育程度、危害程度和诱发因素，结合现状评估，按表23进行工程建设中、建成后",
+        "level": 1,
+        "summary": "8.7.3根据地裂缝的发育程度、危害程度和诱发因素，结合现状评估，按表23进行工程建设中、建成后",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.8地面沉降",
+        "level": 1,
+        "summary": "8.8地面沉降",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.8.1确定工程建设与地面沉降的位置关系，分析工程建设中、建成后引发地面沉降的可能性。",
+        "level": 1,
+        "summary": "8.8.1确定工程建设与地面沉降的位置关系，分析工程建设中、建成后引发地面沉降的可能性。",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.8.2按表13确定地面沉降的发育程度，按表15确定地面沉降的危害程度，按表16确定地面沉降的",
+        "level": 1,
+        "summary": "8.8.2按表13确定地面沉降的发育程度，按表15确定地面沉降的危害程度，按表16确定地面沉降的",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.8.3根据地面沉降的发育程度、危害程度和诱发因素，结合现状评估，按表24进行工程建设中、建成",
+        "level": 1,
+        "summary": "8.8.3根据地面沉降的发育程度、危害程度和诱发因素，结合现状评估，按表24进行工程建设中、建成",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "21",
+        "level": 1,
+        "summary": "21",
+        "page_start": 26,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.9不稳定斜坡",
+        "level": 1,
+        "summary": "8.9不稳定斜坡",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.9.1",
+        "level": 1,
+        "summary": "8.9.1",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.9.2按表14和表15确定不稳定斜坡的发育程度，按表15确定不稳定斜坡的危害程度，按表16确定",
+        "level": 1,
+        "summary": "8.9.2按表14和表15确定不稳定斜坡的发育程度，按表15确定不稳定斜坡的危害程度，按表16确定",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.9.3根据不稳定斜坡的发育程度、危害程度和诱发因素，结合现状评估，按表25进行工程建设中、建",
+        "level": 1,
+        "summary": "8.9.3根据不稳定斜坡的发育程度、危害程度和诱发因素，结合现状评估，按表25进行工程建设中、建",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~20",
+        "level": 1,
+        "summary": "10~20",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~15",
+        "level": 1,
+        "summary": "10~15",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15~ 20",
+        "level": 1,
+        "summary": "15~ 20",
+        "page_start": 27,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "22",
+        "level": 1,
+        "summary": "22",
+        "page_start": 27,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10~20",
+        "level": 1,
+        "summary": "10~20",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15~30",
+        "level": 1,
+        "summary": "15~30",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15~25",
+        "level": 1,
+        "summary": "15~25",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20~40",
+        "level": 1,
+        "summary": "20~40",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9建设工程遭受地质灾害危险性预测评估",
+        "level": 1,
+        "summary": "9建设工程遭受地质灾害危险性预测评估",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.1一般规定",
+        "level": 1,
+        "summary": "9.1一般规定",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.1.1",
+        "level": 1,
+        "summary": "9.1.1",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.1.3",
+        "level": 1,
+        "summary": "9.1.3",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.1.4应对建设工程和规划区遭受地质灾害的危险性进行预测评估。",
+        "level": 1,
+        "summary": "9.1.4应对建设工程和规划区遭受地质灾害的危险性进行预测评估。",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.2工业与民用建筑工程",
+        "level": 1,
+        "summary": "9.2工业与民用建筑工程",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.2.1",
+        "level": 1,
+        "summary": "9.2.1",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.2.2",
+        "level": 1,
+        "summary": "9.2.2",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "23",
+        "level": 1,
+        "summary": "23",
+        "page_start": 28,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3道路交通工程",
+        "level": 1,
+        "summary": "9.3道路交通工程",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3.2隧道进出口工程遭受地质灾害的危险性预测评估按表27进行。",
+        "level": 1,
+        "summary": "9.3.2隧道进出口工程遭受地质灾害的危险性预测评估按表27进行。",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3.3",
+        "level": 1,
+        "summary": "9.3.3",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3.4",
+        "level": 1,
+        "summary": "9.3.4",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3.5",
+        "level": 1,
+        "summary": "9.3.5",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.3.6",
+        "level": 1,
+        "summary": "9.3.6",
+        "page_start": 29,
+        "page_end": 28,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "24",
+        "level": 1,
+        "summary": "24",
+        "page_start": 29,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.4油气管道工程",
+        "level": 1,
+        "summary": "9.4油气管道工程",
+        "page_start": 30,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.4.1油气管道工程主要包括输油气管道、阀室场站和储油储气库等。",
+        "level": 1,
+        "summary": "9.4.1油气管道工程主要包括输油气管道、阀室场站和储油储气库等。",
+        "page_start": 30,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.4.2输油气管道工程遭受地质灾害危险性预测评估按表30进行。",
+        "level": 1,
+        "summary": "9.4.2输油气管道工程遭受地质灾害危险性预测评估按表30进行。",
+        "page_start": 30,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.4.3阀室场站和储油气库等工程遭受地质灾害危险性预测评估按表31进行。",
+        "level": 1,
+        "summary": "9.4.3阀室场站和储油气库等工程遭受地质灾害危险性预测评估按表31进行。",
+        "page_start": 30,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "25",
+        "level": 1,
+        "summary": "25",
+        "page_start": 30,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.5水利水电工程",
+        "level": 1,
+        "summary": "9.5水利水电工程",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.5.1",
+        "level": 1,
+        "summary": "9.5.1",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.5.2",
+        "level": 1,
+        "summary": "9.5.2",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.5.3",
+        "level": 1,
+        "summary": "9.5.3",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.5.4",
+        "level": 1,
+        "summary": "9.5.4",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.5.5",
+        "level": 1,
+        "summary": "9.5.5",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.5.6",
+        "level": 1,
+        "summary": "9.5.6",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "26",
+        "level": 1,
+        "summary": "26",
+        "page_start": 31,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.6港口码头工程",
+        "level": 1,
+        "summary": "9.6港口码头工程",
+        "page_start": 32,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.6.1",
+        "level": 1,
+        "summary": "9.6.1",
+        "page_start": 32,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.6.2",
+        "level": 1,
+        "summary": "9.6.2",
+        "page_start": 32,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.6.3",
+        "level": 1,
+        "summary": "9.6.3",
+        "page_start": 32,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.6.4",
+        "level": 1,
+        "summary": "9.6.4",
+        "page_start": 32,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "27",
+        "level": 1,
+        "summary": "27",
+        "page_start": 32,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.7城市总体规划、村庄和集镇规划区",
+        "level": 1,
+        "summary": "9.7城市总体规划、村庄和集镇规划区",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10地质灾害危险性综合评估及建设用地适宜性评价",
+        "level": 1,
+        "summary": "10地质灾害危险性综合评估及建设用地适宜性评价",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1一般规定",
+        "level": 1,
+        "summary": "10.1一般规定",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1.1根据地质灾害危险性现状评估和预测评估结果，充分考虑评估区地质环境条件的差异和潜在",
+        "level": 1,
+        "summary": "10.1.1根据地质灾害危险性现状评估和预测评估结果，充分考虑评估区地质环境条件的差异和潜在",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1.2根据“区内相似，区际相异”的原则，采用定性、半定量分析法，进行评估区地质灾害危险性等级",
+        "level": 1,
+        "summary": "10.1.2根据“区内相似，区际相异”的原则，采用定性、半定量分析法，进行评估区地质灾害危险性等级",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.1.3根据地质灾害危险性、防治难度和防治效益，对评估区建设场地的适宜性做出评估，提出防治",
+        "level": 1,
+        "summary": "10.1.3根据地质灾害危险性、防治难度和防治效益，对评估区建设场地的适宜性做出评估，提出防治",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2地质灾害危险性综合评估",
+        "level": 1,
+        "summary": "10.2地质灾害危险性综合评估",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2.1地质灾害危险性综合评估，危险性等级划分为危险性大、危险性中等和危险性小三级。",
+        "level": 1,
+        "summary": "10.2.1地质灾害危险性综合评估，危险性等级划分为危险性大、危险性中等和危险性小三级。",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "28",
+        "level": 1,
+        "summary": "28",
+        "page_start": 33,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.2.2地质灾害危险性综合评估，应根据各区（段)存在的和可能引发的灾种多少、规模、发育程度、危",
+        "level": 1,
+        "summary": "10.2.2地质灾害危险性综合评估，应根据各区（段)存在的和可能引发的灾种多少、规模、发育程度、危",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.3建设用地适宜性评价",
+        "level": 1,
+        "summary": "10.3建设用地适宜性评价",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.3.1建设用地适宜性由地质环境条件复杂程度、工程建设引发和建设工程遭受地质灾害的危险性、",
+        "level": 1,
+        "summary": "10.3.1建设用地适宜性由地质环境条件复杂程度、工程建设引发和建设工程遭受地质灾害的危险性、",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.3.2建设用地适宜性分为适宜、基本适宜、适宜性差三个等级，见表37。",
+        "level": 1,
+        "summary": "10.3.2建设用地适宜性分为适宜、基本适宜、适宜性差三个等级，见表37。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.4地质灾害防治措施建议",
+        "level": 1,
+        "summary": "10.4地质灾害防治措施建议",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.4.1地质灾害防治措施建议包括工业与民用建筑、道路交通、油气管道、水利水电、港口码头等建设",
+        "level": 1,
+        "summary": "10.4.1地质灾害防治措施建议包括工业与民用建筑、道路交通、油气管道、水利水电、港口码头等建设",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.4.2地质灾害防治措施建议宜按附录C的表C.1进行。",
+        "level": 1,
+        "summary": "10.4.2地质灾害防治措施建议宜按附录C的表C.1进行。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10.4.3地质灾害防治监测预警措施建议宜结合国家普适性监测预警仪器推广规划编制。",
+        "level": 1,
+        "summary": "10.4.3地质灾害防治监测预警措施建议宜结合国家普适性监测预警仪器推广规划编制。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11成果提交",
+        "level": 1,
+        "summary": "11成果提交",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.1一般规定",
+        "level": 1,
+        "summary": "11.1一般规定",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.1.1地质灾害危险性评估成果包括：报告、附图和附件。",
+        "level": 1,
+        "summary": "11.1.1地质灾害危险性评估成果包括：报告、附图和附件。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.1.2报告应结合建设工程特点编写，文字简明扼要、相互连贯、重点突出、论据充分、措施有效可行、",
+        "level": 1,
+        "summary": "11.1.2报告应结合建设工程特点编写，文字简明扼要、相互连贯、重点突出、论据充分、措施有效可行、",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.1.3附图应根据有关图式图例绘制，图面布置合理、图层规范清晰、便于使用单位阅读。",
+        "level": 1,
+        "summary": "11.1.3附图应根据有关图式图例绘制，图面布置合理、图层规范清晰、便于使用单位阅读。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.1.4附件应真实可靠、选点典型、数值有据、内容丰富、清晰美观。",
+        "level": 1,
+        "summary": "11.1.4附件应真实可靠、选点典型、数值有据、内容丰富、清晰美观。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.2报告",
+        "level": 1,
+        "summary": "11.2报告",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.2.1报告应在调查和综合分析研究的基础上编写。",
+        "level": 1,
+        "summary": "11.2.1报告应在调查和综合分析研究的基础上编写。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.2.2评估报告编制章节应按附录D的D.1进行。",
+        "level": 1,
+        "summary": "11.2.2评估报告编制章节应按附录D的D.1进行。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.3附图",
+        "level": 1,
+        "summary": "11.3附图",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.3.1图件主要包括地质灾害分布图、地质灾害危险性综合分区评估图，以及其他需要的专项图件。",
+        "level": 1,
+        "summary": "11.3.1图件主要包括地质灾害分布图、地质灾害危险性综合分区评估图，以及其他需要的专项图件。",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.3.2图件比例尺以能便于阅读，并考虑委托单位使用方便为宜。一般线型工程1：10000～",
+        "level": 1,
+        "summary": "11.3.2图件比例尺以能便于阅读，并考虑委托单位使用方便为宜。一般线型工程1：10000～",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "29",
+        "level": 1,
+        "summary": "29",
+        "page_start": 34,
+        "page_end": 34,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.3.3图件编制应按D.2进行。",
+        "level": 1,
+        "summary": "11.3.3图件编制应按D.2进行。",
+        "page_start": 35,
+        "page_end": 34,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11.4附件",
+        "level": 1,
+        "summary": "11.4附件",
+        "page_start": 35,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "31",
+        "level": 1,
+        "summary": "31",
+        "page_start": 36,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "32",
+        "level": 1,
+        "summary": "32",
+        "page_start": 37,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "33",
+        "level": 1,
+        "summary": "33",
+        "page_start": 38,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "34",
+        "level": 1,
+        "summary": "34",
+        "page_start": 39,
+        "page_end": 39,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "35",
+        "level": 1,
+        "summary": "35",
+        "page_start": 40,
+        "page_end": 40,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "36",
+        "level": 1,
+        "summary": "36",
+        "page_start": 41,
+        "page_end": 43,
+        "children": []
+      }
+    ],
+    "stats": {
+      "page_count": 43,
+      "node_count": 480,
+      "depth": 2
+    }
+  }
+}

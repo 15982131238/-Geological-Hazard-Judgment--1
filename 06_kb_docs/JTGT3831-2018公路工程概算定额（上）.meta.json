@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTGT3831-2018公路工程概算定额（上）.pdf",
+    "filename": "JTGT3831-2018公路工程概算定额（上）.pdf",
+    "sha256": "f9c35e1de97616f490aa3ef2c576e90bd8bb4d77b8c3b7de4d06523a07e1bbdd",
+    "page_count": 439,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T 3831",
+    "year": "2018",
+    "title": "公路工程概算定额（上）",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTGT3831-2018公路工程概算定额（上）.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 439,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

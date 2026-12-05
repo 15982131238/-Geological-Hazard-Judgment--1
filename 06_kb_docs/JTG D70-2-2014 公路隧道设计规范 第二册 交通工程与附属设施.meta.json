@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.pdf",
+    "filename": "JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.pdf",
+    "sha256": "70f7c0da7b1835bd795a087fe43c391b7d03aa0ebbd5385e126b2514e31dc63d",
+    "page_count": 91,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG D70-2",
+    "year": "2014",
+    "title": "公路隧道设计规范 第二册 交通工程与附属设施",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 91,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

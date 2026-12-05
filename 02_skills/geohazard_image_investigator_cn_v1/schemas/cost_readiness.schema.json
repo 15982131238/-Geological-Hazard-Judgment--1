@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-cost-readiness-v21.json",
+  "title": "Geohazard Cost Readiness (V2.1)",
+  "description": "渐进式造价就绪度评估; L0 no_price / L1 parametric / L2 quota_based",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "task_id", "ready", "level", "required_fields", "satisfied_fields", "missing_fields", "data_completeness_score"],
+  "properties": {
+    "version": { "const": "2.1.0" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "ready": { "type": "boolean" },
+    "level": { "type": "string", "enum": ["L0", "L1", "L2"] },
+    "required_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "region", "price_base_date", "quantity_basis", "treatment_options", "scale_reference", "parameters_confirmed"
+        ]
+      }
+    },
+    "satisfied_fields": { "type": "array", "items": { "type": "string" } },
+    "missing_fields": { "type": "array", "items": { "type": "string" } },
+    "data_completeness_score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "next_required_to_level_up": { "type": "array", "items": { "type": "string" } },
+    "estimated_added_cost_to_level_up": { "type": ["number", "null"], "description": "仅在 quota_based 时是数值" }
+  }
+}

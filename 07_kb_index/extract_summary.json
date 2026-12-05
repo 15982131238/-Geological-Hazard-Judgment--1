@@ -1,0 +1,608 @@
+{
+  "generated_at": "2026-08-03T07:12:12.146269+00:00",
+  "count": 60,
+  "errors": 0,
+  "items": [
+    {
+      "rel": "05_standards/GB 50010-2010 混凝土结构设计规范.pdf",
+      "md_rel": "06_kb_docs/GB 50010-2010 混凝土结构设计规范.md",
+      "meta_rel": "06_kb_docs/GB 50010-2010 混凝土结构设计规范.meta.json",
+      "sha256": "aa8686d444f52c453275d1d7c24555c5989f75408f2837dfbf5a67f83a6ec4cb",
+      "page_count": 441,
+      "engine": "pymupdf",
+      "node_count": 3444,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/GB 50017-2017 钢结构设计标准.pdf",
+      "md_rel": "06_kb_docs/GB 50017-2017 钢结构设计标准.md",
+      "meta_rel": "06_kb_docs/GB 50017-2017 钢结构设计标准.meta.json",
+      "sha256": "cadbeb47e7e5faa2b951cea6bcdbb6687c73a047352a43af87944a64028c4879",
+      "page_count": 534,
+      "engine": "pymupdf",
+      "node_count": 5920,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/GB 50204-2015 混凝土结构工程施工质量验收规范.pdf",
+      "md_rel": "06_kb_docs/GB 50204-2015 混凝土结构工程施工质量验收规范.md",
+      "meta_rel": "06_kb_docs/GB 50204-2015 混凝土结构工程施工质量验收规范.meta.json",
+      "sha256": "c8c51d57617027cd0375a36dbf5aaa95f23ce416a4405494cd6859869ab25337",
+      "page_count": 79,
+      "engine": "pymupdf",
+      "node_count": 497,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/GB 50550-2010 建筑结构加固工程施工质量验收规范.pdf",
+      "md_rel": "06_kb_docs/GB 50550-2010 建筑结构加固工程施工质量验收规范.md",
+      "meta_rel": "06_kb_docs/GB 50550-2010 建筑结构加固工程施工质量验收规范.meta.json",
+      "sha256": "ad42b0983d6ef4892cc81ca3cf4908d978166b74ca6b80541e60467feda6b0dd",
+      "page_count": 207,
+      "engine": "pymupdf",
+      "node_count": 1911,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/GB_T 15314-2024 工程测量规范.pdf",
+      "md_rel": "06_kb_docs/GB_T 15314-2024 工程测量规范.md",
+      "meta_rel": "06_kb_docs/GB_T 15314-2024 工程测量规范.meta.json",
+      "sha256": "771225a7fc3fdb8fc6708f3bb3a53bdd3b5e49e9f95b3d2582d27b6800bcbb0e",
+      "page_count": 87,
+      "engine": "pymupdf",
+      "node_count": 1139,
+      "depth": 1
+    },
+    {
+      "rel": "05_standards/GB_T 32864-2016 滑坡防治工程勘查规范.pdf",
+      "md_rel": "06_kb_docs/GB_T 32864-2016 滑坡防治工程勘查规范.md",
+      "meta_rel": "06_kb_docs/GB_T 32864-2016 滑坡防治工程勘查规范.meta.json",
+      "sha256": "f003b960d85a17441b0d2ae6dad47a140be678cd80e6f2ff3a83346a89f1e836",
+      "page_count": 27,
+      "engine": "pymupdf",
+      "node_count": 575,
+      "depth": 1
+    },
+    {
+      "rel": "05_standards/GB_T 40112-2021 地质灾害危险性评估规范.pdf",
+      "md_rel": "06_kb_docs/GB_T 40112-2021 地质灾害危险性评估规范.md",
+      "meta_rel": "06_kb_docs/GB_T 40112-2021 地质灾害危险性评估规范.meta.json",
+      "sha256": "1d3060b12665d0eac9a102044f8f341148c044b7f4205a187862342ddd1db281",
+      "page_count": 43,
+      "engine": "rapidocr_onnxruntime",
+      "node_count": 480,
+      "depth": 2,
+      "preserved": true
+    },
+    {
+      "rel": "05_standards/JGJ 79-2012 建筑地基处理技术规范.pdf",
+      "md_rel": "06_kb_docs/JGJ 79-2012 建筑地基处理技术规范.md",
+      "meta_rel": "06_kb_docs/JGJ 79-2012 建筑地基处理技术规范.meta.json",
+      "sha256": "0564a27a0615ef6b5764950d1017d4c2cd9c06881c75f184df00d2e6b08e8eb3",
+      "page_count": 77,
+      "engine": "pymupdf",
+      "node_count": 1024,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG 2232-2019 公路隧道抗震设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG 2232-2019 公路隧道抗震设计规范.md",
+      "meta_rel": "06_kb_docs/JTG 2232-2019 公路隧道抗震设计规范.meta.json",
+      "sha256": "1cadaf41fe3d27e469f1947a6a6d44d1d7db1effbc10b3daee7802cec4eebb4f",
+      "page_count": 159,
+      "engine": "pymupdf",
+      "node_count": 1,
+      "depth": 1
+    },
+    {
+      "rel": "05_standards/JTG 3362-2018 公路钢筋混凝土及预应力混凝土桥涵设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG 3362-2018 公路钢筋混凝土及预应力混凝土桥涵设计规范.md",
+      "meta_rel": "06_kb_docs/JTG 3362-2018 公路钢筋混凝土及预应力混凝土桥涵设计规范.meta.json",
+      "sha256": "0f38387c4b172d4cacb9ab088a4591327114365a25439b39298b4f8f6c393665",
+      "page_count": 294,
+      "engine": "pymupdf",
+      "node_count": 2805,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG 3363-2019 公路桥涵地基与基础设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG 3363-2019 公路桥涵地基与基础设计规范.md",
+      "meta_rel": "06_kb_docs/JTG 3363-2019 公路桥涵地基与基础设计规范.meta.json",
+      "sha256": "ee9c48b2b1fb605ae513bb009a02f25745d51465cfeac95dceca248033acd3b1",
+      "page_count": 212,
+      "engine": "pymupdf",
+      "node_count": 3928,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.pdf",
+      "md_rel": "06_kb_docs/JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.md",
+      "meta_rel": "06_kb_docs/JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.meta.json",
+      "sha256": "2c1e0b49bdcdc16e74e7ab685909e0512694a2d2962dc6a5fa380e4cc6613cd1",
+      "page_count": 287,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG 5120-2021 公路桥涵养护规范.pdf",
+      "md_rel": "06_kb_docs/JTG 5120-2021 公路桥涵养护规范.md",
+      "meta_rel": "06_kb_docs/JTG 5120-2021 公路桥涵养护规范.meta.json",
+      "sha256": "d36fa5e25a0a7d50d6a5e4d83d12ed9d4ef99e9815f1a13cf5b12defdf744cae",
+      "page_count": 123,
+      "engine": "pymupdf",
+      "node_count": 1084,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG B01-2014 公路工程技术标准.pdf",
+      "md_rel": "06_kb_docs/JTG B01-2014 公路工程技术标准.md",
+      "meta_rel": "06_kb_docs/JTG B01-2014 公路工程技术标准.meta.json",
+      "sha256": "7544fb476e77609cb9108bffb79f22b4c57d31a044ef92c0f0cad4477d6beee6",
+      "page_count": 115,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG B02-2013 公路工程抗震规范.pdf",
+      "md_rel": "06_kb_docs/JTG B02-2013 公路工程抗震规范.md",
+      "meta_rel": "06_kb_docs/JTG B02-2013 公路工程抗震规范.meta.json",
+      "sha256": "8907fa20ce457e275c4a4eb2634eb0556b7ca435f7f466fe2aec6b7b9eff6fed",
+      "page_count": 79,
+      "engine": "pymupdf",
+      "node_count": 272,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG B04-2010 公路环境保护设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG B04-2010 公路环境保护设计规范.md",
+      "meta_rel": "06_kb_docs/JTG B04-2010 公路环境保护设计规范.meta.json",
+      "sha256": "2396e4e1565b5293fec5c06d7a9e281f36c6d247d7aeecbb2ea0816da891752c",
+      "page_count": 70,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG B05-2015 公路项目安全性评价规范.pdf",
+      "md_rel": "06_kb_docs/JTG B05-2015 公路项目安全性评价规范.md",
+      "meta_rel": "06_kb_docs/JTG B05-2015 公路项目安全性评价规范.meta.json",
+      "sha256": "2104deac46b10f1d09dda695ff6ffe4269e6edd826db61466badc41c5b21f2c7",
+      "page_count": 75,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG C10-2007 公路勘测规范.pdf",
+      "md_rel": "06_kb_docs/JTG C10-2007 公路勘测规范.md",
+      "meta_rel": "06_kb_docs/JTG C10-2007 公路勘测规范.meta.json",
+      "sha256": "d31cad77d50d87ac8603c0a710cf5177d35fd72d4ba02cc2c7dbd9e8ca2f3af7",
+      "page_count": 100,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG C20-2011 公路工程地质勘察规范.pdf",
+      "md_rel": "06_kb_docs/JTG C20-2011 公路工程地质勘察规范.md",
+      "meta_rel": "06_kb_docs/JTG C20-2011 公路工程地质勘察规范.meta.json",
+      "sha256": "749b90c6a7c04996d6b18600572bdf8229e632b57f5b8ed96773e26474742502",
+      "page_count": 199,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D20-2017 公路路线设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG D20-2017 公路路线设计规范.md",
+      "meta_rel": "06_kb_docs/JTG D20-2017 公路路线设计规范.meta.json",
+      "sha256": "6cd213408352722b432ce837f55f319bac8ea56ee05888ee5e1f9af971dcef0c",
+      "page_count": 271,
+      "engine": "pymupdf",
+      "node_count": 3460,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG D30-2015 公路路基设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG D30-2015 公路路基设计规范.md",
+      "meta_rel": "06_kb_docs/JTG D30-2015 公路路基设计规范.meta.json",
+      "sha256": "e8869c4328c55bbfa9401a4ea6880854109b4405df8314ee1a1cf93f02d946ac",
+      "page_count": 224,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D40-2011 公路水泥混凝土路面设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG D40-2011 公路水泥混凝土路面设计规范.md",
+      "meta_rel": "06_kb_docs/JTG D40-2011 公路水泥混凝土路面设计规范.meta.json",
+      "sha256": "a434746cd1468fcae8b953e8b69895d6a5b93ec773510c301db60a6af926b802",
+      "page_count": 114,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D50-2017 公路沥青路面设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG D50-2017 公路沥青路面设计规范.md",
+      "meta_rel": "06_kb_docs/JTG D50-2017 公路沥青路面设计规范.meta.json",
+      "sha256": "3fa62804e0d46e9015f180d6f05dc90176e916b8697576c6dc66a23a8b2202e5",
+      "page_count": 103,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D60-2015 公路桥涵设计通用规范.pdf",
+      "md_rel": "06_kb_docs/JTG D60-2015 公路桥涵设计通用规范.md",
+      "meta_rel": "06_kb_docs/JTG D60-2015 公路桥涵设计通用规范.meta.json",
+      "sha256": "15d510a3d5d054e413acae459332fbd94f4eeedce443358ff707c6f1c422a8a4",
+      "page_count": 72,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D63-2019 公路桥涵地基与基础设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG D63-2019 公路桥涵地基与基础设计规范.md",
+      "meta_rel": "06_kb_docs/JTG D63-2019 公路桥涵地基与基础设计规范.meta.json",
+      "sha256": "086f02d837b12eb09dcac4be3ece1b820889b41d868d510aa0191e1851094793",
+      "page_count": 210,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D64-2015 公路钢结构桥梁设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG D64-2015 公路钢结构桥梁设计规范.md",
+      "meta_rel": "06_kb_docs/JTG D64-2015 公路钢结构桥梁设计规范.meta.json",
+      "sha256": "05ed04d6a4defcea2c99b4a6f6da1fa39a44c6dfb6ba8368e5f986a5455afbe2",
+      "page_count": 168,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.pdf",
+      "md_rel": "06_kb_docs/JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.md",
+      "meta_rel": "06_kb_docs/JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.meta.json",
+      "sha256": "70f7c0da7b1835bd795a087fe43c391b7d03aa0ebbd5385e126b2514e31dc63d",
+      "page_count": 91,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D81-2017 公路交通安全设施设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG D81-2017 公路交通安全设施设计规范.md",
+      "meta_rel": "06_kb_docs/JTG D81-2017 公路交通安全设施设计规范.meta.json",
+      "sha256": "70425dc2483c6a7e3200604e9e1a3c9d513c615aa08d6942df5746b4c847463c",
+      "page_count": 127,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG D82-2009 公路交通标志和标线设置规范.pdf",
+      "md_rel": "06_kb_docs/JTG D82-2009 公路交通标志和标线设置规范.md",
+      "meta_rel": "06_kb_docs/JTG D82-2009 公路交通标志和标线设置规范.meta.json",
+      "sha256": "19f2bdb57228ef72c1e72a857558e05c6d0155fc546787a0199223c6f7368c99",
+      "page_count": 247,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG E40-2007 公路土工试验规程.pdf",
+      "md_rel": "06_kb_docs/JTG E40-2007 公路土工试验规程.md",
+      "meta_rel": "06_kb_docs/JTG E40-2007 公路土工试验规程.meta.json",
+      "sha256": "e5fd08e85bbff6a90e12efd69933110481896705999e0712326889314fcc2565",
+      "page_count": 144,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG E60-2019 公路路基路面现场测试规程.pdf",
+      "md_rel": "06_kb_docs/JTG E60-2019 公路路基路面现场测试规程.md",
+      "meta_rel": "06_kb_docs/JTG E60-2019 公路路基路面现场测试规程.meta.json",
+      "sha256": "2e7256401c09c743df1e8fa16689498b6976497fec838fd9f6757ac3cf08978f",
+      "page_count": 206,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG F40-2004 公路沥青路面施工技术规范.pdf",
+      "md_rel": "06_kb_docs/JTG F40-2004 公路沥青路面施工技术规范.md",
+      "meta_rel": "06_kb_docs/JTG F40-2004 公路沥青路面施工技术规范.meta.json",
+      "sha256": "eddf8846d09f5a65851cb7e9a0f2a9691b7f3bc2348a23eafb278578e3e8c2ef",
+      "page_count": 186,
+      "engine": "pymupdf",
+      "node_count": 189,
+      "depth": 1
+    },
+    {
+      "rel": "05_standards/JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.pdf",
+      "md_rel": "06_kb_docs/JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.md",
+      "meta_rel": "06_kb_docs/JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.meta.json",
+      "sha256": "5c8896682de3149b84cb450b1bcaf47e39f378fbb6cc1c080dcb9824f60b5670",
+      "page_count": 256,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG F90-2015 公路工程施工安全技术规范.pdf",
+      "md_rel": "06_kb_docs/JTG F90-2015 公路工程施工安全技术规范.md",
+      "meta_rel": "06_kb_docs/JTG F90-2015 公路工程施工安全技术规范.meta.json",
+      "sha256": "3a72ce9a1719d5ef4bb2291fff72e001090da15dfcb59f5c7c63d54502f27dd3",
+      "page_count": 124,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG T 2231-01-2020 公路桥梁抗震设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG T 2231-01-2020 公路桥梁抗震设计规范.md",
+      "meta_rel": "06_kb_docs/JTG T 2231-01-2020 公路桥梁抗震设计规范.meta.json",
+      "sha256": "633060da4a79810da67b6eb4cb26feb085f0b69eea2b6d8ae27a02e3b10a4bed",
+      "page_count": 136,
+      "engine": "pymupdf",
+      "node_count": 922,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG T 3650-2020 公路桥涵施工技术规范.pdf",
+      "md_rel": "06_kb_docs/JTG T 3650-2020 公路桥涵施工技术规范.md",
+      "meta_rel": "06_kb_docs/JTG T 3650-2020 公路桥涵施工技术规范.meta.json",
+      "sha256": "47ba07298baca0be6c9befacdd7881a7109eb0326f2f4d7fcd25818cd1fa2e51",
+      "page_count": 429,
+      "engine": "pymupdf",
+      "node_count": 4172,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG T 5431-2025 公路桥梁加固设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG T 5431-2025 公路桥梁加固设计规范.md",
+      "meta_rel": "06_kb_docs/JTG T 5431-2025 公路桥梁加固设计规范.meta.json",
+      "sha256": "e19be8f9628953e2da650cb1ba37ae32afcb4823ad8794756492653b484950ac",
+      "page_count": 195,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG T 5531-2025 公路桥梁加固施工技术规范.pdf",
+      "md_rel": "06_kb_docs/JTG T 5531-2025 公路桥梁加固施工技术规范.md",
+      "meta_rel": "06_kb_docs/JTG T 5531-2025 公路桥梁加固施工技术规范.meta.json",
+      "sha256": "1de34f58b4df2df60755e5149d562592db95b38261f8680e83a3630d3a3122e6",
+      "page_count": 103,
+      "engine": "pymupdf",
+      "node_count": 5,
+      "depth": 1
+    },
+    {
+      "rel": "05_standards/JTG T D65-01-2007 公路斜拉桥设计细则.pdf",
+      "md_rel": "06_kb_docs/JTG T D65-01-2007 公路斜拉桥设计细则.md",
+      "meta_rel": "06_kb_docs/JTG T D65-01-2007 公路斜拉桥设计细则.meta.json",
+      "sha256": "1fecd1db57c986a56d81315bba7b49b4c8dc5af0e9f27ed88c17a405f19fa4a5",
+      "page_count": 103,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG T F20-2015 公路路面基层施工技术细则.pdf",
+      "md_rel": "06_kb_docs/JTG T F20-2015 公路路面基层施工技术细则.md",
+      "meta_rel": "06_kb_docs/JTG T F20-2015 公路路面基层施工技术细则.meta.json",
+      "sha256": "8b90f8248729a9a7eadfc133abd9c44b7cbf5a50629a05f41a2bf6985b7ba372",
+      "page_count": 85,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG T F30-2014 公路水泥混凝土路面施工技术细则.pdf",
+      "md_rel": "06_kb_docs/JTG T F30-2014 公路水泥混凝土路面施工技术细则.md",
+      "meta_rel": "06_kb_docs/JTG T F30-2014 公路水泥混凝土路面施工技术细则.meta.json",
+      "sha256": "8aea8c148e5b1ff2f1a8a74235b511c41eb27658cf8d1e04f0a56a7e95e22f69",
+      "page_count": 152,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG-T-D70-2010 《公路隧道设计细则》.pdf",
+      "md_rel": "06_kb_docs/JTG-T-D70-2010 《公路隧道设计细则》.md",
+      "meta_rel": "06_kb_docs/JTG-T-D70-2010 《公路隧道设计细则》.meta.json",
+      "sha256": "b1732b6dca98df4bbb06ea36b5d3ed961bd991c693bde263990b232cd7f8b8e0",
+      "page_count": 271,
+      "engine": "pymupdf",
+      "node_count": 3630,
+      "depth": 2
+    },
+    {
+      "rel": "05_standards/JTG3820-2018公路工程建设项目投资估算编制办法.pdf",
+      "md_rel": "06_kb_docs/JTG3820-2018公路工程建设项目投资估算编制办法.md",
+      "meta_rel": "06_kb_docs/JTG3820-2018公路工程建设项目投资估算编制办法.meta.json",
+      "sha256": "b60dc634591f043e123e3b5078b0e8df3c8ce521cfb2178706de95ade30d9f31",
+      "page_count": 115,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG3830-2018公路工程建设项目概算预算编制办法.pdf",
+      "md_rel": "06_kb_docs/JTG3830-2018公路工程建设项目概算预算编制办法.md",
+      "meta_rel": "06_kb_docs/JTG3830-2018公路工程建设项目概算预算编制办法.meta.json",
+      "sha256": "92dd6634aa5ed6e29450fdefa400493f2830a339a0a7a30735fd336c0f4d8bce",
+      "page_count": 123,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG_T 3332-2026 公路土工合成材料应用技术规范.pdf",
+      "md_rel": "06_kb_docs/JTG_T 3332-2026 公路土工合成材料应用技术规范.md",
+      "meta_rel": "06_kb_docs/JTG_T 3332-2026 公路土工合成材料应用技术规范.meta.json",
+      "sha256": "7ae62e4b79eb07034692f896848cd923bc7800aebf4855bb5bfe6d93100131ff",
+      "page_count": 108,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG_T 3512-2020 公路工程基桩检测技术规程.pdf",
+      "md_rel": "06_kb_docs/JTG_T 3512-2020 公路工程基桩检测技术规程.md",
+      "meta_rel": "06_kb_docs/JTG_T 3512-2020 公路工程基桩检测技术规程.meta.json",
+      "sha256": "076a10f05a4a0b362af4d9a542fd08fb8c4b213477983a106b7d9a3cb19a78fc",
+      "page_count": 98,
+      "engine": "pymupdf",
+      "node_count": 932,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG_T 3610-2019 公路路基施工技术规范.pdf",
+      "md_rel": "06_kb_docs/JTG_T 3610-2019 公路路基施工技术规范.md",
+      "meta_rel": "06_kb_docs/JTG_T 3610-2019 公路路基施工技术规范.meta.json",
+      "sha256": "87ebbc137e819ab0cad05b61a40d54aa9f5c18458c018bb39b5bad8d528a8f26",
+      "page_count": 168,
+      "engine": "pymupdf",
+      "node_count": 2014,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/JTG_T 3660-2020 公路隧道施工技术规范.pdf",
+      "md_rel": "06_kb_docs/JTG_T 3660-2020 公路隧道施工技术规范.md",
+      "meta_rel": "06_kb_docs/JTG_T 3660-2020 公路隧道施工技术规范.meta.json",
+      "sha256": "b93ffa77affb71db1a9a9381ce1263ef53e639197d1a3dd39d3289451fc74e2d",
+      "page_count": 246,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG_T D21-2014 公路立体交叉设计细则.pdf",
+      "md_rel": "06_kb_docs/JTG_T D21-2014 公路立体交叉设计细则.md",
+      "meta_rel": "06_kb_docs/JTG_T D21-2014 公路立体交叉设计细则.meta.json",
+      "sha256": "d0a40d3209c23c3b9e21439f737534b609b9d0cebcd52662b0da3dc5e43b2b6a",
+      "page_count": 130,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.pdf",
+      "md_rel": "06_kb_docs/JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.md",
+      "meta_rel": "06_kb_docs/JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.meta.json",
+      "sha256": "71fd47c0e4b7e812710f77f8e05d2355e253787924dc680b5b530b63432c3b57",
+      "page_count": 96,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG_T D33-2012 公路排水设计规范.pdf",
+      "md_rel": "06_kb_docs/JTG_T D33-2012 公路排水设计规范.md",
+      "meta_rel": "06_kb_docs/JTG_T D33-2012 公路排水设计规范.meta.json",
+      "sha256": "1cc2d3d73132468deaddbd1299a7dea61a3e20613d608e47d3c2758bbdc0509d",
+      "page_count": 66,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTG_T H21-2011 公路桥梁技术状况评定标准.pdf",
+      "md_rel": "06_kb_docs/JTG_T H21-2011 公路桥梁技术状况评定标准.md",
+      "meta_rel": "06_kb_docs/JTG_T H21-2011 公路桥梁技术状况评定标准.meta.json",
+      "sha256": "a1c0184983f9ff1f156638338c322a59546483f17d681fe820ef85ac7ebb566c",
+      "page_count": 125,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTGT 3365-02-2020 公路涵洞设计规范 .pdf",
+      "md_rel": "06_kb_docs/JTGT 3365-02-2020 公路涵洞设计规范 .md",
+      "meta_rel": "06_kb_docs/JTGT 3365-02-2020 公路涵洞设计规范 .meta.json",
+      "sha256": "ba2ba474d4e698f7b116a33051fed19437a963e795e03e7b94fd56c1fb98a970",
+      "page_count": 118,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTGT 3832—2018公路工程预算定额（上）.pdf",
+      "md_rel": "06_kb_docs/JTGT 3832—2018公路工程预算定额（上）.md",
+      "meta_rel": "06_kb_docs/JTGT 3832—2018公路工程预算定额（上）.meta.json",
+      "sha256": "9170ff4bfb3ce01fbb3d5c41bba7c760951fa79fa6a8ed4fad4aa9b55bfa56fe",
+      "page_count": 736,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTGT 3832—2018公路工程预算定额（下）.pdf",
+      "md_rel": "06_kb_docs/JTGT 3832—2018公路工程预算定额（下）.md",
+      "meta_rel": "06_kb_docs/JTGT 3832—2018公路工程预算定额（下）.meta.json",
+      "sha256": "6d445837b298329847b2c9e03c634592dcbaa3f28e40a006c02fe998de840e1b",
+      "page_count": 627,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTGT3821-2018公路工程估算指标.pdf",
+      "md_rel": "06_kb_docs/JTGT3821-2018公路工程估算指标.md",
+      "meta_rel": "06_kb_docs/JTGT3821-2018公路工程估算指标.meta.json",
+      "sha256": "830cb07a3e6d16eee0a341a3c2818c9ef3e04fea94287be0b4d7ea6f0ad8b536",
+      "page_count": 489,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTGT3831-2018公路工程概算定额（上）.pdf",
+      "md_rel": "06_kb_docs/JTGT3831-2018公路工程概算定额（上）.md",
+      "meta_rel": "06_kb_docs/JTGT3831-2018公路工程概算定额（上）.meta.json",
+      "sha256": "f9c35e1de97616f490aa3ef2c576e90bd8bb4d77b8c3b7de4d06523a07e1bbdd",
+      "page_count": 439,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/JTGT3831-2018公路工程概算定额（下）.pdf",
+      "md_rel": "06_kb_docs/JTGT3831-2018公路工程概算定额（下）.md",
+      "meta_rel": "06_kb_docs/JTGT3831-2018公路工程概算定额（下）.meta.json",
+      "sha256": "a238c23f48402480c1c98287312667edeffcc3549e65141f380cb06adc476bad",
+      "page_count": 639,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    },
+    {
+      "rel": "05_standards/《城镇化地区公路工程技术标准》（JTG 2112—2021）.pdf",
+      "md_rel": "06_kb_docs/《城镇化地区公路工程技术标准》（JTG 2112—2021）.md",
+      "meta_rel": "06_kb_docs/《城镇化地区公路工程技术标准》（JTG 2112—2021）.meta.json",
+      "sha256": "dab9eed07d76d1d330ce430cabffdeb28a562cdc706f6cace53638ea8241de26",
+      "page_count": 73,
+      "engine": "pymupdf",
+      "node_count": 796,
+      "depth": 3
+    },
+    {
+      "rel": "05_standards/《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.pdf",
+      "md_rel": "06_kb_docs/《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.md",
+      "meta_rel": "06_kb_docs/《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.meta.json",
+      "sha256": "08f4b543030a33f59332d1b269b396bd8ec303c961e35650eb77efb2b5f13383",
+      "page_count": 80,
+      "engine": "pymupdf",
+      "node_count": 0,
+      "depth": 0
+    }
+  ]
+}

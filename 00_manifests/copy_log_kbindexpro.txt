@@ -1,0 +1,8 @@
+# copy_snapshot log 2026-07-24T11:53:49.309658+00:00
+src: E:\科研+论文\31_minimax_web_api\企业级AI\交通-agent\KBIndexPro（索引）\KBIndexPro
+dst: E:\科研+论文\40、地灾调查skills\04_kbindexpro\04_kbindexpro_upstream
+total_seen: 27
+copied: 25
+skipped: 0
+excluded: 2
+errors: 0

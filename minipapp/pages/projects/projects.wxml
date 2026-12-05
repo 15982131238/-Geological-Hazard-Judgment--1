@@ -1,0 +1,40 @@
+<!-- ① 主界面：项目卡片=项目名 + N个点位 · M名成员 -->
+<view class="container">
+  <view class="hero">
+    <view class="title">地灾判别</view>
+    <view class="tools">
+      <view class="mine" bindtap="onInvitations">
+        <text class="subtitle">邀请通知</text>
+        <!-- 红点：有待处理邀请才渲染（最小版恒不显示） -->
+        <view wx:if="{{pendingCount > 0}}" class="dot"></view>
+      </view>
+      <view class="signout" bindtap="onSignOut">
+        <text class="subtitle">退出登录</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted">加载中…</view>
+
+  <view wx:if="{{!loading && error}}" class="card">
+    <view class="text">加载失败：{{error}}</view>
+    <button class="btn ghost" bindtap="onRetry">重试</button>
+  </view>
+
+  <view wx:if="{{!loading && !error && projects.length === 0}}" class="card empty">
+    <view class="text">还没有项目，点下面按钮创建第一个项目</view>
+  </view>
+
+  <view wx:for="{{projects}}" wx:key="id" class="card" bindtap="onOpen" data-id="{{item.id}}">
+    <view class="row">
+      <view class="name">{{item.name}}</view>
+      <view class="role-tag">{{item.my_role === 'owner' ? '创建者' : (item.my_role === 'admin' ? '管理员' : '成员')}}</view>
+    </view>
+    <view class="muted">{{item.point_count || 0}}个点位 · {{item.member_count || 0}}名成员</view>
+  </view>
+
+  <view class="footer">
+    <button class="btn" bindtap="onCreate" disabled="{{creating}}">＋ 创建新项目</button>
+  </view>
+  <view class="footer-note" bindtap="onAbout">关于本工具</view>
+</view>

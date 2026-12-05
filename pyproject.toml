@@ -1,0 +1,39 @@
+[project]
+name = "geohazard-image-investigator"
+version = "2.1.0"
+description = "面向现场图片的地质灾害辅助初筛系统（FastAPI + BM25 知识库 + 模型适配层）"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "geohazard project" }]
+license = { text = "Proprietary" }
+
+# 注意：本项目通过 sys.path.insert 加载 03_core / 09_model / 13_backend，
+# 不打成 wheel；依赖声明仅用于环境复现。
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.5",
+    "PyMuPDF>=1.24",
+    "Pillow>=10.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# —— 工具配置 ——
+[tool.pytest.ini_options]
+testpaths = ["12_tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+# 让 pyright/pylance 等把项目根视为 source root
+[tool.setuptools]
+py-modules = []

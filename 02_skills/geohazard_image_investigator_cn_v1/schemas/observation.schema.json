@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "observation",
+  "type": "object",
+  "required": ["obs_id", "image", "category", "description", "confidence"],
+  "properties": {
+    "obs_id": {"type": "string", "pattern": "^OBS-[0-9]{3,}$"},
+    "image": {"type": "string"},
+    "region": {"type": "string"},
+    "category": {
+      "type": "string",
+      "enum": [
+        "地形地貌",
+        "坡体形态",
+        "岩体结构与块体",
+        "土体及堆积物",
+        "裂缝错台拉张剪切鼓胀沉陷",
+        "滚石崩积物滑坡堆积",
+        "冲沟沟槽堆积扇堵江堵沟",
+        "地表水地下水出露冲刷渗漏",
+        "植被异常树木倾斜",
+        "房屋道路挡墙管线变形",
+        "人工活动",
+        "承灾体",
+        "其他"
+      ]
+    },
+    "description": {"type": "string", "minLength": 1},
+    "scale_basis": {"type": ["string", "null"]},
+    "confidence": {"type": "string", "enum": ["high", "medium", "low", "cannot_determine"]},
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

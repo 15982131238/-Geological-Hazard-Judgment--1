@@ -1,0 +1,32 @@
+.page { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 140rpx; }
+.topbar { display: flex; align-items: center; padding: 12rpx 20rpx; background: #fff; }
+.back { width: 60rpx; font-size: 36rpx; color: #176B63; }
+.ptitle { flex: 1; font-size: 32rpx; font-weight: 600; }
+.card { background: #fff; border-radius: 12rpx; padding: 20rpx; margin: 12rpx 20rpx; }
+.row { display: flex; align-items: center; }
+.thumbs { display: flex; margin-top: 12rpx; }
+.thumb { width: 160rpx; height: 160rpx; border-radius: 8rpx; background: #f0f0f0; }
+.thumb.placeholder { display: flex; align-items: center; justify-content: center; color: #999; font-size: 24rpx; }
+.desc { width: 100%; min-height: 160rpx; font-size: 28rpx; }
+.label { font-size: 26rpx; color: #666; }
+.tags { display: flex; flex-wrap: wrap; padding: 8rpx 0; }
+.tag { font-size: 24rpx; color: #176B63; margin: 6rpx 12rpx 0 0; }
+.input { flex: 1; border: 1rpx solid #ddd; border-radius: 8rpx; padding: 12rpx; font-size: 26rpx; }
+.btn { background: #176B63; color: #fff; border-radius: 10rpx; margin: 0 12rpx; }
+.btn.small { font-size: 26rpx; padding: 0 20rpx; }
+.btn.ghost { background: #fff; color: #176B63; border: 1rpx solid #176B63; }
+.stages { margin: 12rpx 20rpx; }
+.stage { font-size: 28rpx; color: #176B63; }
+.stage.current { font-weight: 600; }
+.muted { color: #888; font-size: 24rpx; }
+.footer { position: fixed; left: 20rpx; right: 20rpx; bottom: 24rpx; }
+
+/* W5 评审补充：错误态 / 润色弹层 / 常用建议 / 废弃告警 样式 */
+.stages.error { background: #fff3f3; border-radius: 10rpx; padding: 16rpx; }
+.stage.error-text { color: #c62828; }
+.card.warn { background: #fff8e1; }
+.polish { border-top: 1rpx solid #eee; margin-top: 12rpx; padding-top: 12rpx; }
+.polish-title { font-size: 26rpx; color: #666; }
+.polish-item { border: 1rpx solid #e0e0e0; border-radius: 8rpx; padding: 12rpx; margin: 10rpx 0; }
+.polish-text { font-size: 26rpx; color: #333; line-height: 1.5; }
+.tag.suggest { color: #888; border: 1rpx dashed #bbb; border-radius: 6rpx; padding: 2rpx 10rpx; }

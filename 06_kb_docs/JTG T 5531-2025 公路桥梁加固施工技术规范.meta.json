@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG T 5531-2025 公路桥梁加固施工技术规范.pdf",
+    "filename": "JTG T 5531-2025 公路桥梁加固施工技术规范.pdf",
+    "sha256": "1de34f58b4df2df60755e5149d562592db95b38261f8680e83a3630d3a3122e6",
+    "page_count": 103,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T 5531",
+    "year": "2025",
+    "title": "公路桥梁加固施工技术规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG T 5531-2025 公路桥梁加固施工技术规范.pdf",
+    "sections": [
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "12 16",
+        "level": 1,
+        "summary": "12 16",
+        "page_start": 1,
+        "page_end": 0,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2025",
+        "level": 1,
+        "summary": "2025",
+        "page_start": 1,
+        "page_end": 0,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "04",
+        "level": 1,
+        "summary": "04",
+        "page_start": 1,
+        "page_end": 0,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2026",
+        "level": 1,
+        "summary": "2026",
+        "page_start": 1,
+        "page_end": 0,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "01",
+        "level": 1,
+        "summary": "01",
+        "page_start": 1,
+        "page_end": 103,
+        "children": []
+      }
+    ],
+    "stats": {
+      "page_count": 103,
+      "node_count": 5,
+      "depth": 1
+    }
+  }
+}

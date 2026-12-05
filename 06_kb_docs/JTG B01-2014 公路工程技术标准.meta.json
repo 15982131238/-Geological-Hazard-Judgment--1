@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG B01-2014 公路工程技术标准.pdf",
+    "filename": "JTG B01-2014 公路工程技术标准.pdf",
+    "sha256": "7544fb476e77609cb9108bffb79f22b4c57d31a044ef92c0f0cad4477d6beee6",
+    "page_count": 115,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG B01",
+    "year": "2014",
+    "title": "公路工程技术标准",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG B01-2014 公路工程技术标准.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 115,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

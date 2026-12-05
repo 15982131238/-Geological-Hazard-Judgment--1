@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-professional-report-v2.json",
+  "title": "Geohazard Professional Report (V2)",
+  "description": "给专业工程师与项目组的完整报告，含全量 evidence/cost/schemas/引用",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "generated_at",
+    "language",
+    "image_quality",
+    "observations",
+    "annotations",
+    "hazard_candidates",
+    "alternative_explanations",
+    "emergency_screening",
+    "hazard",
+    "exposure",
+    "vulnerability",
+    "consequences",
+    "overall_risk",
+    "action_plan",
+    "monitoring_plan",
+    "investigation_plan",
+    "treatment_options",
+    "cost_estimate",
+    "normative_references",
+    "uncertainties",
+    "data_requests",
+    "compliance_statement"
+  ],
+  "properties": {
+    "schema_version": { "const": "2.0.0" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "language": { "const": "zh-CN" },
+    "image_quality": { "$ref": "#/$defs/image_quality" },
+    "observations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/observation" }
+    },
+    "annotations": { "$ref": "#/$defs/image_annotations" },
+    "hazard_candidates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/hazard_candidate" }
+    },
+    "alternative_explanations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "emergency_screening": { "$ref": "#/$defs/emergency_screening" },
+    "hazard": { "$ref": "#/$defs/risk_component" },
+    "exposure": { "$ref": "#/$defs/risk_component" },
+    "vulnerability": { "$ref": "#/$defs/risk_component" },
+    "consequences": { "$ref": "#/$defs/risk_component" },
+    "overall_risk": { "$ref": "#/$defs/risk_component" },
+    "action_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["immediate", "within_24h", "within_7d", "long_term"],
+      "properties": {
+        "immediate":   { "type": "array", "items": { "type": "string" } },
+        "within_24h":  { "type": "array", "items": { "type": "string" } },
+        "within_7d":   { "type": "array", "items": { "type": "string" } },
+        "long_term":   { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "monitoring_plan": { "type": "array", "items": { "$ref": "#/$defs/monitor_item" } },
+    "investigation_plan": { "type": "array", "items": { "type": "string" } },
+    "treatment_options": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/treatment_option" }
+    },
+    "cost_estimate": { "$ref": "#/$defs/cost_estimate" },
+    "normative_references": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/reference" }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "data_requests": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "compliance_statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statutory_grade", "design_status", "human_review_required"],
+      "properties": {
+        "statutory_grade": { "const": "not_determinable_from_image" },
+        "design_status":   { "const": "concept_only_not_for_construction" },
+        "human_review_required": { "type": "boolean", "const": true },
+        "standard_basis":  { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "image_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["images", "overall"],
+      "properties": {
+        "overall": {
+          "type": "string",
+          "enum": [
+            "usable_for_assessment",
+            "partially_usable",
+            "description_only",
+            "unusable"
+          ]
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["image_id", "quality"],
+            "properties": {
+              "image_id": { "type": "string" },
+              "quality": {
+                "type": "string",
+                "enum": [
+                  "usable_for_assessment",
+                  "partially_usable",
+                  "description_only",
+                  "unusable"
+                ]
+              },
+              "reasons": { "type": "array", "items": { "type": "string" } },
+              "exif_orientation_ok": { "type": "boolean" },
+              "duplicate_of": { "type": ["string", "null"] },
+              "image_hash": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["obs_id", "image_id", "visible_fact", "fact_kind", "confidence_level"],
+      "properties": {
+        "obs_id": { "type": "string", "pattern": "^OBS-[0-9]{3,}$" },
+        "image_id": { "type": "string", "minLength": 1 },
+        "bbox_normalized": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "polygon_normalized": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "type": "number", "minimum": 0, "maximum": 1 },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "visible_fact": { "type": "string", "minLength": 1 },
+        "fact_kind": { "type": "string", "minLength": 1 },
+        "confidence_level": {
+          "type": "string",
+          "enum": ["very_low", "low", "medium", "high", "very_high"]
+        },
+        "visibility_limit": { "type": "string" },
+        "scaled_metric_available": { "type": "boolean" }
+      }
+    },
+    "image_annotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "items"],
+      "properties": {
+        "version": { "const": "2.0.0" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["annotation_id", "image_id", "shape", "coordinates", "kind"],
+            "properties": {
+              "annotation_id": { "type": "string" },
+              "image_id": { "type": "string" },
+              "shape": {
+                "type": "string",
+                "enum": ["rectangle", "polygon", "polyline", "point", "full_image"]
+              },
+              "coordinates": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": ["direct_evidence", "ai_inference", "uncertain_area"]
+              },
+              "linked_obs_id": { "type": "string", "pattern": "^OBS-[0-9]{3,}$" },
+              "linked_candidate_id": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "hazard_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "name", "confidence_score", "supporting_evidence", "contradictory_evidence", "alternative_explanations", "missing_key_evidence", "needs_field_verification"],
+      "properties": {
+        "candidate_id": { "type": "string" },
+        "name": { "type": "string", "minLength": 1 },
+        "rank": { "type": "integer", "minimum": 1 },
+        "confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "supporting_evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contradictory_evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "alternative_explanations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "missing_key_evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "needs_field_verification": { "type": "boolean" },
+        "needs_monitoring": { "type": "boolean" },
+        "needs_investigation": { "type": "boolean" },
+        "emergency_implication": {
+          "type": "string",
+          "enum": ["none", "watch", "restrict", "evacuate"]
+        }
+      }
+    },
+    "emergency_screening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "is_statutory_grade", "entry_conditions", "exclusion_conditions", "escalation_conditions"],
+      "properties": {
+        "level": { "type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"] },
+        "is_statutory_grade": { "type": "boolean", "const": false },
+        "entry_conditions": { "type": "array", "items": { "type": "string" } },
+        "exclusion_conditions": { "type": "array", "items": { "type": "string" } },
+        "escalation_conditions": { "type": "array", "items": { "type": "string" } },
+        "user_text": { "type": "string" },
+        "professional_text": { "type": "string" },
+        "mandatory_review": { "type": "boolean" }
+      }
+    },
+    "risk_component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score"],
+      "properties": {
+        "score": { "type": "string", "enum": ["very_low", "low", "medium", "high", "very_high"] },
+        "rationale": { "type": "string" },
+        "evidence_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^OBS-[0-9]{3,}$" }
+        },
+        "is_statutory_conclusion": { "type": "boolean", "const": false }
+      }
+    },
+    "monitor_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "frequency", "responsible"],
+      "properties": {
+        "type": { "type": "string" },
+        "frequency": { "type": "string" },
+        "responsible": { "type": "string" },
+        "threshold_note": { "type": "string" },
+        "needs_baseline": { "type": "boolean" }
+      }
+    },
+    "treatment_option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["option_id", "name", "applies_when", "excludes_when", "prerequisites", "main_components", "construction_risk", "residual_risk", "cost_level", "recommendation_level"],
+      "properties": {
+        "option_id": { "type": "string" },
+        "name": { "type": "string" },
+        "target_hazards": { "type": "array", "items": { "type": "string" } },
+        "applies_when": { "type": "array", "items": { "type": "string" } },
+        "excludes_when": { "type": "array", "items": { "type": "string" } },
+        "prerequisites": { "type": "array", "items": { "type": "string" } },
+        "main_components": { "type": "array", "items": { "type": "string" } },
+        "construction_risk": { "type": "string" },
+        "residual_risk": { "type": "string" },
+        "cost_level": { "type": "string", "enum": ["L1", "L2", "L3", "L4", "L5"] },
+        "recommendation_level": { "type": "string", "enum": ["info", "consider", "recommended"] }
+      }
+    },
+    "cost_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "can_numeric_total", "data_completeness_score"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["no_price", "parametric", "quota_based"] },
+        "can_numeric_total": { "type": "boolean" },
+        "currency": { "type": "string" },
+        "price_base_date": { "type": "string" },
+        "region": { "type": "string" },
+        "quota_source": { "type": "string" },
+        "price_source": { "type": "string" },
+        "quantity_basis": { "type": "string" },
+        "cost_items": { "type": "array", "items": { "type": "object" } },
+        "cost_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "low_total":  { "type": ["number", "null"] },
+            "base_total": { "type": ["number", "null"] },
+            "high_total": { "type": ["number", "null"] }
+          }
+        },
+        "exclusions": { "type": "array", "items": { "type": "string" } },
+        "key_cost_drivers": { "type": "array", "items": { "type": "string" } },
+        "value_engineering": { "type": "array", "items": { "type": "string" } },
+        "accuracy_note": { "type": "string" },
+        "human_review_status": {
+          "type": "string",
+          "enum": ["pending", "returned", "approved", "rejected"]
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["standard_number", "standard_name", "article_number", "source_relative_path", "knowledge_version", "index_version", "confidence"],
+      "properties": {
+        "standard_number": { "type": "string" },
+        "standard_name": { "type": "string" },
+        "status": { "type": "string", "enum": ["current", "superseded", "abolished", "unknown"] },
+        "region": { "type": "string" },
+        "article_number": { "type": "string" },
+        "page_number": { "type": "integer", "minimum": 1 },
+        "source_relative_path": { "type": "string" },
+        "chunk_id": { "type": "string" },
+        "knowledge_version": { "type": "string" },
+        "index_version": { "type": "string" },
+        "applicability": { "type": "string" },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] }
+      }
+    }
+  }
+}

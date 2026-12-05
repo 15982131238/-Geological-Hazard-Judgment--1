@@ -1,0 +1,15 @@
+{
+  "note": "W6 收口：pre_impl_backup_web 归档 findings 基线（豁免前快照；逐文件豁免见 audit_external_paths.py ALLOWED_FILES 尾段）",
+  "count": 9,
+  "files": [
+    "22_backup/pre_impl_backup_web/12_tests/portability/test_portability.py",
+    "22_backup/pre_impl_backup_web/12_tests/reports/external_path_audit.json",
+    "22_backup/pre_impl_backup_web/12_tests/reports/external_path_audit_debug.json",
+    "22_backup/pre_impl_backup_web/12_tests/reports/external_path_audit_final.json",
+    "22_backup/pre_impl_backup_web/12_tests/reports/external_path_audit_ux.json",
+    "22_backup/pre_impl_backup_web/12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+    "22_backup/pre_impl_backup_web/12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+    "22_backup/pre_impl_backup_web/12_tests/unit/test_model_integration.py",
+    "22_backup/pre_impl_backup_web/12_tests/unit/test_path_safety.py"
+  ]
+}

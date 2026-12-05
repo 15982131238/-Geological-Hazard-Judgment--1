@@ -1,0 +1,596 @@
+{
+  "schema_version": "2.0.0",
+  "report_id": "DEMO-NOT-BASED-ON-ACTUAL-IMAGE",
+  "generated_at": "2026-07-24T12:00:00+09:00",
+  "language": "zh-CN",
+  "assessment_scope": {
+    "mode": "image_only_preliminary_screening",
+    "statutory_conclusion_permitted": false,
+    "limitations": [
+      "本示例为合成演示，不对应真实现场",
+      "缺少钻探、测量、地下水和历史变形资料"
+    ]
+  },
+  "input_summary": {
+    "image_count": 1,
+    "metadata_received": {
+      "location": "某山区道路边坡",
+      "recent_rainfall": "用户称近期持续降雨"
+    },
+    "missing_critical_inputs": [
+      "可靠比例尺",
+      "拍摄时间",
+      "受威胁车辆和人员数量",
+      "岩体结构面实测数据"
+    ]
+  },
+  "executive_summary": {
+    "one_sentence": "假设图片显示道路上方陡峭岩质边坡存在张开裂隙和坡脚新鲜块石，崩塌/落石为首要候选，需先进行道路侧警戒和专业核查。",
+    "primary_hazard_candidate": "collapse_rockfall",
+    "confidence": "medium",
+    "urgency": "E3",
+    "key_evidence_ids": [
+      "OBS-001",
+      "OBS-002",
+      "OBS-003"
+    ],
+    "immediate_action": [
+      "人员和车辆避免在坡脚停留",
+      "由道路管理单位设置警戒并报告主管部门",
+      "安排专业人员在安全条件下开展应急调查"
+    ]
+  },
+  "emergency_screening": {
+    "level": "E3",
+    "rationale": "可见疑似分离块体、坡脚新鲜块石且下方为道路；单图不能确认活动速率，但潜在后果较高。",
+    "red_flags": [
+      {
+        "flag": "疑似张开裂隙",
+        "present": true,
+        "evidence_ids": [
+          "OBS-001"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "flag": "坡脚新鲜掉块",
+        "present": true,
+        "evidence_ids": [
+          "OBS-002"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "flag": "道路位于可能落石路径",
+        "present": true,
+        "evidence_ids": [
+          "OBS-003"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "actions_now": [
+      "道路侧设置临时警戒和禁止停车区",
+      "不得安排非专业人员靠近坡脚清石或量测裂缝",
+      "尽快开展现场应急调查"
+    ]
+  },
+  "image_quality": {
+    "overall": "usable_with_limits",
+    "scale_available": false,
+    "cross_image_consistency": "not_assessable",
+    "per_image": [
+      {
+        "image_id": "IMG-001",
+        "quality": "usable_with_limits",
+        "visible_zones": [
+          "局部坡面",
+          "坡脚",
+          "道路边缘"
+        ],
+        "limitations": [
+          "未见坡顶全貌",
+          "无比例尺",
+          "裂隙深度不可判断"
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-001",
+      "image_id": "IMG-001",
+      "region": {
+        "description": "坡面中上部",
+        "bbox_normalized": [
+          0.25,
+          0.1,
+          0.75,
+          0.55
+        ]
+      },
+      "category": "rock_mass",
+      "statement": "岩质坡面可见一条或多条近似张开的裂隙，将局部块体与后缘岩体分隔。",
+      "confidence": "medium",
+      "measurement": {
+        "available": false,
+        "value": null,
+        "low": null,
+        "high": null,
+        "unit": null,
+        "scale_basis": null,
+        "method": null
+      }
+    },
+    {
+      "obs_id": "OBS-002",
+      "image_id": "IMG-001",
+      "region": {
+        "description": "坡脚",
+        "bbox_normalized": [
+          0.15,
+          0.55,
+          0.8,
+          0.9
+        ]
+      },
+      "category": "rockfall_collapse_deposit",
+      "statement": "坡脚可见棱角状块石堆积，部分表面颜色较周围岩面更浅。",
+      "confidence": "medium",
+      "measurement": {
+        "available": false,
+        "value": null,
+        "low": null,
+        "high": null,
+        "unit": null,
+        "scale_basis": null,
+        "method": null
+      }
+    },
+    {
+      "obs_id": "OBS-003",
+      "image_id": "IMG-001",
+      "region": {
+        "description": "图片下部",
+        "bbox_normalized": [
+          0.0,
+          0.75,
+          1.0,
+          1.0
+        ]
+      },
+      "category": "exposed_element",
+      "statement": "道路位于坡脚附近，可能处于掉块或滚石影响方向。",
+      "confidence": "high",
+      "measurement": {
+        "available": false,
+        "value": null,
+        "low": null,
+        "high": null,
+        "unit": null,
+        "scale_basis": null,
+        "method": null
+      }
+    }
+  ],
+  "hazard_assessment": {
+    "primary_candidate": "collapse_rockfall",
+    "candidates": [
+      {
+        "rank": 1,
+        "hazard_type": "collapse_rockfall",
+        "status": "probable",
+        "confidence_score": 0.68,
+        "confidence_label": "medium",
+        "supporting_evidence_ids": [
+          "OBS-001",
+          "OBS-002",
+          "OBS-003"
+        ],
+        "contradictory_evidence": [
+          "单图无法确认块石是否近期形成"
+        ],
+        "missing_key_evidence": [
+          "结构面产状和贯通性",
+          "块体三维尺寸",
+          "历史掉块记录",
+          "坡顶裂缝"
+        ],
+        "possible_mechanism": [
+          "结构面切割形成不稳定块体",
+          "降雨入渗或风化可能降低稳定性"
+        ],
+        "activity_state": "possibly_recent_activity"
+      },
+      {
+        "rank": 2,
+        "hazard_type": "engineering_defect",
+        "status": "possible",
+        "confidence_score": 0.25,
+        "confidence_label": "low",
+        "supporting_evidence_ids": [
+          "OBS-003"
+        ],
+        "contradictory_evidence": [
+          "图片未显示明确人工支护破坏"
+        ],
+        "missing_key_evidence": [
+          "边坡设计资料",
+          "既有支护记录"
+        ],
+        "possible_mechanism": [
+          "道路开挖形成高陡临空面"
+        ],
+        "activity_state": "not_assessable"
+      }
+    ],
+    "statutory_scale_grade": "not_determinable_from_image"
+  },
+  "risk_assessment": {
+    "hazard_likelihood_screening": {
+      "level": "high",
+      "confidence": "medium",
+      "basis": [
+        "存在疑似分离裂隙和坡脚块石"
+      ],
+      "unknowns": [
+        "活动速率",
+        "降雨响应"
+      ]
+    },
+    "exposure": {
+      "level": "high",
+      "confidence": "high",
+      "basis": [
+        "道路位于坡脚附近"
+      ],
+      "unknowns": [
+        "交通流量",
+        "落石轨迹范围"
+      ]
+    },
+    "vulnerability": {
+      "level": "medium",
+      "confidence": "low",
+      "basis": [
+        "车辆和行人对落石防护能力有限"
+      ],
+      "unknowns": [
+        "既有防护设施",
+        "道路封控能力"
+      ]
+    },
+    "consequence": {
+      "level": "high",
+      "confidence": "medium",
+      "basis": [
+        "潜在落石可能造成人员伤亡和道路中断"
+      ],
+      "unknowns": [
+        "危岩体体积和能量"
+      ]
+    },
+    "overall_risk_screening": {
+      "level": "high",
+      "confidence": "medium",
+      "basis": [
+        "疑似危险源与道路暴露叠加"
+      ],
+      "unknowns": [
+        "块体稳定性和准确影响范围"
+      ]
+    },
+    "urgency": "E3"
+  },
+  "action_plan": {
+    "immediate_0_2h": [
+      "设置警戒和禁止停车区",
+      "报告道路管理及属地主管部门",
+      "人员远离坡脚和可能滚石通道"
+    ],
+    "short_2_24h": [
+      "专业人员开展安全踏勘",
+      "在安全位置进行远程摄影和掉块巡查",
+      "根据调查决定临时交通管制"
+    ],
+    "near_1_7d": [
+      "开展三维测量、结构面调查和落石轨迹初算",
+      "建立降雨与落石事件记录",
+      "比选清危、锚固和被动防护方案"
+    ],
+    "medium_long_term": [
+      "依据勘查设计实施针对性治理并建立运行期巡检"
+    ],
+    "prohibited_actions": [
+      "非专业人员进入坡脚清石",
+      "未经稳定评估在坡顶或坡脚开挖",
+      "在危岩下方长时间停留或布点"
+    ]
+  },
+  "monitoring_plan": {
+    "objectives": [
+      "识别是否持续掉块",
+      "识别裂隙或块体位移是否加速"
+    ],
+    "manual_monitoring": [
+      {
+        "item": "掉块事件",
+        "method": "安全位置视频和道路巡查",
+        "location_principle": "避开落石通道",
+        "frequency": "降雨期间和雨后加密",
+        "responsible_role": "道路管理单位与专业技术人员",
+        "safety_note": "不得在危岩正下方巡查"
+      }
+    ],
+    "instrument_monitoring": [
+      {
+        "item": "重点块体位移/倾角",
+        "method": "由专业单位选用裂缝计、倾角计或远程测量",
+        "location_principle": "经安全评估后布设",
+        "frequency": "按基线和变化速率自适应",
+        "responsible_role": "专业监测单位",
+        "safety_note": "布设和维护须制定高处及落石防护措施"
+      }
+    ],
+    "frequency_strategy": "常态低频、强降雨和异常后加密；出现加速趋势立即升级响应。",
+    "trigger_conditions": [
+      "出现新的掉块或落石声",
+      "裂隙明显扩展或块体姿态变化",
+      "连续降雨叠加异常出水",
+      "监测位移出现持续加速"
+    ],
+    "numeric_threshold_policy": "本图片初筛不设置统一数值阈值，需由专业单位依据现场基线、仪器精度、历史响应和当地预案确定。"
+  },
+  "investigation_plan": [
+    {
+      "priority": "P0",
+      "work_package": "应急工程地质调查",
+      "purpose": "确认危岩体、落石路径和道路直接威胁",
+      "methods": [
+        "安全踏勘",
+        "远程摄影测量",
+        "结构面调查",
+        "掉块新鲜度核查"
+      ],
+      "deliverables": [
+        "临时警戒范围",
+        "应急处置建议",
+        "是否需要封路的技术意见"
+      ],
+      "safety_prerequisites": [
+        "先封控高风险作业区",
+        "调查人员使用落石和高处作业防护"
+      ]
+    },
+    {
+      "priority": "P1",
+      "work_package": "三维测量与落石分析",
+      "purpose": "获得块体几何和轨迹参数",
+      "methods": [
+        "无人机或地面摄影测量",
+        "必要时激光扫描",
+        "落石轨迹计算"
+      ],
+      "deliverables": [
+        "三维模型",
+        "块体体积区间",
+        "防护设施设计输入"
+      ],
+      "safety_prerequisites": [
+        "无人机和测量点位不要求人员进入落石通道"
+      ]
+    }
+  ],
+  "treatment_options": {
+    "options": [
+      {
+        "option_id": "OPT-1",
+        "applicable_hazards": [
+          "collapse_rockfall"
+        ],
+        "strategy": "警戒管控加专业清危",
+        "components": [
+          "临时交通管制",
+          "专业清除可安全处理的小型危岩",
+          "施工期监测"
+        ],
+        "prerequisites": [
+          "确认清危不会诱发更大失稳",
+          "制定高处和落石作业方案"
+        ],
+        "contraindications": [
+          "块体巨大或后缘贯通且清危会扰动整体稳定"
+        ],
+        "expected_effect": [
+          "快速降低局部掉块风险"
+        ],
+        "residual_risk": [
+          "未清除块体仍需监测"
+        ],
+        "construction_difficulty": "high",
+        "environmental_impacts": [
+          "产生弃渣和短时交通影响"
+        ],
+        "operation_maintenance": [
+          "雨季前后复查"
+        ],
+        "cost_class": "medium",
+        "confidence": "medium",
+        "design_status": "concept_only_not_for_construction"
+      },
+      {
+        "option_id": "OPT-2",
+        "applicable_hazards": [
+          "collapse_rockfall"
+        ],
+        "strategy": "源头锚固与路径防护组合",
+        "components": [
+          "重点块体锚固",
+          "局部主动防护网",
+          "坡脚被动防护或拦石设施"
+        ],
+        "prerequisites": [
+          "结构面、块体能量和基础条件已查明"
+        ],
+        "contraindications": [
+          "无可靠锚固段或坡脚空间不足"
+        ],
+        "expected_effect": [
+          "降低块体失稳概率并拦截残余落石"
+        ],
+        "residual_risk": [
+          "极端事件可能超过防护能力"
+        ],
+        "construction_difficulty": "very_high",
+        "environmental_impacts": [
+          "施工扰动和景观影响"
+        ],
+        "operation_maintenance": [
+          "定期检查锚固、防护网和拦石设施"
+        ],
+        "cost_class": "high",
+        "confidence": "low",
+        "design_status": "concept_only_not_for_construction"
+      }
+    ],
+    "preferred_option_ids": [
+      "OPT-1",
+      "OPT-2"
+    ],
+    "selection_rationale": "先以警戒和应急调查控制现实风险，再依据块体稳定性和落石能量决定清危、锚固及路径防护的组合。"
+  },
+  "cost_estimate": {
+    "mode": "no_price",
+    "currency": "CNY",
+    "price_base_location": null,
+    "price_base_date": null,
+    "estimate_stage": "image_based_conceptual",
+    "can_numeric_total": false,
+    "reason_if_not": "缺少可靠比例尺、危岩体体积、落石能量、设计工程量、项目地区价格基期和适用定额。",
+    "quantity_basis": [
+      {
+        "item": "危岩清除",
+        "unit": "m3",
+        "low": null,
+        "base": null,
+        "high": null,
+        "formula": "经三维测量确认的可清除危岩体积",
+        "source": "待应急调查和三维测量",
+        "assumptions": [],
+        "confidence": "very_low",
+        "parameters_to_verify": [
+          "危岩体边界",
+          "施工损耗",
+          "弃渣运距"
+        ]
+      },
+      {
+        "item": "主动防护网",
+        "unit": "m2",
+        "low": null,
+        "base": null,
+        "high": null,
+        "formula": "需防护坡面投影面积×地形修正系数+搭接余量",
+        "source": "待三维地形和设计",
+        "assumptions": [],
+        "confidence": "very_low",
+        "parameters_to_verify": [
+          "坡面面积",
+          "锚固条件",
+          "边界余量"
+        ]
+      }
+    ],
+    "cost_items": [],
+    "cost_summary": {
+      "direct_work_low": null,
+      "direct_work_base": null,
+      "direct_work_high": null,
+      "other_costs_low": null,
+      "other_costs_base": null,
+      "other_costs_high": null,
+      "contingency_low": null,
+      "contingency_base": null,
+      "contingency_high": null,
+      "total_low": null,
+      "total_base": null,
+      "total_high": null
+    },
+    "exclusions": [
+      "征地及搬迁",
+      "管线迁改",
+      "长期交通绕行损失",
+      "未确定的勘查设计费用"
+    ],
+    "key_cost_drivers": [
+      "危岩体体积和施工高度",
+      "是否需要封路",
+      "锚固地层条件",
+      "防护网能级",
+      "材料和弃渣运输"
+    ],
+    "value_engineering": [
+      "先用应急调查锁定真正需处理的块体，避免全坡面过度治理",
+      "将源头处理与路径防护组合比选"
+    ],
+    "accuracy_note": "当前仅能判断造价等级，不能形成数值投资估算；取得三维测量、方案和当地价格资料后再转为 parametric 或 quota_based。"
+  },
+  "uncertainties": {
+    "critical_unknowns": [
+      "块体是否近期移动",
+      "裂隙深度和贯通性",
+      "落石轨迹与能量",
+      "道路交通暴露"
+    ],
+    "alternative_interpretations": [
+      "坡脚块石可能为历史开挖弃石而非近期崩落"
+    ],
+    "confidence_summary": "灾种候选为中等置信度，活动性和工程规模置信度低。",
+    "failure_modes_if_wrong": [
+      "若将历史弃石误判为新掉块，可能造成过度管控",
+      "若低估后缘裂隙贯通性，可能低估整体崩塌风险"
+    ]
+  },
+  "data_requests": [
+    {
+      "priority": "P0",
+      "item": "道路侧安全位置的全景与历史对比照片",
+      "why_needed": "确认坡顶、坡脚、块石来源和变化",
+      "safe_collection_method": "使用既有监控、无人机或封控后的安全位置拍摄",
+      "unsafe_for_untrained_person": false
+    },
+    {
+      "priority": "P0",
+      "item": "专业现场应急调查",
+      "why_needed": "确认是否需立即封路和清危",
+      "safe_collection_method": "由具备经验的专业人员在警戒和防护条件下实施",
+      "unsafe_for_untrained_person": true
+    },
+    {
+      "priority": "P1",
+      "item": "三维测量和结构面数据",
+      "why_needed": "计算块体规模、落石轨迹和工程量",
+      "safe_collection_method": "优先采用无人机或远程测量",
+      "unsafe_for_untrained_person": true
+    }
+  ],
+  "compliance_statement": {
+    "statutory_grade": "not_determinable_from_image",
+    "not_a_substitute_for": [
+      "地质灾害应急调查",
+      "工程勘查",
+      "危险性评估",
+      "治理工程设计",
+      "正式工程预算"
+    ],
+    "human_review_required": true,
+    "standard_basis": [
+      "GB/T 40112-2021",
+      "DZ/T 0448-2023",
+      "DZ/T 0284-2015",
+      "DZ/T 0460-2023",
+      "GB/T 38509-2020"
+    ],
+    "local_standard_check_required": true
+  }
+}

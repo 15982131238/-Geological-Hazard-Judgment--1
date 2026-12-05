@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG E40-2007 公路土工试验规程.pdf",
+    "filename": "JTG E40-2007 公路土工试验规程.pdf",
+    "sha256": "e5fd08e85bbff6a90e12efd69933110481896705999e0712326889314fcc2565",
+    "page_count": 144,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG E40",
+    "year": "2007",
+    "title": "公路土工试验规程",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG E40-2007 公路土工试验规程.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 144,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

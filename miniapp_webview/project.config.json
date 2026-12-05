@@ -1,0 +1,11 @@
+{
+  "description": "地灾隐患智能判断（web-view 套壳）",
+  "packOptions": { "ignore": [], "include": [] },
+  "setting": { "urlCheck": false, "es6": true, "minified": true, "newFeature": true },
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "appid": "wxYOUR_APPID_HERE",
+  "projectname": "geohazard-miniprogram",
+  "miniprogramRoot": "./",
+  "condition": {}
+}

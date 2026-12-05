@@ -1,0 +1,45 @@
+<!-- ⑨ 成员管理 screen-members（定稿 L183-195）：姓名(+账号名) + 身份标注；移除/邀请仅创建者 -->
+<view class="page">
+  <view class="topbar">
+    <view class="back" bindtap="onBack">←</view>
+    <view class="ptitle">成员 · {{projectName}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted">加载中…</view>
+  <view wx:elif="{{error}}" class="errbox">
+    <view class="muted">加载失败：{{error}}</view>
+    <button class="btn ghost small" bindtap="onRetry">重试</button>
+  </view>
+
+  <block wx:else>
+    <view class="card">
+      <view wx:for="{{members}}" wx:key="user_id" class="row">
+        <view class="who">
+          <!-- GET /projects/{pid}/members 只返回 active 行（已移除/被拒者不出现在列表），
+               故此处不再渲染「已停用」分支（评审 W6#10：原分支不可达） -->
+          <view class="name">{{item.display_name}}</view>
+          <view class="muted">{{item.username}}<text wx:if="{{item.department}}"> · {{item.department}}</text></view>
+        </view>
+        <view class="role-tag">{{item.role_label}}</view>
+        <button wx:if="{{isCreator && item.role !== 'owner'}}" class="btn danger small"
+                bindtap="onRemove" data-uid="{{item.user_id}}" data-name="{{item.display_name}}">移除</button>
+      </view>
+      <view wx:if="{{members.length === 0}}" class="muted">暂无成员</view>
+    </view>
+
+    <view class="card" wx:if="{{pending.length}}">
+      <view class="label">待接受</view>
+      <view wx:for="{{pending}}" wx:key="user_id" class="row">
+        <view class="who">
+          <view class="name">{{item.display_name}}</view>
+          <view class="muted">{{item.username}}<text wx:if="{{item.department}}"> · {{item.department}}</text></view>
+        </view>
+        <view class="role-tag pending">待接受</view>
+      </view>
+    </view>
+
+    <view class="footer" wx:if="{{isCreator}}">
+      <button class="btn" bindtap="onInvite">＋ 邀请成员</button>
+    </view>
+  </block>
+</view>

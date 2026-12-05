@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG B05-2015 公路项目安全性评价规范.pdf",
+    "filename": "JTG B05-2015 公路项目安全性评价规范.pdf",
+    "sha256": "2104deac46b10f1d09dda695ff6ffe4269e6edd826db61466badc41c5b21f2c7",
+    "page_count": 75,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG B05",
+    "year": "2015",
+    "title": "公路项目安全性评价规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG B05-2015 公路项目安全性评价规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 75,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

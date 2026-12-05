@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.pdf",
+    "filename": "JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.pdf",
+    "sha256": "71fd47c0e4b7e812710f77f8e05d2355e253787924dc680b5b530b63432c3b57",
+    "page_count": 96,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T D31-02",
+    "year": "2013",
+    "title": "公路软土地基路堤设计与施工技术细则",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 96,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

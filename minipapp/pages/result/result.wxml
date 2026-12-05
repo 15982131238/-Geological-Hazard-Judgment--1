@@ -1,0 +1,149 @@
+<view class="container">
+  <!-- L1：结论速览（output_structure.md:10 image_quality / :11 summary / :12 hazard_type；
+       评审 #6：字段取值在 JS 层 vm 一次算好，wxml 只读 vm.*，data-src 标注数据源字段。
+       评审 #25 注记：6.2 要求 urgency_level/overall_risk 归 L1——本期最小版落在 L2，偏离已登记） -->
+  <view class="card layer-1">
+    <view class="title">L1 结论速览</view>
+    <view wx:if="{{degraded}}" class="muted">[兼容模式] 旧 schema / 缺字段以降级占位呈现</view>
+    <view class="row" data-src="image_quality">
+      <text class="muted">图像质量：</text>
+      <text class="tag">{{vm.imageQuality}}</text>
+    </view>
+    <view class="row" data-src="hazard_type">
+      <text class="muted">主灾种：</text>
+      <text class="tag tag-primary">{{vm.primary}}</text>
+      <text wx:if="{{vm.confidence}}" class="muted" style="margin-left: 8rpx;">置信度 {{vm.confidence}}</text>
+    </view>
+    <view class="text" data-src="summary">{{vm.summaryText}}</view>
+  </view>
+
+  <!-- L2：关键依据（:13 risk_assessment / :16 cause_chain / :17 observations_summary） -->
+  <view class="card layer-2">
+    <view class="title">L2 关键依据</view>
+    <view class="row" data-src="risk_assessment">
+      <text class="muted">紧急程度：</text>
+      <text class="tag tag-warn" data-src="risk_assessment.urgency_level">{{vm.urgency}}</text>
+      <text class="muted" style="margin-left: 16rpx;">综合风险：</text>
+      <text class="tag" data-src="risk_assessment.overall_risk">{{vm.overallRisk}}</text>
+    </view>
+    <view class="text" data-src="observations_summary">{{vm.observations}}</view>
+    <!-- W5（W2 映射表）：成因要点 → vm.causeText（record.cause_summary 优先，回落报告 observations_summary） -->
+    <view class="text" data-src="record.cause_summary">
+      <text class="muted">成因要点：</text>{{vm.causeText}}
+    </view>
+    <view wx:if="{{vm.causeChain.length}}" data-src="cause_chain">
+      <view class="sub-title">致灾链</view>
+      <view wx:for="{{vm.causeChain}}" wx:key="stage" wx:for-item="it" wx:for-index="cidx" class="text">
+        <text class="tag">{{it.stage || '阶段'}}</text>
+        <text style="margin-left: 8rpx;">{{it.statement || '—'}}</text>
+        <text wx:if="{{it.source_ids && it.source_ids.length}}" class="muted" style="margin-left: 8rpx;">
+          <block wx:for="{{it.source_ids}}" wx:for-item="sid" wx:for-index="sidx" wx:key="*this" data-src="cause_chain.source_ids">
+            <block wx:if="{{refs.length > 0 && chainRefs[cidx] && chainRefs[cidx][sidx]}}">
+              <image class="ref-img" src="{{chainRefs[cidx][sidx]}}" mode="aspectFill" />
+            </block>
+            <block wx:else>
+              <text class="tag tag-warn">{{sid}}</text>
+            </block>
+          </block>
+        </text>
+      </view>
+    </view>
+    <view wx:else class="muted">致灾链：—</view>
+  </view>
+
+  <!-- L3.① 决策重点：专业描述段（output_structure.md:15 geological_narrative；
+       方案 6.1 要求独立成卡且默认展开，评审 #26） -->
+  <view class="card layer-3" data-src="geological_narrative">
+    <view class="title">L3.① 专业描述（决策重点）</view>
+    <view class="text">{{vm.narrative || '—'}}</view>
+  </view>
+
+  <!-- L3 其余分区（output_structure.md:14/:18-22，折叠默认收起） -->
+  <view class="card layer-3">
+    <view class="title row-between" bindtap="onToggleL3">
+      <text>L3 完整报告（点击{{l3Expanded ? '折叠' : '展开'}}）</text>
+      <text class="muted">{{l3Expanded ? '▲' : '▼'}}</text>
+    </view>
+    <block wx:if="{{l3Expanded}}">
+      <view class="sub-title" data-src="geological_conditions">地质条件</view>
+      <view wx:if="{{vm.geoConditions.length}}">
+        <view wx:for="{{vm.geoConditions}}" wx:key="dimension" wx:for-item="gc" class="text">
+          <text class="tag">{{gc.dimension || '维度'}}</text>
+          <text style="margin-left: 8rpx;">{{gc.observation || '—'}}</text>
+          <view wx:if="{{gc.interpretation}}" class="muted">推断：{{gc.interpretation}}</view>
+        </view>
+      </view>
+      <view wx:else class="muted">地质条件：—</view>
+
+      <view class="sub-title" data-src="cost_assessment">造价参考</view>
+      <view class="text">
+        模式：{{vm.costMode}}
+        <view wx:if="{{vm.costLow != null}}" style="margin-top: 6rpx;">
+          暂估 {{vm.costLow}}–{{vm.costHigh}} 万元
+        </view>
+      </view>
+
+      <view wx:if="{{vm.treatmentImmediate.length}}" class="text" data-src="treatment_options">
+        <view class="sub-title">治理 A/B/C（应急/常规/加强）</view>
+        <view wx:for="{{vm.treatmentImmediate}}" wx:key="*this" class="text">· {{item}}</view>
+      </view>
+
+      <view wx:if="{{vm.immediate.length}}" class="text" data-src="immediate_actions">
+        <view class="sub-title">立即措施</view>
+        <view wx:for="{{vm.immediate}}" wx:key="*this" class="text">· {{item}}</view>
+      </view>
+
+      <view wx:if="{{vm.prohibited.length}}" class="text" data-src="prohibited_actions">
+        <view class="sub-title">禁止事项</view>
+        <view wx:for="{{vm.prohibited}}" wx:key="*this" class="text">· {{item}}</view>
+      </view>
+
+      <view wx:if="{{vm.normative.length}}" class="text" data-src="normative_references">
+        <view class="sub-title">规范引用</view>
+        <view wx:for="{{vm.normative}}" wx:key="chunk_id" wx:for-item="nr" class="muted">· {{nr.standard_number || ''}} {{nr.standard_name || ''}}</view>
+      </view>
+
+      <!-- W5（W2 映射表）：治理方案要点 → vm.planText；造价暂估 → vm.costText
+           （record 覆盖层优先，回落 treatment_options / cost_assessment） -->
+      <view class="text" data-src="record.plan_summary">
+        <view class="sub-title">治理方案要点</view>
+        <view class="text">{{vm.planText || '—'}}</view>
+      </view>
+      <view class="text" data-src="record.cost_digest">
+        <view class="sub-title">造价暂估</view>
+        <view class="text">{{vm.costText || '—'}}</view>
+      </view>
+
+      <view wx:if="{{degraded}}" class="muted" style="margin-top: 16rpx;">[兼容模式提示] 本报告为旧 schema，部分字段无法完整呈现；详情见原始 JSON。</view>
+    </block>
+  </view>
+
+  <!-- W5（定稿 §四⑥ L141-150）：底部固定 判别人 + 时间 + 标签；[修改] 仅判别人本人可见 -->
+  <!-- 操作（次级入口；每屏一个主任务：主操作固定底栏，见下） -->
+  <view class="card secondary-ops">
+    <button class="btn btn-secondary" bindtap="onViewDetail">查看详情页</button>
+    <button class="btn btn-secondary" bindtap="onCopyAll" style="margin-top: 16rpx;">📋 复制全部文本</button>
+    <button class="btn btn-secondary" bindtap="onAgain" style="margin-top: 16rpx;">🔄 重新分析</button>
+  </view>
+
+  <!-- W5（定稿 §一.1「每屏一个主任务，底部唯一主按钮」+ §四⑥ L141-150 线框）：
+       底栏固定「判别人：X 时间」+ 标签行，[修改] 为唯一主操作（仅判别人本人） -->
+  <view class="metabar">
+    <view class="metabar-line" data-src="analysis-tasks.owner_name">{{ownerLine || '判别人：—'}}</view>
+    <view class="row tags" wx:if="{{recordTags.length}}">
+      <text wx:for="{{recordTags}}" wx:for-item="tag" wx:key="*this" class="tag">#{{tag}}</text>
+    </view>
+    <block wx:if="{{canEdit}}">
+      <button class="btn" bindtap="onEdit">修改</button>
+    </block>
+    <view wx:elif="{{canEditKnown}}" class="muted">仅判别人可修改</view>
+    <block wx:else>
+      <view class="muted">{{metaError || '记录信息加载中…'}}</view>
+      <button class="btn btn-secondary" bindtap="onRetryMeta">重试</button>
+    </block>
+  </view>
+
+  <view class="footer">
+    <text class="muted">仅供现场辅助初判参考，不替代专业鉴定</text>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-vision-extraction.json",
+  "title": "Geohazard Vision Extraction (Lightweight)",
+  "description": "视觉模型只需输出它能从图片中看到的内容；其余字段由后端装配补全。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["image_quality", "observations", "hazard_candidates", "emergency_screening"],
+  "properties": {
+    "image_quality": {
+      "type": "object",
+      "required": ["overall"],
+      "properties": {
+        "overall": {
+          "type": "string",
+          "enum": ["usable_for_assessment", "partially_usable", "description_only", "unusable"]
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "description": "直接可见的事实，不混入推断或建议。证据不足时留空数组。",
+      "items": {
+        "type": "object",
+        "required": ["obs_id", "description", "confidence"],
+        "properties": {
+          "obs_id": { "type": "string", "pattern": "^OBS-[0-9]{3,}$" },
+          "image_id": { "type": "string" },
+          "region": { "type": "string", "description": "坡顶/坡面/坡脚/沟道/承灾体等" },
+          "category": { "type": "string" },
+          "description": { "type": "string", "description": "直接可见的事实描述" },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low", "cannot_determine"] },
+          "scaled_metric_available": { "type": "boolean", "description": "无比例尺时必须 false" }
+        }
+      }
+    },
+    "hazard_candidates": {
+      "type": "array",
+      "description": "灾种候选；证据不足时返回单个 evidence_insufficient 候选。",
+      "items": {
+        "type": "object",
+        "required": ["name", "confidence_score"],
+        "properties": {
+          "name": { "type": "string" },
+          "confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "supporting_evidence": { "type": "array", "items": { "type": "string" } },
+          "missing_key_evidence": { "type": "array", "items": { "type": "string" } },
+          "emergency_implication": { "type": "string", "enum": ["none", "watch", "restrict", "evacuate"] }
+        }
+      }
+    },
+    "emergency_screening": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": { "type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"] },
+        "rationale": { "type": "string" }
+      }
+    },
+    "immediate_actions": {
+      "type": "array",
+      "description": "立即措施（0-2小时）；E3/E4 必须含撤离/警戒/报告/专业核查。",
+      "items": { "type": "string" }
+    },
+    "prohibited_actions": {
+      "type": "array",
+      "description": "禁止事项：不得建议人员进入危险区补拍/测量/清危。",
+      "items": { "type": "string" }
+    },
+    "missing_information": {
+      "type": "array",
+      "description": "需要补充的资料。",
+      "items": { "type": "string" }
+    },
+    "summary": { "type": "string", "description": "一句话概述" }
+  }
+}

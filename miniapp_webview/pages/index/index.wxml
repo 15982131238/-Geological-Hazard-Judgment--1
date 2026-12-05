@@ -1,0 +1,11 @@
+<view class="page">
+  <web-view src="{{url}}" binderror="onError" bindload="onLoad" />
+  <view class="loading" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <view class="text">正在加载</view>
+  </view>
+  <view class="error" wx:if="{{errored}}">
+    <view class="text">加载失败</view>
+    <button class="retry" bindtap="onRetry">点击重试</button>
+  </view>
+</view>

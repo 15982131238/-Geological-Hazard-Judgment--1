@@ -1,0 +1,9 @@
+{
+  "name": "geohazard-mp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "地灾隐患智能判读小程序（WorkBuddy 云服务版）",
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "version": "2.0.0",
+  "language": "zh-CN",
+  "general": {
+    "disclaimer": "本向导按灾种动态引导补拍。每步必须包含：拍摄目标 / 安全站位 / 禁止行为 / 示例说明 / 是否必须 / 当前是否已满足。"
+  },
+  "guides": [
+    {
+      "hazard_family": "rockfall",
+      "label": "岩质陡坡危岩 / 崩塌 / 落石",
+      "steps": [
+        {
+          "step_id": "RF-1",
+          "name": "全景",
+          "goal": "用全景镜头记录整个坡面与坡脚",
+          "safety_position": "应在警戒线外、可撤退的安全区；不得靠近坡脚",
+          "prohibited": ["不得贴近坡面拍照", "不得越过警戒线", "不得在下坡方向长时间停留"],
+          "example": "远景包含坡顶、坡面、坡脚和坡脚目标",
+          "required": true,
+          "satisfied": false
+        },
+        {
+          "step_id": "RF-2",
+          "name": "坡顶",
+          "goal": "记录坡顶节理、植被与积水情况",
+          "safety_position": "如无法到达坡顶，不要强行接近",
+          "prohibited": ["不得独自攀爬", "不得使用单点安全带"],
+          "example": "坡顶裂缝、积水、植被痕迹",
+          "required": true,
+          "satisfied": false
+        },
+        {
+          "step_id": "RF-3",
+          "name": "坡脚",
+          "goal": "记录坡脚堆积体与受威胁对象",
+          "safety_position": "坡脚应处于可快速撤离位置",
+          "prohibited": ["不得在坡脚长时间停留", "不得沿坡脚行走采样"],
+          "example": "块石粒径、堆积扇、建筑/道路",
+          "required": true,
+          "satisfied": false
+        },
+        {
+          "step_id": "RF-4",
+          "name": "裂缝 / 结构面",
+          "goal": "近景抓拍明显裂缝、节理、断层",
+          "safety_position": "使用远摄镜头或长焦",
+          "prohibited": ["不得敲击松动块体", "不得用力扳动块体"],
+          "example": "节理分组、张开度、贯通性",
+          "required": true,
+          "satisfied": false
+        },
+        {
+          "step_id": "RF-5",
+          "name": "落石历史",
+          "goal": "记录历史落石痕迹",
+          "safety_position": "安全距离",
+          "prohibited": ["不得清危", "不得自行撬动落石"],
+          "example": "旧崩积痕迹、堆积扇粒径",
+          "required": false,
+          "satisfied": false
+        },
+        {
+          "step_id": "RF-6",
+          "name": "排水",
+          "goal": "记录坡面/坡脚排水状态",
+          "safety_position": "坡脚安全区",
+          "prohibited": ["不得堵塞排水"],
+          "example": "沟渠完整性、堵塞、积水点",
+          "required": false,
+          "satisfied": false
+        },
+        {
+          "step_id": "RF-7",
+          "name": "受威胁对象",
+          "goal": "记录受威胁建筑/道路/线路",
+          "safety_position": "通行区外",
+          "prohibited": ["不得进入受威胁建筑内部拍照"],
+          "example": "建筑外、道路标线、桥塔、电塔",
+          "required": true,
+          "satisfied": false
+        }
+      ]
+    },
+    {
+      "hazard_family": "landslide",
+      "label": "滑坡 / 不稳定斜坡",
+      "steps": [
+        {"step_id": "LS-1", "name": "全景", "goal": "坡面整体", "safety_position": "安全距离", "prohibited": ["不得接近裂隙"], "example": "坡体+坡脚", "required": true, "satisfied": false},
+        {"step_id": "LS-2", "name": "坡顶裂缝", "goal": "弧形/贯通裂缝", "safety_position": "警戒线外", "prohibited": ["不得测量张开度靠近"], "example": "弧形拉张", "required": true, "satisfied": false},
+        {"step_id": "LS-3", "name": "坡脚鼓胀", "goal": "前缘鼓胀/剪出", "safety_position": "远距离", "prohibited": ["不得踩踏鼓胀区"], "example": "前缘剪出", "required": true, "satisfied": false},
+        {"step_id": "LS-4", "name": "排水", "goal": "截/排/沟状态", "safety_position": "安全", "prohibited": [], "example": "堵塞/积水", "required": false, "satisfied": false},
+        {"step_id": "LS-5", "name": "受威胁对象", "goal": "建筑/道路/管线", "safety_position": "通行区外", "prohibited": [], "example": "外立面裂缝", "required": true, "satisfied": false}
+      ]
+    },
+    {
+      "hazard_family": "debris_flow",
+      "label": "泥石流",
+      "steps": [
+        {"step_id": "DF-1", "name": "沟道物源", "goal": "松散堆积", "safety_position": "高陡坎上方", "prohibited": ["不得下沟拍照"], "example": "沟床堆积", "required": true, "satisfied": false},
+        {"step_id": "DF-2", "name": "流通区", "goal": "纵坡与堵点", "safety_position": "侧向", "prohibited": [], "example": "卡口", "required": true, "satisfied": false},
+        {"step_id": "DF-3", "name": "堆积扇", "goal": "历史冲淤与建筑", "safety_position": "扇缘", "prohibited": ["不得进入扇面"], "example": "扇形堆积", "required": true, "satisfied": false}
+      ]
+    },
+    {
+      "hazard_family": "sinkhole",
+      "label": "地面塌陷",
+      "steps": [
+        {"step_id": "SK-1", "name": "塌陷坑", "goal": "坑口周界", "safety_position": "警戒线外", "prohibited": ["不得探身入坑"], "example": "圆形/椭圆坑", "required": true, "satisfied": false},
+        {"step_id": "SK-2", "name": "周围变形", "goal": "地面裂缝/沉降", "safety_position": "安全", "prohibited": [], "example": "同心圆裂缝", "required": true, "satisfied": false}
+      ]
+    },
+    {
+      "hazard_family": "generic",
+      "label": "通用补充",
+      "steps": [
+        {"step_id": "G-1", "name": "比例尺", "goal": "近景放置已知尺寸物体", "safety_position": "安全", "prohibited": [], "example": "硬币/卷尺/标尺", "required": true, "satisfied": false},
+        {"step_id": "G-2", "name": "GPS/时间戳", "goal": "现场记录时间与位置", "safety_position": "安全", "prohibited": [], "example": "EXIF GPS 或后期记录", "required": true, "satisfied": false}
+      ]
+    }
+  ]
+}

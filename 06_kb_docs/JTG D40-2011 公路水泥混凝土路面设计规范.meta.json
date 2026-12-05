@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG D40-2011 公路水泥混凝土路面设计规范.pdf",
+    "filename": "JTG D40-2011 公路水泥混凝土路面设计规范.pdf",
+    "sha256": "a434746cd1468fcae8b953e8b69895d6a5b93ec773510c301db60a6af926b802",
+    "page_count": 114,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG D40",
+    "year": "2011",
+    "title": "公路水泥混凝土路面设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG D40-2011 公路水泥混凝土路面设计规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 114,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

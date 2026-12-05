@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-07-24T11:53:49.309658+00:00",
+  "src_root": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro",
+  "dst_root": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream",
+  "stats": {
+    "copied": 25,
+    "skipped": 0,
+    "errors": 0,
+    "excluded": 2,
+    "total_files_seen": 27
+  },
+  "rules": {
+    "exclude_file_patterns": [
+      "*.pyc",
+      "*.pyo",
+      ".ds_store",
+      ".env",
+      ".env.example",
+      "thumbs.db"
+    ],
+    "exclude_dir_names": [
+      ".git",
+      ".venv",
+      "__pycache__",
+      "_rebuild_tools",
+      "build",
+      "dist",
+      "env",
+      "node_modules",
+      "venv",
+      "公司管理文件",
+      "法律",
+      "索引资料_kb"
+    ],
+    "exclude_dir_suffixes": [
+      "_kb"
+    ]
+  },
+  "records": [
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\SKILL.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\SKILL.md",
+      "sha256": "56d07077207797833c2a92a9062bd8b05f7b22bf1bef6d51d1c1ae67c98ec19e",
+      "size": 25789,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\docs\\README.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\docs\\README.md",
+      "sha256": "e7d6c0edb0ff031dfe90eb2f568dc36196e6bcc0af242f7cab5d1bf05cc46836",
+      "size": 8308,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\eval_report.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\eval_report.md",
+      "sha256": "33458aae8e83edaa93576249121f5ba3f845545636ee61cf62e93d1d482a4c30",
+      "size": 2046,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\graph_schema.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\graph_schema.md",
+      "sha256": "dc3f267ed9b2546d0a9cfb3afe3da1ba3a83c19724937d2dac6562c5657cd6cb",
+      "size": 5794,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\quick_start.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\quick_start.md",
+      "sha256": "f4e43e255137598b846eb4c123a8db96ddc4f2395f33dc49ef4a1c0318a6e0aa",
+      "size": 3979,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\retrieval_prompt.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\retrieval_prompt.md",
+      "sha256": "1123ba86eb4e26a85d058118f13d57b219886ffb78a2f29af19300a3a446ca36",
+      "size": 7689,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\tree_schema.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\tree_schema.md",
+      "sha256": "3a275af7556e201405e6e90413da8505b7146b4a4316eae584986093f5edb2c4",
+      "size": 5601,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\tuning_guide.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\tuning_guide.md",
+      "sha256": "9b6e4dde35af0e2c58dd825363c1f5aae9ef79f371601527684846448eb8a498",
+      "size": 7848,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\.env",
+      "dst": "(excluded)",
+      "rel": "scripts/.env",
+      "status": "excluded",
+      "reason": "match_exclude_rule"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\auto_build.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\auto_build.py",
+      "sha256": "0263a7d4f6043d45df0edb551fe5092fa2a198b4f74aa0b566a61022c7b966b9",
+      "size": 7966,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\build.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\build.py",
+      "sha256": "0b6dfedd839d32924ff5629ec89a3ca7009a01e7c53ee3f33ca129c216b2550e",
+      "size": 22665,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\convert.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\convert.py",
+      "sha256": "cc452e19576ef89935deba5aa73f423f79579f16144bc61d004ea34bcc878d82",
+      "size": 15983,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\default_config.json",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\default_config.json",
+      "sha256": "1b2a1d392c78a18aff8b7a98c3856acd816e4e3b8748ee69270b6340682cce99",
+      "size": 1182,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\enhance_graph_nodes.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\enhance_graph_nodes.py",
+      "sha256": "f0d90a2e09aba6350c142768b75850d321655eeb0f5480a4424c0da98750ae19",
+      "size": 6011,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\extract_graph_auto.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\extract_graph_auto.py",
+      "sha256": "c76578e2299418d2f718cacf3453bea930308ec85bf5887dc4f93c9b1ceb415b",
+      "size": 9990,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\fix_empty_files.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\fix_empty_files.py",
+      "sha256": "b60f91178b8a93837f9391436d77cb8c52c4deb32676962cc08a4e1f55c0ed47",
+      "size": 4418,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\llm_client.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\llm_client.py",
+      "sha256": "785955b9d3e9f32a9d46c4a93ff044fcfe703f727e4ccd84cc340dc7954a2270",
+      "size": 6114,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\llm_enhance_graph.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\llm_enhance_graph.py",
+      "sha256": "18b595a3cb263c64825ac8bd94c45a6cc0e9e7006c02a9c4a5b9cf8bc391f458",
+      "size": 13656,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\merge.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\merge.py",
+      "sha256": "67b0c5a6be124d20e1c6d6ba8436bf31954ba55d1ad74bd44f10de8ab2290c99",
+      "size": 18900,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\scan.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\scan.py",
+      "sha256": "0385344609800026c0caceeed21280b33a5c5733b9ec055454992f0b1f1dd981",
+      "size": 4793,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\validate_json.py",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\scripts\\validate_json.py",
+      "sha256": "d35999abcc78efb487f9bd3e37feaaa4b51982ddc1af41c6b01fdab720bd7dd4",
+      "size": 3217,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\examples\\kbindexpro-talk\\index.html",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\examples\\kbindexpro-talk\\index.html",
+      "sha256": "e65a9f884c2f40b203cf4e10f7a79dc690cb6a2522d0fded538d7bb1aeb22a6e",
+      "size": 25618,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\examples\\kbindexpro-talk\\style.css",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\examples\\kbindexpro-talk\\style.css",
+      "sha256": "bff2b1e286c3c50245303a9035428cb927d05bfe65a563782b50b45daaa2d3a8",
+      "size": 1463,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\prompts\\cross_doc_insight.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\prompts\\cross_doc_insight.md",
+      "sha256": "1ed92496ff4ead66c7bd2d01ad8e18f0e5dd1854b6fad799d1534d5623d7619a",
+      "size": 1240,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\prompts\\graph_enhance.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\prompts\\graph_enhance.md",
+      "sha256": "5b9b4d237fb2b823f3ac7120b107585f7afba50c20dee85f377978aac4f02133",
+      "size": 781,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\references\\prompts\\tree_enhance.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\04_kbindexpro\\04_kbindexpro_upstream\\references\\prompts\\tree_enhance.md",
+      "sha256": "869408ad347837fd549facbd1a46a39f2050e57e431e327a1f1925231ffb7518",
+      "size": 893,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\31_minimax_web_api\\企业级AI\\交通-agent\\KBIndexPro（索引）\\KBIndexPro\\scripts\\__pycache__\\llm_client.cpython-312.pyc",
+      "dst": "(excluded)",
+      "rel": "scripts/__pycache__/llm_client.cpython-312.pyc",
+      "status": "excluded",
+      "reason": "match_exclude_rule"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "note": "W1 评审 #8/#17 附件：22_backup/ 冻结备份归档的路径审计 findings 重建（is_in_allow 全关扫描）。历史 35 条 findings 报告（12_tests/reports/external_path_audit_ux.json，generated_at 2026-09-26T14:10:50Z，scanned=997）= devtools_automation.py 1 条 + 备份树 34 条；该 JSON 已被测试重跑覆盖，devtools 硬编码盘符缺陷已真实修复（改为 Path(__file__) 推导），无法逐字节复现原始报告。本重建（全关豁免）得备份树 46 条/8 文件，与历史 34 条的差异可完全解释：备份树内 pre_impl_backup/16_scripts/audit_external_paths.py（扫描脚本副本，12 条）在历史运行中被 ALLOWED_FILES 的 endswith('16_scripts/audit_external_paths.py') 规则静默豁免，46-12=34 逐文件吻合（10+1+14+1+1+5+2=34）。基线失败本身可由修复工单附带的 pytest 输出证实（FAILED test_ux_13_14_external_path_audit，AssertionError 35 items，2026-09-26T14:10:50Z）。",
+  "reconstructed_at": "2026-09-26T15:59:36.901647+00:00",
+  "scope": "22_backup/（豁免关闭）",
+  "findings_total": 46,
+  "files_with_findings": {
+    "22_backup/pre_impl_backup/12_tests/portability/test_portability.py": 10,
+    "22_backup/pre_impl_backup/12_tests/reports/external_path_audit.json": 1,
+    "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json": 14,
+    "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_final.json": 1,
+    "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_ux.json": 1,
+    "22_backup/pre_impl_backup/12_tests/unit/test_model_integration.py": 5,
+    "22_backup/pre_impl_backup/12_tests/unit/test_path_safety.py": 2,
+    "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py": 12
+  },
+  "findings": [
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_final.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/reports/external_path_audit_ux.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/unit/test_path_safety.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/12_tests/unit/test_path_safety.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "external_path",
+      "pattern": "E:/科研+论文/31_minimax_web_api/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "L:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "I:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "Z:/"
+    },
+    {
+      "file": "22_backup/pre_impl_backup/16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "D:/"
+    }
+  ]
+}

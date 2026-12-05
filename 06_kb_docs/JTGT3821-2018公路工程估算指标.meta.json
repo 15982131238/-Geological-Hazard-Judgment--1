@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTGT3821-2018公路工程估算指标.pdf",
+    "filename": "JTGT3821-2018公路工程估算指标.pdf",
+    "sha256": "830cb07a3e6d16eee0a341a3c2818c9ef3e04fea94287be0b4d7ea6f0ad8b536",
+    "page_count": 489,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T 3821",
+    "year": "2018",
+    "title": "公路工程估算指标",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTGT3821-2018公路工程估算指标.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 489,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

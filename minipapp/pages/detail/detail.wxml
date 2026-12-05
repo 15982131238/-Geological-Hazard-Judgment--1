@@ -1,0 +1,52 @@
+<view class="container">
+  <block wx:if="{{ summary.hazard_type }}">
+    <view class="section-title">灾种识别</view>
+    <view class="card">
+      <view class="text">主：{{ summary.hazard_type.primary || '—' }}</view>
+      <view class="muted" wx:if="{{ summary.hazard_type.alternatives }}">备选：{{ summary.hazard_type.alternatives.join('、') }}</view>
+      <view class="muted" wx:if="{{ summary.hazard_type.confidence }}">置信度：{{ summary.hazard_type.confidence }}</view>
+    </view>
+  </block>
+
+  <block wx:if="{{ summary.summary }}">
+    <view class="section-title">概述</view>
+    <view class="card"><view class="text">{{ summary.summary }}</view></view>
+  </block>
+
+  <block wx:if="{{ report.geological_narrative }}">
+    <view class="section-title">地质条件</view>
+    <view class="card"><view class="text">{{ report.geological_narrative }}</view></view>
+  </block>
+
+  <block wx:if="{{ summary.cost_assessment }}">
+    <view class="section-title">造价判断</view>
+    <view class="card">
+      <view class="text">模式：{{ summary.cost_assessment.mode }}{{ summary.cost_assessment.readiness_level ? '（就绪度 ' + summary.cost_assessment.readiness_level + '）' : '' }}</view>
+      <view class="text" wx:if="{{ summary.cost_assessment.preliminary_estimate && summary.cost_assessment.preliminary_estimate.low != null }}">
+        暂估：{{ summary.cost_assessment.preliminary_estimate.low }}–{{ summary.cost_assessment.preliminary_estimate.high }} 万元
+      </view>
+      <view class="muted" wx:if="{{ summary.cost_assessment.cost_complexity }}">复杂度：{{ summary.cost_assessment.cost_complexity }}</view>
+      <view class="text" wx:if="{{ summary.cost_assessment.main_cost_components && summary.cost_assessment.main_cost_components.length }}" style="margin-top:16rpx;">
+        <view style="font-weight:600;">主要费用组成：</view>
+        <view wx:for="{{ summary.cost_assessment.main_cost_components }}" wx:key="*this" class="muted">• {{ item }}</view>
+      </view>
+      <view class="text" wx:if="{{ summary.cost_assessment.quantity_formulas && summary.cost_assessment.quantity_formulas.length }}" style="margin-top:16rpx;">
+        <view style="font-weight:600;">工程量估算公式：</view>
+        <view wx:for="{{ summary.cost_assessment.quantity_formulas }}" wx:key="*this" class="muted">• {{ item }}</view>
+      </view>
+      <view class="muted" wx:if="{{ summary.cost_assessment.accuracy_note }}" style="margin-top:12rpx;">{{ summary.cost_assessment.accuracy_note }}</view>
+    </view>
+  </block>
+
+  <block wx:if="{{ summary.normative_references && summary.normative_references.length }}">
+    <view class="section-title">规范引用</view>
+    <view class="card">
+      <view wx:for="{{ summary.normative_references }}" wx:key="*this" class="text" style="margin-top: 8rpx;">
+        <text wx:if="{{ item.standard_number }}">{{ item.standard_number }}</text>
+        <text wx:if="{{ item.standard_name }}">《{{ item.standard_name }}》</text>
+      </view>
+    </view>
+  </block>
+
+  <button class="btn" bindtap="onCopyAll">📋 复制完整 JSON</button>
+</view>

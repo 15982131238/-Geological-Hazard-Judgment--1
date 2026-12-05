@@ -1,0 +1,85 @@
+project:
+  name: geohazard_image_investigator
+  version: 2.1.0
+  single_root: true
+  self_contained: true
+
+paths:
+  root: .
+  skills: 02_skills
+  standards: 05_standards
+  kb_docs: 06_kb_docs
+  index: 07_kb_index
+  audit_db: 10_audit/audit.sqlite
+  audit_traces: 10_audit/traces
+  cache: 11_runtime/cache
+  data: 11_runtime/data
+  logs: 11_runtime/logs
+  backend: 13_backend
+  tests: 12_tests
+  scripts: 16_scripts
+  meta: 00_meta
+  docs: 20_docs
+  versions: 21_versions
+  backup: 22_backup
+  # 说明：08_kb_retrieval 与 09_reports 已废弃
+  # —— 检索统一走 07_kb_index；报告统一走 00_meta/00_manifests/20_docs
+
+index:
+  bm25:
+    k1: 1.5
+    b: 0.75
+    chunk_size: 800
+    chunk_overlap: 80
+  enabled_stores:
+    - bm25
+  disabled_stores:
+    - vector_local   # 必须明确：未启用本地 embedding
+  model_status: not_configured
+
+cost:
+  modes:
+    - no_price
+    - parametric
+    - quota_based
+  default_mode: no_price
+
+backend:
+  host: 127.0.0.1
+  port: 1003
+  title: Geohazard Image Investigator API
+  cors_origins:
+    - "https://GeologicalDisaster.jtsjai.host"  # 生产域名（前端同源，2026-09-09 收紧）
+    - "http://127.0.0.1:1003"                  # 本地开发同源直连
+    - "http://localhost:1003"
+
+safety:
+  forbid_user_to_enter_hazard: true
+  no_precise_geometry_without_scale: true
+  statutory_grade_default: not_determinable_from_image
+  forbid_unverified_quotation: true
+  cost_modes_required: 3
+  emergency_levels: [E0, E1, E2, E3, E4]
+
+external:
+  source_root: <imported-only; not a runtime dependency>
+  release_excludes:
+    - "*.env"
+    - "*.pyc"
+    - "__pycache__/**"
+    - "node_modules/**"
+    - "_rebuild_tools/**"
+
+# 模型层默认配置；运行时可被同名环境变量覆盖（环境变量优先级更高）
+# 真实密钥通过环境变量或 ~/.geohazard_env 注入，禁止写入本文件
+# 当前走 MiniMax 的 Anthropic 兼容协议（多模态模型 MiniMax-M3）：
+#   POST https://api.minimaxi.com/anthropic/v1/messages
+model:
+  provider: auto          # auto | mock | MiniMax
+  minimax_base_url: https://api.minimaxi.com/anthropic
+  vision_model: MiniMax-M3
+  text_model: MiniMax-M3
+  embedding_model: null
+  rerank_model: null
+  timeout: 240
+  retry_count: 2

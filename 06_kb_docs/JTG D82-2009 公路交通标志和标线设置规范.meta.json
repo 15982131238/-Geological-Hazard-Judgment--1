@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG D82-2009 公路交通标志和标线设置规范.pdf",
+    "filename": "JTG D82-2009 公路交通标志和标线设置规范.pdf",
+    "sha256": "19f2bdb57228ef72c1e72a857558e05c6d0155fc546787a0199223c6f7368c99",
+    "page_count": 247,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG D82",
+    "year": "2009",
+    "title": "公路交通标志和标线设置规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG D82-2009 公路交通标志和标线设置规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 247,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

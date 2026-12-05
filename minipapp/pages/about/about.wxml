@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="card">
+    <view class="title">关于本工具</view>
+    <view class="text" style="white-space:pre-wrap;">{{ content }}</view>
+  </view>
+</view>

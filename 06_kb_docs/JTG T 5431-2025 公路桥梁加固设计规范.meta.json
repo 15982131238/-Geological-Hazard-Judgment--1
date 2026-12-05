@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG T 5431-2025 公路桥梁加固设计规范.pdf",
+    "filename": "JTG T 5431-2025 公路桥梁加固设计规范.pdf",
+    "sha256": "e19be8f9628953e2da650cb1ba37ae32afcb4823ad8794756492653b484950ac",
+    "page_count": 195,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T 5431",
+    "year": "2025",
+    "title": "公路桥梁加固设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG T 5431-2025 公路桥梁加固设计规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 195,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-image-annotations-v2.json",
+  "title": "Geohazard Image Annotations (V2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "version", "items"],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "version": { "const": "2.0.0" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["annotation_id", "image_id", "shape", "coordinates", "kind", "label"],
+        "properties": {
+          "annotation_id": { "type": "string" },
+          "image_id":      { "type": "string" },
+          "shape": {
+            "type": "string",
+            "enum": ["rectangle", "polygon", "polyline", "point", "full_image"]
+          },
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0, "maximum": 1 },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["direct_evidence", "ai_inference", "uncertain_area"]
+          },
+          "label":         { "type": "string" },
+          "linked_obs_id": { "type": "string", "pattern": "^OBS-[0-9]{3,}$" },
+          "linked_candidate_id": { "type": "string" },
+          "do_not_measure": { "type": "boolean", "description": "True if this shape MUST NOT be presented as a precise measurement in UI" }
+        }
+      }
+    }
+  }
+}

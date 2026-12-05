@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG D60-2015 公路桥涵设计通用规范.pdf",
+    "filename": "JTG D60-2015 公路桥涵设计通用规范.pdf",
+    "sha256": "15d510a3d5d054e413acae459332fbd94f4eeedce443358ff707c6f1c422a8a4",
+    "page_count": 72,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG D60",
+    "year": "2015",
+    "title": "公路桥涵设计通用规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG D60-2015 公路桥涵设计通用规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 72,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

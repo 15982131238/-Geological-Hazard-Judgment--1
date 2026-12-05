@@ -1,0 +1,65 @@
+<!-- ⑧ 筛选与导出 screen-export（定稿 L168-181）：四筛选可组合 + 命中条数 + 导出 Excel -->
+<view class="page">
+  <view class="topbar">
+    <view class="back" bindtap="onBack">←</view>
+    <view class="ptitle">筛选与导出</view>
+  </view>
+
+  <view class="card">
+    <view class="frow">
+      <text class="label">点位</text>
+      <picker mode="selector" range="{{points}}" range-key="label" value="{{pointIndex}}" bindchange="onPointChange">
+        <view class="picker">{{points[pointIndex].label || '全部'}} ▾</view>
+      </picker>
+    </view>
+    <view class="frow">
+      <text class="label">判别人</text>
+      <picker mode="selector" range="{{owners}}" range-key="label" value="{{ownerIndex}}" bindchange="onOwnerChange">
+        <view class="picker">{{owners[ownerIndex].label || '全部'}} ▾</view>
+      </picker>
+    </view>
+    <view class="frow">
+      <text class="label">标签</text>
+      <picker mode="selector" range="{{tags}}" value="{{tagIndex}}" bindchange="onTagChange">
+        <view class="picker">{{tags[tagIndex]}} ▾</view>
+      </picker>
+    </view>
+    <view class="frow">
+      <text class="label">时间</text>
+      <!-- 本月/近7天以服务端 server_today 为基准（评审 W6#3/#24）：基准未到前禁用 -->
+      <picker mode="selector" range="{{timeOptions}}" value="{{timeIndex}}" bindchange="onTimeChange"
+              disabled="{{!timeReady}}">
+        <view class="picker">{{timeOptions[timeIndex]}} ▾</view>
+      </picker>
+    </view>
+    <view class="frow">
+      <text class="label">自定义</text>
+      <picker mode="date" value="{{dateFrom}}" bindchange="onDateFrom">
+        <view class="picker">{{dateFrom || '起'}}</view>
+      </picker>
+      <picker mode="date" value="{{dateTo}}" bindchange="onDateTo">
+        <view class="picker">{{dateTo || '止'}}</view>
+      </picker>
+    </view>
+    <view wx:if="{{customHint}}" class="muted">{{customHint}}</view>
+    <view wx:if="{{optionsError}}" class="muted">筛选项加载失败：{{optionsError}}
+      <text class="link" bindtap="onOptionsRetry">重试</text>
+    </view>
+  </view>
+
+  <view class="card count">
+    <view wx:if="{{loading}}" class="muted">统计中…</view>
+    <view wx:elif="{{error}}" class="errbox">
+      <view class="muted">加载失败：{{error}}</view>
+      <button class="btn ghost small" bindtap="onRetry">重试</button>
+    </view>
+    <block wx:else>
+      <view class="hit">符合条件：{{total}} 条记录</view>
+      <view class="muted" wx:if="{{excluded}}">另有 {{excluded}} 条无点位记录未纳入（需先挂点位）</view>
+    </block>
+  </view>
+
+  <view class="footer">
+    <button class="btn" bindtap="onExport" disabled="{{exporting}}">导出 Excel</button>
+  </view>
+</view>

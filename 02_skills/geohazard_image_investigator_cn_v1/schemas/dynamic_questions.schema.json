@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-dynamic-questions-v21.json",
+  "title": "Geohazard Dynamic Questions (V2.1)",
+  "description": "2-4 个渐进式问题；超过 5 必须被服务端拦截",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "task_id", "questions"],
+  "properties": {
+    "version": { "const": "2.1.0" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "questions": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question_id", "question", "type", "options", "required", "affects_modules"],
+        "properties": {
+          "question_id": { "type": "string" },
+          "question": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string" },
+          "type": { "type": "string", "enum": ["single_choice", "multi_choice", "yes_no", "free_text", "scale"] },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value", "label"],
+              "properties": {
+                "value": { "type": "string" },
+                "label": { "type": "string" }
+              }
+            }
+          },
+          "required": { "type": "boolean" },
+          "affects_modules": { "type": "array", "items": { "type": "string" } },
+          "safety_note": { "type": "string" }
+        }
+      }
+    },
+    "answered": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

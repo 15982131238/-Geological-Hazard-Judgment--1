@@ -1,0 +1,14 @@
+audit:
+  sqlite_db: 10_audit/audit.sqlite
+  trace_dir: 10_audit/traces
+  max_trace_files: 1000
+  rotate: size
+  max_size_mb: 5
+
+logging:
+  level: INFO
+  format: "%(asctime)s | %(levelname)-7s | %(name)s | %(message)s"
+  datefmt: "%Y-%m-%dT%H:%M:%S%z"
+  default_log: 11_runtime/logs/system.log
+  backend_log: 11_runtime/logs/backend.log
+  test_log: 11_runtime/logs/tests.log

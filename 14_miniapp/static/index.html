@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>地灾隐患智能判断</title>
+  <link rel="stylesheet" href="/static/assets/leaflet/leaflet.css?v=1"/>
+  <link rel="stylesheet" href="/static/styles.css?v=45"/>
+  <link rel="manifest" href="/static/manifest.json"/>
+  <meta name="theme-color" content="#11544d"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="地灾判读"/>
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png"/>
+  <script>
+    if ('serviceWorker' in navigator) {
+      // scope:'/'：主入口（/、/login、/user/home、/admin/home）都在应用根下，SW 才能接管；
+      // 依赖后端对 SW 文件下发 Service-Worker-Allowed: /（app.py _sw_page）。若响应头缺失
+      // 注册会被拒，catch 静默——页面功能不受影响，仅离线兜底退化为运行时缓存
+      window.addEventListener('load', () => navigator.serviceWorker.register('/static/geohazard-sw.js', { scope: '/' }).catch(() => {}));
+    }
+  </script>
+  <link rel="preload" as="image" href="/static/assets/bg-1.jpg"/>
+  <script>
+    window.GEOHAZARD_USE_MOCK = (function(){ try { return new URL(location.href).searchParams.get('mock') === '1'; } catch(e){ return false; } })();
+    // API 同源相对路径：后端托管前端时 fetch('/analyze') 同源；8080独立服务可手动设 GEOHAZARD_API_BASE
+    window.GEOHAZARD_API_BASE = window.GEOHAZARD_API_BASE || '';
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div>
+        <div class="topbar__title">地灾隐患智能判断</div>
+        <div class="topbar__sub">智能初判 · 以专业核查为准</div>
+      </div>
+      <div class="topbar__user" id="userBar" style="display:none"></div>
+    </div>
+  </header>
+  <div class="app">
+    <div id="landingHint" style="padding:16px;text-align:center;color:#888;font-size:13px">正在加载…</div>
+    <div class="quick-guide" id="quickGuide" style="max-width:720px;margin:0 auto 0;padding:0 16px;display:none">
+      <details style="background:var(--card,#fff);border-radius:10px;padding:10px 14px;margin:0 0 8px;box-shadow:0 1px 3px rgba(0,0,0,.08)">
+        <summary style="font-weight:600;cursor:pointer;font-size:14px">📖 30 秒上手：这个工具怎么用</summary>
+        <ol style="margin:8px 0 4px;padding-left:20px;font-size:13px;line-height:1.9;color:#444">
+          <li><b>拍照片</b>：手机/相机拍一张边坡、滑坡体或泥石流沟的现场照片（看清楚全貌和坡脚效果更好）</li>
+          <li><b>上传识别</b>：点上方"上传图片"，描述可写可不写，点"开始识别"，约 1 分钟出结果</li>
+          <li><b>看结果</b>：重点看"专业描述段落"（位置/岩性/块径/综合定性）、紧急程度 E0~E4、治理方案 A/B/C 与分方案造价</li>
+          <li><b>润色</b>：点"✨润色描述"可得 3 个不同侧重的专业改写版本用于现场记录</li>
+        </ol>
+        <div style="font-size:12px;color:#888;margin-top:4px">⚠ 结果为照片初筛参考，不替代法定调查；以专业现场核查为准。</div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 登录 / 注册 -->
+  <div class="auth-page" id="authPage" style="display:none">
+    <div class="auth-card">
+      <div class="auth-title">地灾隐患智能判断</div>
+      <div class="auth-tabs">
+        <button id="tabLogin" style="font-weight:700">登录</button><span>|</span><button id="tabReg">注册</button>
+      </div>
+      <form id="loginForm" onsubmit="return false">
+        <input id="loginUser" type="text" autocomplete="username" placeholder="用户名" required/>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="密码" required/>
+        <!-- 20261127 用户反馈：输入完按回车不能登录（按钮是 type=button，表单回车不触发 submit）→ 改 type=submit -->
+        <button type="submit" class="btn btn--primary" id="btnLogin">登 录</button>
+      </form>
+      <form id="regForm" style="display:none" onsubmit="return false">
+        <input id="regUser" type="text" autocomplete="username" placeholder="用户名（必填）" required/>
+        <input id="regPass" type="password" autocomplete="new-password" placeholder="密码（至少6位，必填）" required/>
+        <input id="regPass2" type="password" autocomplete="new-password" placeholder="确认密码（必填）" required/>
+        <input id="regName" type="text" placeholder="真实姓名" autocomplete="name" />
+        <input id="regOrg" type="text" placeholder="单位（必填）" autocomplete="organization" required />
+        <input id="regPhone" type="tel" placeholder="联系电话" inputmode="tel" autocomplete="tel" />
+        <input id="regEmail" type="email" placeholder="邮箱" autocomplete="email" />
+        <button type="submit" class="btn btn--primary" id="btnRegister">提交注册</button>
+      </form>
+      <div class="auth-msg" id="authMsg"></div>
+      <div class="auth-foot">
+        <span>已有账号？请直接登录。未登录访问业务页将跳转登录。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 用户/管理员布局：左侧导航 + 内容区 -->
+  <div class="layout" id="layout" style="display:none">
+    <aside class="sidenav" id="sideNav" style="min-width:168px"></aside>
+    <section class="content" id="content" style="flex:1;min-width:0">
+      <div id="mainWrap"><main class="main" id="main"></main></div>
+      <div class="admin-page" id="adminPage" style="display:none">
+        <div class="admin-card">
+          <div class="admin-head" id="adminHead">用户管理后台</div>
+          <div id="adminBody"></div>
+        </div>
+      </div>
+      <div id="historyPage" style="display:none"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js?v=31"></script>
+  <script src="/static/assets/leaflet/leaflet.js?v=1"></script>
+  <script src="/static/levels.js?v=1"></script>
+  <script src="/static/wgs84.js?v=1"></script>
+  <script src="/static/v2_map.js?v=29"></script>
+  <script src="/static/v2_capture.js?v=4"></script>
+  <script src="/static/v2_result.js?v=8"></script>
+  <script src="/static/v2_edit.js?v=3"></script>
+  <script src="/static/v2_export.js?v=14"></script>
+  <script src="/static/v2_ui.js?v=8"></script>
+  <script src="/static/v2_members.js?v=4"></script>
+  <script src="/static/v2_invite.js?v=5"></script>
+  <script src="/static/auth_ui.js?v=26"></script>
+</body>
+</html>

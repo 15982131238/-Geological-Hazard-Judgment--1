@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-07-26T03:28:58.039436+00:00",
+  "root": "E:\\科研+论文\\40、地灾调查skills",
+  "scanned_files": 1096,
+  "findings": [
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/reports/external_path_audit_final.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/unit/test_path_safety.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "21_versions/v2.1.0/release/12_tests/unit/test_path_safety.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    }
+  ],
+  "verdict": "FAIL"
+}

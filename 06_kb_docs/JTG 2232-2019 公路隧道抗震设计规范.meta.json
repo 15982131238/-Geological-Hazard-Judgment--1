@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG 2232-2019 公路隧道抗震设计规范.pdf",
+    "filename": "JTG 2232-2019 公路隧道抗震设计规范.pdf",
+    "sha256": "1cadaf41fe3d27e469f1947a6a6d44d1d7db1effbc10b3daee7802cec4eebb4f",
+    "page_count": 159,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG 2232",
+    "year": "2019",
+    "title": "公路隧道抗震设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG 2232-2019 公路隧道抗震设计规范.pdf",
+    "sections": [
+      {
+        "id": "40",
+        "structure": "40",
+        "title": "400067，电子邮箱：chengliang@cmhk.com），以便修订时研用。",
+        "level": 1,
+        "summary": "400067，电子邮箱：chengliang@cmhk.com），以便修订时研用。",
+        "page_start": 5,
+        "page_end": 159,
+        "children": []
+      }
+    ],
+    "stats": {
+      "page_count": 159,
+      "node_count": 1,
+      "depth": 1
+    }
+  }
+}

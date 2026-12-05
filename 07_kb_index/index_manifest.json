@@ -1,0 +1,558 @@
+{
+  "generated_at": "2026-08-03T07:12:14.725100+00:00",
+  "index_dir": "07_kb_index",
+  "bm25": {
+    "path": "07_kb_index/bm25_index.json",
+    "doc_count": 3998,
+    "vocab_size": 173297,
+    "avgdl": 980.3464232116058,
+    "k1": 1.5,
+    "b": 0.75,
+    "chunk_size": 800,
+    "chunk_overlap": 80
+  },
+  "vector_status": "not_enabled",
+  "model_status": "not_configured",
+  "documents": [
+    {
+      "rel": "05_standards/GB 50010-2010 混凝土结构设计规范.pdf",
+      "filename": "GB 50010-2010 混凝土结构设计规范.pdf",
+      "code": "GB 50010",
+      "year": "2010",
+      "title": "混凝土结构设计规范",
+      "domain": "national",
+      "chunk_count": 423
+    },
+    {
+      "rel": "05_standards/GB 50017-2017 钢结构设计标准.pdf",
+      "filename": "GB 50017-2017 钢结构设计标准.pdf",
+      "code": "GB 50017",
+      "year": "2017",
+      "title": "钢结构设计标准",
+      "domain": "national",
+      "chunk_count": 511
+    },
+    {
+      "rel": "05_standards/GB 50204-2015 混凝土结构工程施工质量验收规范.pdf",
+      "filename": "GB 50204-2015 混凝土结构工程施工质量验收规范.pdf",
+      "code": "GB 50204",
+      "year": "2015",
+      "title": "混凝土结构工程施工质量验收规范",
+      "domain": "national",
+      "chunk_count": 75
+    },
+    {
+      "rel": "05_standards/GB 50550-2010 建筑结构加固工程施工质量验收规范.pdf",
+      "filename": "GB 50550-2010 建筑结构加固工程施工质量验收规范.pdf",
+      "code": "GB 50550",
+      "year": "2010",
+      "title": "建筑结构加固工程施工质量验收规范",
+      "domain": "national",
+      "chunk_count": 204
+    },
+    {
+      "rel": "05_standards/GB_T 15314-2024 工程测量规范.pdf",
+      "filename": "GB_T 15314-2024 工程测量规范.pdf",
+      "code": "GB/T 15314",
+      "year": "2024",
+      "title": "工程测量规范",
+      "domain": "national",
+      "chunk_count": 65
+    },
+    {
+      "rel": "05_standards/GB_T 32864-2016 滑坡防治工程勘查规范.pdf",
+      "filename": "GB_T 32864-2016 滑坡防治工程勘查规范.pdf",
+      "code": "GB/T 32864",
+      "year": "2016",
+      "title": "滑坡防治工程勘查规范",
+      "domain": "national",
+      "chunk_count": 26
+    },
+    {
+      "rel": "05_standards/GB_T 40112-2021 地质灾害危险性评估规范.pdf",
+      "filename": "GB_T 40112-2021 地质灾害危险性评估规范.pdf",
+      "code": "GB/T 40112",
+      "year": "2021",
+      "title": "地质灾害危险性评估规范",
+      "domain": "national",
+      "chunk_count": 39
+    },
+    {
+      "rel": "05_standards/JGJ 79-2012 建筑地基处理技术规范.pdf",
+      "filename": "JGJ 79-2012 建筑地基处理技术规范.pdf",
+      "code": "JGJ 79",
+      "year": "2012",
+      "title": "建筑地基处理技术规范",
+      "domain": "construction",
+      "chunk_count": 77
+    },
+    {
+      "rel": "05_standards/JTG 2232-2019 公路隧道抗震设计规范.pdf",
+      "filename": "JTG 2232-2019 公路隧道抗震设计规范.pdf",
+      "code": "JTG 2232",
+      "year": "2019",
+      "title": "公路隧道抗震设计规范",
+      "domain": "highway",
+      "chunk_count": 6
+    },
+    {
+      "rel": "05_standards/JTG 3362-2018 公路钢筋混凝土及预应力混凝土桥涵设计规范.pdf",
+      "filename": "JTG 3362-2018 公路钢筋混凝土及预应力混凝土桥涵设计规范.pdf",
+      "code": "JTG 3362",
+      "year": "2018",
+      "title": "公路钢筋混凝土及预应力混凝土桥涵设计规范",
+      "domain": "highway",
+      "chunk_count": 286
+    },
+    {
+      "rel": "05_standards/JTG 3363-2019 公路桥涵地基与基础设计规范.pdf",
+      "filename": "JTG 3363-2019 公路桥涵地基与基础设计规范.pdf",
+      "code": "JTG 3363",
+      "year": "2019",
+      "title": "公路桥涵地基与基础设计规范",
+      "domain": "highway",
+      "chunk_count": 202
+    },
+    {
+      "rel": "05_standards/JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.pdf",
+      "filename": "JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.pdf",
+      "code": "JTG 3370.1",
+      "year": "2018",
+      "title": "公路隧道设计规范 第一册 土建工程",
+      "domain": "highway",
+      "chunk_count": 6
+    },
+    {
+      "rel": "05_standards/JTG 5120-2021 公路桥涵养护规范.pdf",
+      "filename": "JTG 5120-2021 公路桥涵养护规范.pdf",
+      "code": "JTG 5120",
+      "year": "2021",
+      "title": "公路桥涵养护规范",
+      "domain": "highway",
+      "chunk_count": 108
+    },
+    {
+      "rel": "05_standards/JTG B01-2014 公路工程技术标准.pdf",
+      "filename": "JTG B01-2014 公路工程技术标准.pdf",
+      "code": "JTG B01",
+      "year": "2014",
+      "title": "公路工程技术标准",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG B02-2013 公路工程抗震规范.pdf",
+      "filename": "JTG B02-2013 公路工程抗震规范.pdf",
+      "code": "JTG B02",
+      "year": "2013",
+      "title": "公路工程抗震规范",
+      "domain": "highway",
+      "chunk_count": 55
+    },
+    {
+      "rel": "05_standards/JTG B04-2010 公路环境保护设计规范.pdf",
+      "filename": "JTG B04-2010 公路环境保护设计规范.pdf",
+      "code": "JTG B04",
+      "year": "2010",
+      "title": "公路环境保护设计规范",
+      "domain": "highway",
+      "chunk_count": 2
+    },
+    {
+      "rel": "05_standards/JTG B05-2015 公路项目安全性评价规范.pdf",
+      "filename": "JTG B05-2015 公路项目安全性评价规范.pdf",
+      "code": "JTG B05",
+      "year": "2015",
+      "title": "公路项目安全性评价规范",
+      "domain": "highway",
+      "chunk_count": 2
+    },
+    {
+      "rel": "05_standards/JTG C10-2007 公路勘测规范.pdf",
+      "filename": "JTG C10-2007 公路勘测规范.pdf",
+      "code": "JTG C10",
+      "year": "2007",
+      "title": "公路勘测规范",
+      "domain": "highway",
+      "chunk_count": 2
+    },
+    {
+      "rel": "05_standards/JTG C20-2011 公路工程地质勘察规范.pdf",
+      "filename": "JTG C20-2011 公路工程地质勘察规范.pdf",
+      "code": "JTG C20",
+      "year": "2011",
+      "title": "公路工程地质勘察规范",
+      "domain": "highway",
+      "chunk_count": 5
+    },
+    {
+      "rel": "05_standards/JTG D20-2017 公路路线设计规范.pdf",
+      "filename": "JTG D20-2017 公路路线设计规范.pdf",
+      "code": "JTG D20",
+      "year": "2017",
+      "title": "公路路线设计规范",
+      "domain": "highway",
+      "chunk_count": 266
+    },
+    {
+      "rel": "05_standards/JTG D30-2015 公路路基设计规范.pdf",
+      "filename": "JTG D30-2015 公路路基设计规范.pdf",
+      "code": "JTG D30",
+      "year": "2015",
+      "title": "公路路基设计规范",
+      "domain": "highway",
+      "chunk_count": 5
+    },
+    {
+      "rel": "05_standards/JTG D40-2011 公路水泥混凝土路面设计规范.pdf",
+      "filename": "JTG D40-2011 公路水泥混凝土路面设计规范.pdf",
+      "code": "JTG D40",
+      "year": "2011",
+      "title": "公路水泥混凝土路面设计规范",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG D50-2017 公路沥青路面设计规范.pdf",
+      "filename": "JTG D50-2017 公路沥青路面设计规范.pdf",
+      "code": "JTG D50",
+      "year": "2017",
+      "title": "公路沥青路面设计规范",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG D60-2015 公路桥涵设计通用规范.pdf",
+      "filename": "JTG D60-2015 公路桥涵设计通用规范.pdf",
+      "code": "JTG D60",
+      "year": "2015",
+      "title": "公路桥涵设计通用规范",
+      "domain": "highway",
+      "chunk_count": 2
+    },
+    {
+      "rel": "05_standards/JTG D63-2019 公路桥涵地基与基础设计规范.pdf",
+      "filename": "JTG D63-2019 公路桥涵地基与基础设计规范.pdf",
+      "code": "JTG D63",
+      "year": "2019",
+      "title": "公路桥涵地基与基础设计规范",
+      "domain": "highway",
+      "chunk_count": 5
+    },
+    {
+      "rel": "05_standards/JTG D64-2015 公路钢结构桥梁设计规范.pdf",
+      "filename": "JTG D64-2015 公路钢结构桥梁设计规范.pdf",
+      "code": "JTG D64",
+      "year": "2015",
+      "title": "公路钢结构桥梁设计规范",
+      "domain": "highway",
+      "chunk_count": 4
+    },
+    {
+      "rel": "05_standards/JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.pdf",
+      "filename": "JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.pdf",
+      "code": "JTG D70-2",
+      "year": "2014",
+      "title": "公路隧道设计规范 第二册 交通工程与附属设施",
+      "domain": "highway",
+      "chunk_count": 2
+    },
+    {
+      "rel": "05_standards/JTG D81-2017 公路交通安全设施设计规范.pdf",
+      "filename": "JTG D81-2017 公路交通安全设施设计规范.pdf",
+      "code": "JTG D81",
+      "year": "2017",
+      "title": "公路交通安全设施设计规范",
+      "domain": "highway",
+      "chunk_count": 121
+    },
+    {
+      "rel": "05_standards/JTG D82-2009 公路交通标志和标线设置规范.pdf",
+      "filename": "JTG D82-2009 公路交通标志和标线设置规范.pdf",
+      "code": "JTG D82",
+      "year": "2009",
+      "title": "公路交通标志和标线设置规范",
+      "domain": "highway",
+      "chunk_count": 6
+    },
+    {
+      "rel": "05_standards/JTG E40-2007 公路土工试验规程.pdf",
+      "filename": "JTG E40-2007 公路土工试验规程.pdf",
+      "code": "JTG E40",
+      "year": "2007",
+      "title": "公路土工试验规程",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG E60-2019 公路路基路面现场测试规程.pdf",
+      "filename": "JTG E60-2019 公路路基路面现场测试规程.pdf",
+      "code": "JTG E60",
+      "year": "2019",
+      "title": "公路路基路面现场测试规程",
+      "domain": "highway",
+      "chunk_count": 5
+    },
+    {
+      "rel": "05_standards/JTG F40-2004 公路沥青路面施工技术规范.pdf",
+      "filename": "JTG F40-2004 公路沥青路面施工技术规范.pdf",
+      "code": "JTG F40",
+      "year": "2004",
+      "title": "公路沥青路面施工技术规范",
+      "domain": "highway",
+      "chunk_count": 205
+    },
+    {
+      "rel": "05_standards/JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.pdf",
+      "filename": "JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.pdf",
+      "code": "JTG F80-1",
+      "year": "2017",
+      "title": "公路工程质量检验评定标准 第一册 土建工程",
+      "domain": "highway",
+      "chunk_count": 6
+    },
+    {
+      "rel": "05_standards/JTG F90-2015 公路工程施工安全技术规范.pdf",
+      "filename": "JTG F90-2015 公路工程施工安全技术规范.pdf",
+      "code": "JTG F90",
+      "year": "2015",
+      "title": "公路工程施工安全技术规范",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG T 2231-01-2020 公路桥梁抗震设计规范.pdf",
+      "filename": "JTG T 2231-01-2020 公路桥梁抗震设计规范.pdf",
+      "code": "JTG/T 2231-01",
+      "year": "2020",
+      "title": "公路桥梁抗震设计规范",
+      "domain": "highway",
+      "chunk_count": 134
+    },
+    {
+      "rel": "05_standards/JTG T 3650-2020 公路桥涵施工技术规范.pdf",
+      "filename": "JTG T 3650-2020 公路桥涵施工技术规范.pdf",
+      "code": "JTG/T 3650",
+      "year": "2020",
+      "title": "公路桥涵施工技术规范",
+      "domain": "highway",
+      "chunk_count": 425
+    },
+    {
+      "rel": "05_standards/JTG T 5431-2025 公路桥梁加固设计规范.pdf",
+      "filename": "JTG T 5431-2025 公路桥梁加固设计规范.pdf",
+      "code": "JTG/T 5431",
+      "year": "2025",
+      "title": "公路桥梁加固设计规范",
+      "domain": "highway",
+      "chunk_count": 5
+    },
+    {
+      "rel": "05_standards/JTG T 5531-2025 公路桥梁加固施工技术规范.pdf",
+      "filename": "JTG T 5531-2025 公路桥梁加固施工技术规范.pdf",
+      "code": "JTG/T 5531",
+      "year": "2025",
+      "title": "公路桥梁加固施工技术规范",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG T D65-01-2007 公路斜拉桥设计细则.pdf",
+      "filename": "JTG T D65-01-2007 公路斜拉桥设计细则.pdf",
+      "code": "JTG/T D65-01",
+      "year": "2007",
+      "title": "公路斜拉桥设计细则",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG T F20-2015 公路路面基层施工技术细则.pdf",
+      "filename": "JTG T F20-2015 公路路面基层施工技术细则.pdf",
+      "code": "JTG/T F20",
+      "year": "2015",
+      "title": "公路路面基层施工技术细则",
+      "domain": "highway",
+      "chunk_count": 2
+    },
+    {
+      "rel": "05_standards/JTG T F30-2014 公路水泥混凝土路面施工技术细则.pdf",
+      "filename": "JTG T F30-2014 公路水泥混凝土路面施工技术细则.pdf",
+      "code": "JTG/T F30",
+      "year": "2014",
+      "title": "公路水泥混凝土路面施工技术细则",
+      "domain": "highway",
+      "chunk_count": 4
+    },
+    {
+      "rel": "05_standards/JTG-T-D70-2010 《公路隧道设计细则》.pdf",
+      "filename": "JTG-T-D70-2010 《公路隧道设计细则》.pdf",
+      "code": "JTG/T D70",
+      "year": "2010",
+      "title": "2010 《公路隧道设计细则》",
+      "domain": "highway",
+      "chunk_count": 266
+    },
+    {
+      "rel": "05_standards/JTG3820-2018公路工程建设项目投资估算编制办法.pdf",
+      "filename": "JTG3820-2018公路工程建设项目投资估算编制办法.pdf",
+      "code": "JTG 3820",
+      "year": "2018",
+      "title": "公路工程建设项目投资估算编制办法",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG3830-2018公路工程建设项目概算预算编制办法.pdf",
+      "filename": "JTG3830-2018公路工程建设项目概算预算编制办法.pdf",
+      "code": "JTG 3830",
+      "year": "2018",
+      "title": "公路工程建设项目概算预算编制办法",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG_T 3332-2026 公路土工合成材料应用技术规范.pdf",
+      "filename": "JTG_T 3332-2026 公路土工合成材料应用技术规范.pdf",
+      "code": "JTG/T 3332",
+      "year": "2026",
+      "title": "公路土工合成材料应用技术规范",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG_T 3512-2020 公路工程基桩检测技术规程.pdf",
+      "filename": "JTG_T 3512-2020 公路工程基桩检测技术规程.pdf",
+      "code": "JTG/T 3512",
+      "year": "2020",
+      "title": "公路工程基桩检测技术规程",
+      "domain": "highway",
+      "chunk_count": 92
+    },
+    {
+      "rel": "05_standards/JTG_T 3610-2019 公路路基施工技术规范.pdf",
+      "filename": "JTG_T 3610-2019 公路路基施工技术规范.pdf",
+      "code": "JTG/T 3610",
+      "year": "2019",
+      "title": "公路路基施工技术规范",
+      "domain": "highway",
+      "chunk_count": 165
+    },
+    {
+      "rel": "05_standards/JTG_T 3660-2020 公路隧道施工技术规范.pdf",
+      "filename": "JTG_T 3660-2020 公路隧道施工技术规范.pdf",
+      "code": "JTG/T 3660",
+      "year": "2020",
+      "title": "公路隧道施工技术规范",
+      "domain": "highway",
+      "chunk_count": 6
+    },
+    {
+      "rel": "05_standards/JTG_T D21-2014 公路立体交叉设计细则.pdf",
+      "filename": "JTG_T D21-2014 公路立体交叉设计细则.pdf",
+      "code": "JTG/T D21",
+      "year": "2014",
+      "title": "公路立体交叉设计细则",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.pdf",
+      "filename": "JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.pdf",
+      "code": "JTG/T D31-02",
+      "year": "2013",
+      "title": "公路软土地基路堤设计与施工技术细则",
+      "domain": "highway",
+      "chunk_count": 2
+    },
+    {
+      "rel": "05_standards/JTG_T D33-2012 公路排水设计规范.pdf",
+      "filename": "JTG_T D33-2012 公路排水设计规范.pdf",
+      "code": "JTG/T D33",
+      "year": "2012",
+      "title": "公路排水设计规范",
+      "domain": "highway",
+      "chunk_count": 2
+    },
+    {
+      "rel": "05_standards/JTG_T H21-2011 公路桥梁技术状况评定标准.pdf",
+      "filename": "JTG_T H21-2011 公路桥梁技术状况评定标准.pdf",
+      "code": "JTG/T H21",
+      "year": "2011",
+      "title": "公路桥梁技术状况评定标准",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTGT 3365-02-2020 公路涵洞设计规范 .pdf",
+      "filename": "JTGT 3365-02-2020 公路涵洞设计规范 .pdf",
+      "code": "JTG/T 3365-02",
+      "year": "2020",
+      "title": "公路涵洞设计规范",
+      "domain": "highway",
+      "chunk_count": 3
+    },
+    {
+      "rel": "05_standards/JTGT 3832—2018公路工程预算定额（上）.pdf",
+      "filename": "JTGT 3832—2018公路工程预算定额（上）.pdf",
+      "code": "JTG/T 3832",
+      "year": "2018",
+      "title": "公路工程预算定额（上）",
+      "domain": "highway",
+      "chunk_count": 16
+    },
+    {
+      "rel": "05_standards/JTGT 3832—2018公路工程预算定额（下）.pdf",
+      "filename": "JTGT 3832—2018公路工程预算定额（下）.pdf",
+      "code": "JTG/T 3832",
+      "year": "2018",
+      "title": "公路工程预算定额（下）",
+      "domain": "highway",
+      "chunk_count": 14
+    },
+    {
+      "rel": "05_standards/JTGT3821-2018公路工程估算指标.pdf",
+      "filename": "JTGT3821-2018公路工程估算指标.pdf",
+      "code": "JTG/T 3821",
+      "year": "2018",
+      "title": "公路工程估算指标",
+      "domain": "highway",
+      "chunk_count": 11
+    },
+    {
+      "rel": "05_standards/JTGT3831-2018公路工程概算定额（上）.pdf",
+      "filename": "JTGT3831-2018公路工程概算定额（上）.pdf",
+      "code": "JTG/T 3831",
+      "year": "2018",
+      "title": "公路工程概算定额（上）",
+      "domain": "highway",
+      "chunk_count": 10
+    },
+    {
+      "rel": "05_standards/JTGT3831-2018公路工程概算定额（下）.pdf",
+      "filename": "JTGT3831-2018公路工程概算定额（下）.pdf",
+      "code": "JTG/T 3831",
+      "year": "2018",
+      "title": "公路工程概算定额（下）",
+      "domain": "highway",
+      "chunk_count": 14
+    },
+    {
+      "rel": "05_standards/《城镇化地区公路工程技术标准》（JTG 2112—2021）.pdf",
+      "filename": "《城镇化地区公路工程技术标准》（JTG 2112—2021）.pdf",
+      "code": "JTG 2112",
+      "year": "2021",
+      "title": "城镇化地区公路工程技术标准",
+      "domain": "highway",
+      "chunk_count": 68
+    },
+    {
+      "rel": "05_standards/《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.pdf",
+      "filename": "《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.pdf",
+      "code": "JTG D80",
+      "year": "2006",
+      "title": "高速公路交通工程及沿线设施设计通用规范",
+      "domain": "highway",
+      "chunk_count": 2
+    }
+  ]
+}

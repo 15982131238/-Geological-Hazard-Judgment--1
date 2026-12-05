@@ -1,0 +1,7 @@
+.page { width: 100%; height: 100vh; }
+web-view { width: 100%; height: 100%; }
+.loading, .error { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f4f7f6; }
+.spinner { width: 36rpx; height: 36rpx; border: 4rpx solid #11544d; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 24rpx; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.text { color: #11544d; font-size: 30rpx; }
+.retry { margin-top: 30rpx; padding: 16rpx 48rpx; background: #11544d; color: #fff; border-radius: 12rpx; font-size: 28rpx; border: none; }

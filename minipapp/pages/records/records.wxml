@@ -1,0 +1,41 @@
+<!-- ④ 点位记录 screen-records（定稿 L100-116）：条目仅 时间/判别人/等级(带色)/灾种/标签 -->
+<view class="page">
+  <view class="topbar">
+    <view class="back" bindtap="onBack">←</view>
+    <view class="ptitle">{{code}} {{noteName}}</view>
+    <view class="edit" wx:if="{{canManage}}" bindtap="onEdit">✎</view>
+  </view>
+  <view class="statusbar" wx:if="{{pointStatus === 'abandoned'}}">该点位已废弃：标记变灰、不可再判别；已有记录保留可查</view>
+
+  <scroll-view class="list" scroll-y>
+    <view wx:if="{{loading}}" class="muted">加载中…</view>
+    <view wx:if="{{!loading && error}}" class="errbox">
+      <view class="muted">加载失败：{{error}}</view>
+      <button class="btn ghost small" bindtap="onRetry">重试</button>
+    </view>
+    <view wx:if="{{!loading && !error && records.length === 0}}" class="muted">
+      该点位还没有判别记录，点下面按钮开始判别
+    </view>
+
+    <view wx:for="{{records}}" wx:key="task_id" class="item">
+      <view class="line">
+        <view class="time">{{item.time_text}}</view>
+        <view class="owner">{{item.owner_name}}</view>
+      </view>
+      <view class="line">
+        <view class="level" style="background:{{item.urgency_color}}">{{item.urgency_text}}</view>
+        <view class="hazard">{{item.hazard}}</view>
+        <view class="tags" wx:if="{{item.tags.length}}">
+          <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag">#{{tag}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="footer" wx:if="{{pointStatus !== 'abandoned'}}">
+    <button class="btn" bindtap="onContinue">在此点位继续判别</button>
+  </view>
+  <view class="footer" wx:else>
+    <button class="btn disabled" disabled="{{true}}">该点位已废弃</button>
+  </view>
+</view>

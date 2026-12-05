@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="hero">
+    <view class="title">地灾判别</view>
+    <view class="subtitle">地质灾害现场影像智能辅助初判工具</view>
+  </view>
+
+  <!-- 加载中：onShow 正在检查云会话 -->
+  <view wx:if="{{authState === 'checking'}}" class="card">
+    <view class="muted">正在检查登录状态…</view>
+  </view>
+
+  <!-- 未登录：官方邮箱验证码登录组件（已登录时由 onShow 直接 reLaunch，无需第三态） -->
+  <block wx:elif="{{authState === 'signed-out'}}">
+    <view class="card">
+      <login-panel bind:signedin="onSignedIn" />
+    </view>
+    <view wx:if="{{loginError}}" class="card">
+      <view class="muted">{{loginError}}</view>
+    </view>
+    <view class="footer">
+      <text class="muted">首次登录将自动创建账号；本工具仅供现场辅助初判参考，不替代专业鉴定。</text>
+    </view>
+  </block>
+</view>

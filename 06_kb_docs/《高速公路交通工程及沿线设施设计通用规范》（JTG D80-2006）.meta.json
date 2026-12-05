@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.pdf",
+    "filename": "《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.pdf",
+    "sha256": "08f4b543030a33f59332d1b269b396bd8ec303c961e35650eb77efb2b5f13383",
+    "page_count": 80,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG D80",
+    "year": "2006",
+    "title": "高速公路交通工程及沿线设施设计通用规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 80,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

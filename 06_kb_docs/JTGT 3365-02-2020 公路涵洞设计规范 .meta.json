@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTGT 3365-02-2020 公路涵洞设计规范 .pdf",
+    "filename": "JTGT 3365-02-2020 公路涵洞设计规范 .pdf",
+    "sha256": "ba2ba474d4e698f7b116a33051fed19437a963e795e03e7b94fd56c1fb98a970",
+    "page_count": 118,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T 3365-02",
+    "year": "2020",
+    "title": "公路涵洞设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTGT 3365-02-2020 公路涵洞设计规范 .pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 118,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

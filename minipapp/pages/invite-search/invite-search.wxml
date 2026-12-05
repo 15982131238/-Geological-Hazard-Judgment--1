@@ -1,0 +1,47 @@
+<!-- ⑩ 邀请搜索 screen-invite-search（定稿 L197-218）：姓名/账号模糊 + 部门筛选；无手机号 -->
+<view class="page">
+  <view class="topbar">
+    <view class="back" bindtap="onBack">←</view>
+    <view class="ptitle">邀请成员</view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <input class="input" placeholder="输入姓名或账号（如 张）" value="{{q}}"
+             bindinput="onInput" confirm-type="search" bindconfirm="search" />
+      <button class="btn small" bindtap="search">搜索</button>
+    </view>
+    <view class="row">
+      <text class="label">部门</text>
+      <picker mode="selector" range="{{departments}}" value="{{deptIndex}}" bindchange="onDeptChange">
+        <view class="picker">{{departments[deptIndex]}} ▾</view>
+      </picker>
+    </view>
+    <view class="muted">输入姓名或账号后可叠加部门筛选</view>
+    <view wx:if="{{deptError}}" class="muted">部门加载失败：{{deptError}}
+      <text class="link" bindtap="onDeptRetry">重试</text>
+    </view>
+  </view>
+
+  <view wx:if="{{searching}}" class="muted">搜索中…</view>
+  <view wx:elif="{{error}}" class="muted">搜索失败：{{error}}</view>
+
+  <block wx:else>
+    <view wx:for="{{users}}" wx:key="user_id" class="card row">
+      <view class="who">
+        <view class="name">{{item.display_name}}</view>
+        <view class="muted">{{item.department || '—'}} · {{item.username}}</view>
+      </view>
+      <view class="status">{{item.status_text}}</view>
+      <button wx:if="{{item.canInvite}}" class="btn small" bindtap="onInvite"
+              data-uid="{{item.user_id}}" data-name="{{item.display_name}}">邀请</button>
+    </view>
+    <!-- has_more：命中被分页截断时的提示（后端上限 20）——避免误读为「搜不到」 -->
+    <view wx:if="{{hasMore}}" class="card muted">
+      仅显示前 20 条，请用部门筛选或更完整的姓名收窄。
+    </view>
+    <view wx:if="{{searched && users.length === 0 && !error}}" class="card muted">
+      没有找到匹配的用户。确认对方已注册并通过管理员审核；否则请对方先在网页版注册。
+    </view>
+  </block>
+</view>

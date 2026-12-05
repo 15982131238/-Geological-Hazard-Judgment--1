@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG E60-2019 公路路基路面现场测试规程.pdf",
+    "filename": "JTG E60-2019 公路路基路面现场测试规程.pdf",
+    "sha256": "2e7256401c09c743df1e8fa16689498b6976497fec838fd9f6757ac3cf08978f",
+    "page_count": 206,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG E60",
+    "year": "2019",
+    "title": "公路路基路面现场测试规程",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG E60-2019 公路路基路面现场测试规程.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 206,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

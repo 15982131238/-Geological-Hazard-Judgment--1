@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/projects/projects",
+    "pages/project-detail/project-detail",
+    "pages/point/point",
+    "pages/capture/capture",
+    "pages/result/result",
+    "pages/records/records"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "window": {
+    "navigationBarTitleText": "地灾判别",
+    "navigationBarBackgroundColor": "#176B63",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f7f6"
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "用于拍摄现场照片"
+    },
+    "scope.album": {
+      "desc": "用于从相册选择现场照片"
+    },
+    "scope.userLocation": {
+      "desc": "用于地图定位与一键取点建点"
+    }
+  },
+  "requiredPrivateInfos": ["chooseImage", "getLocation"],
+  "sitemapLocation": "sitemap.json"
+}

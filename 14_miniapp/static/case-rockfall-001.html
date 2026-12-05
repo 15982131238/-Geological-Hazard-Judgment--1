@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>CASE-ROCKFALL-001 界面回归</title>
+  <link rel="stylesheet" href="./styles.css"/>
+  <script>window.GEOHAZARD_USE_MOCK = true;</script>
+</head>
+<body>
+  <main id="view" class="page"></main>
+  <script src="./mock-data.js"></script>
+  <script>
+    // 覆盖 mock-view: 强制模拟缺图模式 (image_missing + evidence_insufficient + E1 + no_price)
+    window.GEOHAZARD_MOCK.view = {
+      version: "2.1.0",
+      task_id: "case_rockfall_001",
+      screen_state: "WAITING_FOR_USER_INPUT",
+      risk_card: {
+        emergency_level: "E1",
+        is_statutory_grade: false,
+        headline: "已收到 1 张图片 (待补正) - 证据不足",
+        plain_text: "在未取得清晰图片前,系统不会给出体积/桩长/防护网能级等结论。",
+        risk_token: "E1"
+      },
+      primary_findings: ["图片证据不足,等待补充清晰全景与坡脚照。"],
+      immediate_actions: ["请勿靠近裂缝/危岩。", "在安全位置补拍全景与坡脚。"],
+      prohibited_actions: ["攀爬、敲击、自行清危。"],
+      next_questions: [],  // 模拟"画面不可用,跳过追问"
+      missing_information: ["真实图片", "比例尺", "近期降雨", "坡脚受威胁对象详情"],
+      next_actions: [{ action_id: "more_photos", label: "上传真实图片", kind: "request_more_photos" }],
+      ui_flags: {
+        show_professional_report_button: false,
+        show_parameter_review_button: false,
+        show_treatment_review_button: false,
+        show_cost_input_button: true,
+        allow_numeric_cost_now: false,
+        show_expert_review_button: false
+      }
+    };
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>

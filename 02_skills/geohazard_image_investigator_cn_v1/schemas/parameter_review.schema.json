@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-parameter-review-v21.json",
+  "title": "Geohazard Parameter Review (V2.1)",
+  "description": "病害参数审查：7 模块折叠；每个参数含 AI 值、置信度、证据、人工状态",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "task_id", "modules"],
+  "properties": {
+    "version": { "const": "2.1.0" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "modules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/module" }
+    },
+    "scale_reference_present": { "type": "boolean" },
+    "scale_reference_image_id": { "type": "string" }
+  },
+  "$defs": {
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module_id", "label", "items"],
+      "properties": {
+        "module_id": { "type": "string", "enum": ["slope_env", "rock_soil", "structure_joint", "deformation_falling", "water_drainage", "exposure", "protection"] },
+        "label": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/param" }
+        }
+      }
+    },
+    "param": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["param_id", "label", "ai_value", "confidence", "human_status"],
+      "properties": {
+        "param_id": { "type": "string" },
+        "label": { "type": "string" },
+        "ai_value": { "type": ["string", "number", "boolean", "null"] },
+        "confidence": { "type": "string", "enum": ["very_low", "low", "medium", "high", "very_high"] },
+        "evidence_image_ids": { "type": "array", "items": { "type": "string" } },
+        "scale_missing": { "type": "boolean" },
+        "human_status": {
+          "type": "string",
+          "enum": ["unreviewed", "confirmed", "modified", "unable_to_assess", "needs_field_verification"]
+        },
+        "human_value": { "type": ["string", "number", "boolean", "null"] },
+        "human_note": { "type": "string" }
+      }
+    }
+  }
+}

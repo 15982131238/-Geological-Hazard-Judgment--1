@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG_T H21-2011 公路桥梁技术状况评定标准.pdf",
+    "filename": "JTG_T H21-2011 公路桥梁技术状况评定标准.pdf",
+    "sha256": "a1c0184983f9ff1f156638338c322a59546483f17d681fe820ef85ac7ebb566c",
+    "page_count": 125,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T H21",
+    "year": "2011",
+    "title": "公路桥梁技术状况评定标准",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG_T H21-2011 公路桥梁技术状况评定标准.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 125,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "images": [
+    "<upload_image_1>",
+    "<optional_upload_image_2>"
+  ],
+  "metadata": {
+    "location": null,
+    "coordinates": {
+      "longitude": null,
+      "latitude": null
+    },
+    "capture_time": null,
+    "image_azimuth": null,
+    "scale_reference": null,
+    "recent_rainfall": null,
+    "recent_earthquake_or_blasting": null,
+    "observed_change": null,
+    "threatened_people": null,
+    "threatened_assets": [],
+    "slope_use": null,
+    "known_geology": null,
+    "existing_monitoring": null,
+    "locality_for_pricing": null,
+    "price_base_date": null,
+    "applicable_local_quota": null,
+    "user_question": "请进行地灾图片初筛并提出措施和概念性造价分析"
+  }
+}

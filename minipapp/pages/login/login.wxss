@@ -1,0 +1,13 @@
+.container { padding: 32rpx; background: #f5f7f6; min-height: 100vh; }
+.hero { margin-bottom: 24rpx; }
+.title { font-size: 36rpx; font-weight: 600; color: #176B63; }
+.subtitle { font-size: 24rpx; color: #888; margin-top: 8rpx; }
+.card { background: #fff; border-radius: 12rpx; padding: 24rpx; margin-bottom: 16rpx; }
+.label { font-size: 28rpx; color: #333; margin-bottom: 12rpx; }
+.input { border: 1rpx solid #ddd; border-radius: 8rpx; padding: 16rpx; font-size: 28rpx; margin-bottom: 16rpx; }
+.btn { background: #176B63; color: #fff; border-radius: 8rpx; padding: 16rpx 0; font-size: 30rpx; }
+.btn-ghost { background: #fff; color: #176B63; border: 1rpx solid #176B63; margin-top: 16rpx; }
+.text { font-size: 26rpx; color: #333; margin-top: 8rpx; }
+.muted { color: #888; font-size: 24rpx; }
+.tag-warn { color: #d97706; }
+.footer { margin-top: 32rpx; text-align: center; }

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "retrieval_hit",
+  "type": "object",
+  "required": ["doc_id", "rel", "score", "snippet", "meta"],
+  "properties": {
+    "doc_id": {"type": "string"},
+    "rel": {"type": "string"},
+    "score": {"type": "number"},
+    "snippet": {"type": "string"},
+    "meta": {
+      "type": "object",
+      "properties": {
+        "filename": {"type": "string"},
+        "code": {"type": "string"},
+        "year": {"type": ["string", "null"]},
+        "title": {"type": "string"},
+        "domain": {"type": "string"},
+        "source_rel": {"type": "string"},
+        "chunk_index": {"type": "integer"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

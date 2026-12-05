@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG D30-2015 公路路基设计规范.pdf",
+    "filename": "JTG D30-2015 公路路基设计规范.pdf",
+    "sha256": "e8869c4328c55bbfa9401a4ea6880854109b4405df8314ee1a1cf93f02d946ac",
+    "page_count": 224,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG D30",
+    "year": "2015",
+    "title": "公路路基设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG D30-2015 公路路基设计规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 224,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

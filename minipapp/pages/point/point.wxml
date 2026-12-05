@@ -1,0 +1,28 @@
+<!-- ③ 选点 screen-point（定稿 L86-98）：默认一键当前定位（置顶主操作）+ 图钉拖动微调 -->
+<view class="page">
+  <view class="topbar"><view class="back" bindtap="onBack">←</view><view class="ptitle">选点</view></view>
+
+  <view class="row">
+    <button class="btn primary" bindtap="locate">◎ 定位到当前位置</button>
+  </view>
+
+  <view class="mapbox">
+    <map id="pinMap" class="map"
+      latitude="{{latitude}}" longitude="{{longitude}}" scale="16"
+      show-location="{{true}}"
+      bindregionchange="onRegionChange">
+    </map>
+    <view class="pin">📌</view>
+  </view>
+
+  <view class="form">
+    <view class="line">点位编号：{{shortName ? shortName + '-序号' : '自动生成'}}（自动）</view>
+    <view class="line muted" wx:if="{{pinMode}}">已按中心图钉取点（坐标来自地图中心，请确认位置），可拖动地图微调</view>
+    <view class="line" wx:if="{{!hasCoord}}">坐标缺失：请先点【定位到当前位置】，或拖动地图后用中心图钉取点</view>
+    <input class="input" placeholder="备注名（选填，≤50 字）" value="{{noteName}}" bindinput="onInputNote" maxlength="50" />
+  </view>
+
+  <view class="footer">
+    <button class="btn" bindtap="onConfirm" disabled="{{!hasCoord || creating}}">确认建点</button>
+  </view>
+</view>

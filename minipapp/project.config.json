@@ -1,0 +1,22 @@
+{
+  "description": "现场影像智能辅助初判工具（接入 WorkBuddy 云服务版）",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "minified": true,
+    "newFeature": true,
+    "enhance": true,
+    "postcss": true,
+    "minifyWXSS": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "appid": "touristappid",
+  "projectname": "地灾判别",
+  "miniprogramRoot": "./",
+  "condition": {}
+}

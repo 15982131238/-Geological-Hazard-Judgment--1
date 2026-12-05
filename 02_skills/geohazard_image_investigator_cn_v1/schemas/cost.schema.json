@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cost_estimate",
+  "type": "object",
+  "required": ["mode", "can_numeric_total", "items"],
+  "properties": {
+    "mode": {"type": "string", "enum": ["no_price", "parametric", "quota_based"]},
+    "can_numeric_total": {"type": "boolean"},
+    "currency": {"type": ["string", "null"]},
+    "price_base_date": {"type": ["string", "null"]},
+    "region": {"type": ["string", "null"]},
+    "quota_source": {"type": ["string", "null"]},
+    "price_source": {"type": ["string", "null"]},
+    "low_total": {"type": ["number", "null"]},
+    "base_total": {"type": ["number", "null"]},
+    "high_total": {"type": ["number", "null"]},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "unit", "formula", "source", "assumptions", "confidence"],
+        "properties": {
+          "name": {"type": "string"},
+          "unit": {"type": "string"},
+          "quantity_low": {"type": ["number", "null"]},
+          "quantity_base": {"type": ["number", "null"]},
+          "quantity_high": {"type": ["number", "null"]},
+          "formula": {"type": "string"},
+          "source": {"type": "string"},
+          "assumptions": {"type": ["string", "array"]},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+          "to_verify": {"type": ["string", "array"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sensitive_factors": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "excluded_items": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "precision_note": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

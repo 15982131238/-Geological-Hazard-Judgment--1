@@ -1,0 +1,5775 @@
+{
+  "metadata": {
+    "rel": "05_standards/GB_T 32864-2016 滑坡防治工程勘查规范.pdf",
+    "filename": "GB_T 32864-2016 滑坡防治工程勘查规范.pdf",
+    "sha256": "f003b960d85a17441b0d2ae6dad47a140be678cd80e6f2ff3a83346a89f1e836",
+    "page_count": 27,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "GB/T 32864",
+    "year": "2016",
+    "title": "滑坡防治工程勘查规范",
+    "domain": "national",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/GB_T 32864-2016 滑坡防治工程勘查规范.pdf",
+    "sections": [
+      {
+        "id": "06",
+        "structure": "06",
+        "title": "060",
+        "level": 1,
+        "summary": "060",
+        "page_start": 1,
+        "page_end": 0,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2016-08-29发布",
+        "level": 1,
+        "summary": "2016-08-29发布",
+        "page_start": 1,
+        "page_end": 0,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2017-03-01实施",
+        "level": 1,
+        "summary": "2017-03-01实施",
+        "page_start": 1,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 范围",
+        "level": 1,
+        "summary": "1 范围",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 规范性引用文件",
+        "level": 1,
+        "summary": "2 规范性引用文件",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 术语和定义",
+        "level": 1,
+        "summary": "3 术语和定义",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 总则",
+        "level": 1,
+        "summary": "4 总则",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 勘查基本规定",
+        "level": 1,
+        "summary": "5 勘查基本规定",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 滑坡分类及防治工程分级",
+        "level": 1,
+        "summary": "6 滑坡分类及防治工程分级",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 滑坡调查",
+        "level": 1,
+        "summary": "7 滑坡调查",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 初步勘查阶段",
+        "level": 1,
+        "summary": "8 初步勘查阶段",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 详细勘查阶段",
+        "level": 1,
+        "summary": "9 详细勘查阶段",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 补充勘查阶段",
+        "level": 1,
+        "summary": "10 补充勘查阶段",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11 竣工地质报告",
+        "level": 1,
+        "summary": "11 竣工地质报告",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "12 主要勘查方法",
+        "level": 1,
+        "summary": "12 主要勘查方法",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "13",
+        "structure": "13",
+        "title": "13 物理力学试验和稳定状态分析",
+        "level": 1,
+        "summary": "13 物理力学试验和稳定状态分析",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "16",
+        "level": 1,
+        "summary": "16",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "17",
+        "level": 1,
+        "summary": "17",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "19",
+        "level": 1,
+        "summary": "19",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "22",
+        "level": 1,
+        "summary": "22",
+        "page_start": 2,
+        "page_end": 2,
+        "children": []
+      },
+      {
+        "id": "90",
+        "structure": "90",
+        "title": "909水文地质工程地质公司、重庆地质勘查局。",
+        "level": 1,
+        "summary": "909水文地质工程地质公司、重庆地质勘查局。",
+        "page_start": 3,
+        "page_end": 4,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 范围",
+        "level": 1,
+        "summary": "1 范围",
+        "page_start": 5,
+        "page_end": 4,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 规范性引用文件",
+        "level": 1,
+        "summary": "2 规范性引用文件",
+        "page_start": 5,
+        "page_end": 4,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 术语和定义",
+        "level": 1,
+        "summary": "3 术语和定义",
+        "page_start": 5,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12",
+        "level": 1,
+        "summary": "12",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13",
+        "level": 1,
+        "summary": "13",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "14",
+        "level": 1,
+        "summary": "14",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 总则",
+        "level": 1,
+        "summary": "4 总则",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡防治工程勘查应在地面调查基础上,充分利用已有资料,及时分析掌握信息。",
+        "level": 1,
+        "summary": "1 滑坡防治工程勘查应在地面调查基础上,充分利用已有资料,及时分析掌握信息。",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑坡防治工程勘查内容和工作量应根据拟治理的滑坡区的地质条件、工作阶段和工程治理需求来",
+        "level": 1,
+        "summary": "2 滑坡防治工程勘查内容和工作量应根据拟治理的滑坡区的地质条件、工作阶段和工程治理需求来",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 滑坡防治工程勘查分为滑坡调查、可行性论证初步勘查阶段、初步设计和施工图设计详细勘查阶",
+        "level": 1,
+        "summary": "3 滑坡防治工程勘查分为滑坡调查、可行性论证初步勘查阶段、初步设计和施工图设计详细勘查阶",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 滑坡防治工程勘查应采用安全可靠的技术手段,不应加剧滑坡变形。",
+        "level": 1,
+        "summary": "4 滑坡防治工程勘查应采用安全可靠的技术手段,不应加剧滑坡变形。",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 滑坡防治工程勘查中发现重大地质结论变化时,应及时通知业主单位。",
+        "level": 1,
+        "summary": "5 滑坡防治工程勘查中发现重大地质结论变化时,应及时通知业主单位。",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 勘查基本规定",
+        "level": 1,
+        "summary": "5 勘查基本规定",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 在开展勘查之前,应充分收集和分析滑坡区的地质资料,开展野外踏勘,了解滑坡体性状和勘查工",
+        "level": 1,
+        "summary": "1 在开展勘查之前,应充分收集和分析滑坡区的地质资料,开展野外踏勘,了解滑坡体性状和勘查工",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 对于小型滑坡,或勘查地质条件简单、治理工期短的滑坡,可根据实际情况合并勘查阶段,简化勘",
+        "level": 1,
+        "summary": "2 对于小型滑坡,或勘查地质条件简单、治理工期短的滑坡,可根据实际情况合并勘查阶段,简化勘",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 监测作为勘查的重要组成内容,应采用信息法进行全过程动态监测,及时向业主单位提供滑坡变",
+        "level": 1,
+        "summary": "3 监测作为勘查的重要组成内容,应采用信息法进行全过程动态监测,及时向业主单位提供滑坡变",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 应根据滑坡体分布和结构特征,有针对性地布置勘查点线,不宜盲目采用等间距方式网格状布置",
+        "level": 1,
+        "summary": "4 应根据滑坡体分布和结构特征,有针对性地布置勘查点线,不宜盲目采用等间距方式网格状布置",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 各阶段滑坡防治工程勘查应进行工程地质测绘,测绘比例尺宜满足表1要求。",
+        "level": 1,
+        "summary": "5 各阶段滑坡防治工程勘查应进行工程地质测绘,测绘比例尺宜满足表1要求。",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 滑坡防治工程勘查的各项野外工作应进行现场验收。",
+        "level": 1,
+        "summary": "6 滑坡防治工程勘查的各项野外工作应进行现场验收。",
+        "page_start": 6,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "500≤L(W )<1000",
+        "level": 1,
+        "summary": "500≤L(W )<1000",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 滑坡分类及防治工程分级",
+        "level": 1,
+        "summary": "6 滑坡分类及防治工程分级",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡类型划分",
+        "level": 1,
+        "summary": "1 滑坡类型划分",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡运动形式及要素参见附录A。根据岩土体组成和结构形式等主要因素,按附录B的表B.",
+        "level": 1,
+        "summary": "1 滑坡运动形式及要素参见附录A。根据岩土体组成和结构形式等主要因素,按附录B的表B.",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 根据滑体厚度、滑动形式、发生原因、现今活动程度、发生年代和滑体体积等其他因素,按表B.",
+        "level": 1,
+        "summary": "2 根据滑体厚度、滑动形式、发生原因、现今活动程度、发生年代和滑体体积等其他因素,按表B.",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 勘查地质条件复杂程度划分",
+        "level": 1,
+        "summary": "2 勘查地质条件复杂程度划分",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 滑坡防治工程等级",
+        "level": 1,
+        "summary": "3 滑坡防治工程等级",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "5000>且≥500",
+        "level": 1,
+        "summary": "5000>且≥500",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "500>且≥100",
+        "level": 1,
+        "summary": "500>且≥100",
+        "page_start": 7,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 滑坡调查",
+        "level": 1,
+        "summary": "7 滑坡调查",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 一般规定",
+        "level": 1,
+        "summary": "1 一般规定",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡调查应在勘查的前期准备阶段进行,作为滑坡防治工程勘查项目立项和布置勘探工作的",
+        "level": 1,
+        "summary": "1 滑坡调查应在勘查的前期准备阶段进行,作为滑坡防治工程勘查项目立项和布置勘探工作的",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑坡调查应以资料收集、区域环境地质踏勘、地面调查为主。",
+        "level": 1,
+        "summary": "2 滑坡调查应以资料收集、区域环境地质踏勘、地面调查为主。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 区域环境地质踏勘",
+        "level": 1,
+        "summary": "2 区域环境地质踏勘",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 地面调查",
+        "level": 1,
+        "summary": "3 地面调查",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 初步勘查阶段",
+        "level": 1,
+        "summary": "8 初步勘查阶段",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 一般规定",
+        "level": 1,
+        "summary": "1 一般规定",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 初步勘查在可行性论证阶段进行,应提交满足防治方案论证要求的勘查报告。",
+        "level": 1,
+        "summary": "1 初步勘查在可行性论证阶段进行,应提交满足防治方案论证要求的勘查报告。",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 应初步查明滑坡的岩(土)体结构、空间几何特征和体积、水文地质条件,滑动方向,分析滑坡",
+        "level": 1,
+        "summary": "2 应初步查明滑坡的岩(土)体结构、空间几何特征和体积、水文地质条件,滑动方向,分析滑坡",
+        "page_start": 8,
+        "page_end": 7,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 应结合防治方案可行性论证进行,根据试验,结合已有工程经验反演计算,合理确定滑坡滑面物",
+        "level": 1,
+        "summary": "3 应结合防治方案可行性论证进行,根据试验,结合已有工程经验反演计算,合理确定滑坡滑面物",
+        "page_start": 8,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 地质环境条件调查",
+        "level": 1,
+        "summary": "2 地质环境条件调查",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 工程地质测绘",
+        "level": 1,
+        "summary": "3 工程地质测绘",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 测绘范围应包括后缘壁至前缘剪出口及两侧缘壁之间的整个滑坡,并外延到滑坡可能影响的一",
+        "level": 1,
+        "summary": "1 测绘范围应包括后缘壁至前缘剪出口及两侧缘壁之间的整个滑坡,并外延到滑坡可能影响的一",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 测绘内容应包括滑坡及周边地形地貌测绘、岩(土)体工程地质结构特征测绘、裂缝测绘等。",
+        "level": 1,
+        "summary": "2 测绘内容应包括滑坡及周边地形地貌测绘、岩(土)体工程地质结构特征测绘、裂缝测绘等。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 当拟采用排水工程方案时,应对滑坡外围拟设置的地面排水沟或地下廊道洞口等防治工程所在",
+        "level": 1,
+        "summary": "3 当拟采用排水工程方案时,应对滑坡外围拟设置的地面排水沟或地下廊道洞口等防治工程所在",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 当滑坡危及剪出口下部建筑物或可能堵塞下部河流时,应测绘包括潜在危险区的纵向控制性",
+        "level": 1,
+        "summary": "4 当滑坡危及剪出口下部建筑物或可能堵塞下部河流时,应测绘包括潜在危险区的纵向控制性",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 测绘应开展滑坡体及周边相关植被特性、人类工程活动和水文地质调查。",
+        "level": 1,
+        "summary": "5 测绘应开展滑坡体及周边相关植被特性、人类工程活动和水文地质调查。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 勘探和测试",
+        "level": 1,
+        "summary": "4 勘探和测试",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 应初步查明滑坡体结构及各层滑动面的位置,了解地下水水位、流向和动态,采取岩(土)试样。",
+        "level": 1,
+        "summary": "1 应初步查明滑坡体结构及各层滑动面的位置,了解地下水水位、流向和动态,采取岩(土)试样。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 勘探可采用主—辅勘探线(剖面)法,不少于一条主纵剖面和一条主横剖面。",
+        "level": 1,
+        "summary": "2 勘探可采用主—辅勘探线(剖面)法,不少于一条主纵剖面和一条主横剖面。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 勘探线(剖面)应由钻探、井探、槽探及物探等勘探点构成。",
+        "level": 1,
+        "summary": "3 勘探线(剖面)应由钻探、井探、槽探及物探等勘探点构成。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 纵向勘探线的布置应结合滑坡分区进行,不同滑坡单元均应有主勘探线控制,其方向应与该单",
+        "level": 1,
+        "summary": "4 纵向勘探线的布置应结合滑坡分区进行,不同滑坡单元均应有主勘探线控制,其方向应与该单",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 横向主勘探线宜布置在滑坡中部至前缘剪出口之间。",
+        "level": 1,
+        "summary": "5 横向主勘探线宜布置在滑坡中部至前缘剪出口之间。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 勘探点线间距应根据滑坡防治工程勘查地质条件复杂程度,结合滑坡规模,按表5确定。",
+        "level": 1,
+        "summary": "6 勘探点线间距应根据滑坡防治工程勘查地质条件复杂程度,结合滑坡规模,按表5确定。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~240",
+        "level": 1,
+        "summary": "60~240",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~120",
+        "level": 1,
+        "summary": "60~120",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~240",
+        "level": 1,
+        "summary": "60~240",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~240",
+        "level": 1,
+        "summary": "60~240",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~120",
+        "level": 1,
+        "summary": "60~120",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~240",
+        "level": 1,
+        "summary": "60~240",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40~160",
+        "level": 1,
+        "summary": "40~160",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40~80",
+        "level": 1,
+        "summary": "40~80",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40~160",
+        "level": 1,
+        "summary": "40~160",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40~160",
+        "level": 1,
+        "summary": "40~160",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40~80",
+        "level": 1,
+        "summary": "40~80",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40~160",
+        "level": 1,
+        "summary": "40~160",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 勘探方法应采用钻探、井探或槽探相结合,必要时可用物探方法沿勘探线进行补充探测验证。",
+        "level": 1,
+        "summary": "7 勘探方法应采用钻探、井探或槽探相结合,必要时可用物探方法沿勘探线进行补充探测验证。",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 勘探孔深度应穿过最下一层滑面,并进入滑床3m~5m,拟布设抗滑桩或锚索部位的控制性钻",
+        "level": 1,
+        "summary": "8 勘探孔深度应穿过最下一层滑面,并进入滑床3m~5m,拟布设抗滑桩或锚索部位的控制性钻",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 对地质条件复杂的大型或大型以上滑坡,可采用探硐进行勘探,绘制大比例尺展示图,进行照",
+        "level": 1,
+        "summary": "9 对地质条件复杂的大型或大型以上滑坡,可采用探硐进行勘探,绘制大比例尺展示图,进行照",
+        "page_start": 9,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 应初步查明地下水基本特征,结合钻孔和探井进行地下水位动态观测,分析地下水的补给、径",
+        "level": 1,
+        "summary": "10 应初步查明地下水基本特征,结合钻孔和探井进行地下水位动态观测,分析地下水的补给、径",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 施工条件调查",
+        "level": 1,
+        "summary": "5 施工条件调查",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 结合拟实施的滑坡防治工程措施,有针对性开展施工场地条件调查。",
+        "level": 1,
+        "summary": "1 结合拟实施的滑坡防治工程措施,有针对性开展施工场地条件调查。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 对防治工程所需天然建筑材料分布、质量和储量进行踏勘和评估。",
+        "level": 1,
+        "summary": "2 对防治工程所需天然建筑材料分布、质量和储量进行踏勘和评估。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 了解滑坡周围水源分布,评价防治工程及生活用水水量和水质,提出供水建议。",
+        "level": 1,
+        "summary": "3 了解滑坡周围水源分布,评价防治工程及生活用水水量和水质,提出供水建议。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 监测",
+        "level": 1,
+        "summary": "6 监测",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 初步勘查阶段监测应了解滑坡变形特征。",
+        "level": 1,
+        "summary": "1 初步勘查阶段监测应了解滑坡变形特征。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 监测内容以地面变形和位错为主,并包括建(构)筑物变形与开裂。",
+        "level": 1,
+        "summary": "2 监测内容以地面变形和位错为主,并包括建(构)筑物变形与开裂。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 可根据工程地质条件,沿滑坡纵横轴线分别布置一条监测断面,每断面监测点不少于三个。",
+        "level": 1,
+        "summary": "3 可根据工程地质条件,沿滑坡纵横轴线分别布置一条监测断面,每断面监测点不少于三个。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 在勘查区内存在两处以上滑坡变形区情况下,可统一布置监测网。",
+        "level": 1,
+        "summary": "4 在勘查区内存在两处以上滑坡变形区情况下,可统一布置监测网。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 对于明显受地下水动态控制的滑坡,应开展地下水位监测,并同时进行降雨量和地表水监测。",
+        "level": 1,
+        "summary": "5 对于明显受地下水动态控制的滑坡,应开展地下水位监测,并同时进行降雨量和地表水监测。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 对防治工程等级为一级或底滑面位置不清楚且地面变形明显的滑坡,应沿主滑方向布置不少于",
+        "level": 1,
+        "summary": "6 对防治工程等级为一级或底滑面位置不清楚且地面变形明显的滑坡,应沿主滑方向布置不少于",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 监测网应考虑滑坡实际变形特征及分区情况,并结合钻探、井(槽)探点布设,主要监测点应满足",
+        "level": 1,
+        "summary": "7 监测网应考虑滑坡实际变形特征及分区情况,并结合钻探、井(槽)探点布设,主要监测点应满足",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 监测周期应根据变形速率大小和危险性来确定,不宜大于15d。",
+        "level": 1,
+        "summary": "8 监测周期应根据变形速率大小和危险性来确定,不宜大于15d。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 监测资料分析应配合其他勘查成果,相互校核。",
+        "level": 1,
+        "summary": "9 监测资料分析应配合其他勘查成果,相互校核。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 应定期、不定期提供监测报告及附图。",
+        "level": 1,
+        "summary": "10 应定期、不定期提供监测报告及附图。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 勘查成果",
+        "level": 1,
+        "summary": "7 勘查成果",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 详细勘查阶段",
+        "level": 1,
+        "summary": "9 详细勘查阶段",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 一般规定",
+        "level": 1,
+        "summary": "1 一般规定",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 详细勘查在初步设计和施工图设计阶段进行。",
+        "level": 1,
+        "summary": "1 详细勘查在初步设计和施工图设计阶段进行。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 应结合防治工程部署,充分利用初步勘查成果,进行重点勘查。",
+        "level": 1,
+        "summary": "2 应结合防治工程部署,充分利用初步勘查成果,进行重点勘查。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 根据可行性论证推荐的滑坡防治工程治理方案,补充或专门开展勘查、现场试验和测试等。",
+        "level": 1,
+        "summary": "3 根据可行性论证推荐的滑坡防治工程治理方案,补充或专门开展勘查、现场试验和测试等。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 工程地质测绘",
+        "level": 1,
+        "summary": "2 工程地质测绘",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 根据可行性论证推荐的防治工程治理方案,开展工程布置区大比例尺测绘。",
+        "level": 1,
+        "summary": "1 根据可行性论证推荐的防治工程治理方案,开展工程布置区大比例尺测绘。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 地面排水工程的测绘应沿排水沟工程轴线追索进行,以纵剖面图测绘为主,比例尺宜为1∶500~",
+        "level": 1,
+        "summary": "2 地面排水工程的测绘应沿排水沟工程轴线追索进行,以纵剖面图测绘为主,比例尺宜为1∶500~",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 地下排水工程的测绘应沿廊道工程轴线追索进行,结合钻探、井探、物探等,测绘纵向剖面图,比",
+        "level": 1,
+        "summary": "3 地下排水工程的测绘应沿廊道工程轴线追索进行,结合钻探、井探、物探等,测绘纵向剖面图,比",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 对地下排水工程廊道口应提交进硐工程地质立面图,比例尺宜为1∶100~1∶20。",
+        "level": 1,
+        "summary": "4 对地下排水工程廊道口应提交进硐工程地质立面图,比例尺宜为1∶100~1∶20。",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 抗滑桩和锚固工程的测绘沿工程布置轴线进行,结合钻探、井探和物探等,提交沿工程布置方向",
+        "level": 1,
+        "summary": "5 抗滑桩和锚固工程的测绘沿工程布置轴线进行,结合钻探、井探和物探等,提交沿工程布置方向",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 挡墙工程的测绘应沿工程布置轴线进行,比例尺宜为1∶500~1∶200。",
+        "level": 1,
+        "summary": "6 挡墙工程的测绘应沿工程布置轴线进行,比例尺宜为1∶500~1∶200。",
+        "page_start": 10,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 削方减载和回填压脚工程的测绘应提供工程区纵、横剖面图,剖面间距20m~100m。",
+        "level": 1,
+        "summary": "7 削方减载和回填压脚工程的测绘应提供工程区纵、横剖面图,剖面间距20m~100m。",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 勘探和测试",
+        "level": 1,
+        "summary": "3 勘探和测试",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 应根据地质条件复杂程度,结合防治工程方案,对初步勘查阶段的勘探线进行加密勘探,勘探点",
+        "level": 1,
+        "summary": "1 应根据地质条件复杂程度,结合防治工程方案,对初步勘查阶段的勘探线进行加密勘探,勘探点",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30~120",
+        "level": 1,
+        "summary": "30~120",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30~60",
+        "level": 1,
+        "summary": "30~60",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~120",
+        "level": 1,
+        "summary": "60~120",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30~120",
+        "level": 1,
+        "summary": "30~120",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~120",
+        "level": 1,
+        "summary": "60~120",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60~120",
+        "level": 1,
+        "summary": "60~120",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20~80",
+        "level": 1,
+        "summary": "20~80",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20~40",
+        "level": 1,
+        "summary": "20~40",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40~80",
+        "level": 1,
+        "summary": "40~80",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20~80",
+        "level": 1,
+        "summary": "20~80",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20~40",
+        "level": 1,
+        "summary": "20~40",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40~80",
+        "level": 1,
+        "summary": "40~80",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 纵向主勘探线勘探点间距宜加密为20m~60m,并对纵向辅勘探线适度加密,勘探点间距宜为",
+        "level": 1,
+        "summary": "2 纵向主勘探线勘探点间距宜加密为20m~60m,并对纵向辅勘探线适度加密,勘探点间距宜为",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "40m~120m。",
+        "level": 1,
+        "summary": "40m~120m。",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 横向勘探线重点布置在防治工程实施部位,勘探点间距宜为20m~120m。",
+        "level": 1,
+        "summary": "3 横向勘探线重点布置在防治工程实施部位,勘探点间距宜为20m~120m。",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 勘探方法应采用钻探和井探相结合。",
+        "level": 1,
+        "summary": "4 勘探方法应采用钻探和井探相结合。",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 应在加密勘探点上采取滑体、滑带试样,补充开展滑带与滑体岩(土)物理、水理与力学性质指标",
+        "level": 1,
+        "summary": "5 应在加密勘探点上采取滑体、滑带试样,补充开展滑带与滑体岩(土)物理、水理与力学性质指标",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 应利用主勘探线的勘探孔进行注(抽)水试验,并宜作为地下水位动态观测孔,延续至工程竣",
+        "level": 1,
+        "summary": "6 应利用主勘探线的勘探孔进行注(抽)水试验,并宜作为地下水位动态观测孔,延续至工程竣",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 当采用锚固工程进行滑坡防治,但锚固段地质条件复杂,应进行现场锚固拉拔试验,获取相关",
+        "level": 1,
+        "summary": "7 当采用锚固工程进行滑坡防治,但锚固段地质条件复杂,应进行现场锚固拉拔试验,获取相关",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 当滑坡体结构破碎松散,宜进行现场注浆试验,提供可靠的注浆参数。",
+        "level": 1,
+        "summary": "8 当滑坡体结构破碎松散,宜进行现场注浆试验,提供可靠的注浆参数。",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 监测",
+        "level": 1,
+        "summary": "4 监测",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 应根据详细勘查需要查清的问题,有针对性地加密地表监测,补充深部位移和地下水位监测",
+        "level": 1,
+        "summary": "1 应根据详细勘查需要查清的问题,有针对性地加密地表监测,补充深部位移和地下水位监测",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 对一级滑坡防治工程,应根据实际情况进行包括地表变形、裂缝,深部位移,地下水位和孔隙水",
+        "level": 1,
+        "summary": "2 对一级滑坡防治工程,应根据实际情况进行包括地表变形、裂缝,深部位移,地下水位和孔隙水",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 对二、三级滑坡防治工程,宜根据实际情况进行以地表变形、裂缝和地下水位变化为主的监测,",
+        "level": 1,
+        "summary": "3 对二、三级滑坡防治工程,宜根据实际情况进行以地表变形、裂缝和地下水位变化为主的监测,",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 变形监测可以地表位移监测为主,地下深部位移监测为辅:",
+        "level": 1,
+        "summary": "4 变形监测可以地表位移监测为主,地下深部位移监测为辅:",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 应开展滑坡区地表水和地下水监测。",
+        "level": 1,
+        "summary": "5 应开展滑坡区地表水和地下水监测。",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 应充分采用钻孔、探井、探槽布设监测点,并可用于施工阶段监测,可在地表或地下(钻孔、平斜",
+        "level": 1,
+        "summary": "6 应充分采用钻孔、探井、探槽布设监测点,并可用于施工阶段监测,可在地表或地下(钻孔、平斜",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 根据工程地质情况,在滑坡区内沿滑坡纵横轴线分别布置2条~3条监测断面,每断面监测点不",
+        "level": 1,
+        "summary": "7 根据工程地质情况,在滑坡区内沿滑坡纵横轴线分别布置2条~3条监测断面,每断面监测点不",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 应根据勘查情况,及时调整监测网的布置,主要监测点可用作施工阶段监测。",
+        "level": 1,
+        "summary": "8 应根据勘查情况,及时调整监测网的布置,主要监测点可用作施工阶段监测。",
+        "page_start": 11,
+        "page_end": 10,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 监测周期分为正常监测周期和特殊监测周期。正常监测周期不宜大于3d,特殊监测周期应加",
+        "level": 1,
+        "summary": "9 监测周期分为正常监测周期和特殊监测周期。正常监测周期不宜大于3d,特殊监测周期应加",
+        "page_start": 11,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 勘查成果",
+        "level": 1,
+        "summary": "5 勘查成果",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 补充勘查阶段",
+        "level": 1,
+        "summary": "10 补充勘查阶段",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 一般规定",
+        "level": 1,
+        "summary": "1 一般规定",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 补充勘查在施工阶段进行,是详细勘查工作的延续补充。",
+        "level": 1,
+        "summary": "1 补充勘查在施工阶段进行,是详细勘查工作的延续补充。",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 包括防治工程实施期间,开挖或钻探所揭示地质露头的地质编录、重大地质结论变化的补充勘",
+        "level": 1,
+        "summary": "2 包括防治工程实施期间,开挖或钻探所揭示地质露头的地质编录、重大地质结论变化的补充勘",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 施工期间发现滑坡重大地质结论变化,应进行补充地质勘查,提交补充地质勘查报告。",
+        "level": 1,
+        "summary": "3 施工期间发现滑坡重大地质结论变化,应进行补充地质勘查,提交补充地质勘查报告。",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 应采用信息法,结合防治工程实施,及时编录分析地质资料,将重大地质结论变化及时通知业",
+        "level": 1,
+        "summary": "4 应采用信息法,结合防治工程实施,及时编录分析地质资料,将重大地质结论变化及时通知业",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 应针对现场地质情况,及时提出改进施工方法的意见及处理措施,保障防治工程的施工适应实",
+        "level": 1,
+        "summary": "5 应针对现场地质情况,及时提出改进施工方法的意见及处理措施,保障防治工程的施工适应实",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 开挖露头测绘与工程钻孔编录",
+        "level": 1,
+        "summary": "2 开挖露头测绘与工程钻孔编录",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 补充勘查应充分利用施工期间开挖揭露的典型地质露头和钻孔探测的深部地质信息,及时进",
+        "level": 1,
+        "summary": "1 补充勘查应充分利用施工期间开挖揭露的典型地质露头和钻孔探测的深部地质信息,及时进",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 应在防治工程封闭前对开挖最终形成的地质露头进行地质测绘,提交平面图、剖面图、断面图",
+        "level": 1,
+        "summary": "2 应在防治工程封闭前对开挖最终形成的地质露头进行地质测绘,提交平面图、剖面图、断面图",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 开挖过程中揭露的滑带土、擦痕等典型滑坡地质形迹应及时加以编录、照(摄)像,取样。",
+        "level": 1,
+        "summary": "3 开挖过程中揭露的滑带土、擦痕等典型滑坡地质形迹应及时加以编录、照(摄)像,取样。",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 在抗滑桩的竖井开挖过程中,应及时进行工程地质编录、照(摄)像,特别应注意主滑带和滑坡",
+        "level": 1,
+        "summary": "4 在抗滑桩的竖井开挖过程中,应及时进行工程地质编录、照(摄)像,特别应注意主滑带和滑坡",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 对于一级滑坡防治工程,在锚索造孔过程中,宜抽取锚杆(索)设计钻孔总数的5%,且不宜少于",
+        "level": 1,
+        "summary": "5 对于一级滑坡防治工程,在锚索造孔过程中,宜抽取锚杆(索)设计钻孔总数的5%,且不宜少于",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 锚杆(索)钻孔和抗滑桩竖井等探测的滑带位置与原地质资料误差较大时,应及时修正滑坡地",
+        "level": 1,
+        "summary": "6 锚杆(索)钻孔和抗滑桩竖井等探测的滑带位置与原地质资料误差较大时,应及时修正滑坡地",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 在实施喷锚网工程和砌石工程前,应进行地质露头工程地质测绘,并进行照(摄)像。",
+        "level": 1,
+        "summary": "7 在实施喷锚网工程和砌石工程前,应进行地质露头工程地质测绘,并进行照(摄)像。",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 采用注浆等方法改性加固滑坡体后,应沿主勘探线进行钻探取样,提供改性后的滑坡体物理力",
+        "level": 1,
+        "summary": "8 采用注浆等方法改性加固滑坡体后,应沿主勘探线进行钻探取样,提供改性后的滑坡体物理力",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 对于回填形成的堆积体,应沿主勘探线进行钻探取样,提供物理力学参数。",
+        "level": 1,
+        "summary": "9 对于回填形成的堆积体,应沿主勘探线进行钻探取样,提供物理力学参数。",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 监测",
+        "level": 1,
+        "summary": "3 监测",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 在详细勘查阶段监测基础上,针对防治工程,增设监测网点,掌握滑坡体变形破坏过程和治理",
+        "level": 1,
+        "summary": "1 在详细勘查阶段监测基础上,针对防治工程,增设监测网点,掌握滑坡体变形破坏过程和治理",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 应沿主滑方向监测钻孔地下水位和孔隙水压力变化,对地下排水工程应增加辅助剖面,监测地",
+        "level": 1,
+        "summary": "2 应沿主滑方向监测钻孔地下水位和孔隙水压力变化,对地下排水工程应增加辅助剖面,监测地",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 宜采用测力计和多点位移计等进行预应力锚索监测,掌握预应力施加期间和施加后锚索预应",
+        "level": 1,
+        "summary": "3 宜采用测力计和多点位移计等进行预应力锚索监测,掌握预应力施加期间和施加后锚索预应",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 12,
+        "page_end": 11,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 宜采用压力盒等测定抗滑桩工程实施后桩体承受的滑坡推力或土压力变化。压力盒主要沿滑",
+        "level": 1,
+        "summary": "4 宜采用压力盒等测定抗滑桩工程实施后桩体承受的滑坡推力或土压力变化。压力盒主要沿滑",
+        "page_start": 12,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 专门地质勘查",
+        "level": 1,
+        "summary": "4 专门地质勘查",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 专门地质勘查主要针对重大地质结论变化区进行,采用地质测绘、地球物理探测、山地工程等",
+        "level": 1,
+        "summary": "1 专门地质勘查主要针对重大地质结论变化区进行,采用地质测绘、地球物理探测、山地工程等",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 勘查方法、工作量和进度应根据地质问题的复杂性、施工图设计阶段查明深度和场地条件等因",
+        "level": 1,
+        "summary": "2 勘查方法、工作量和进度应根据地质问题的复杂性、施工图设计阶段查明深度和场地条件等因",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 当滑坡出现重大地质结论变化,应进行弱面抗剪强度校核,重新进行整体稳定性评价和推力计",
+        "level": 1,
+        "summary": "3 当滑坡出现重大地质结论变化,应进行弱面抗剪强度校核,重新进行整体稳定性评价和推力计",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10.",
+        "level": 1,
+        "summary": "10.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 勘查成果",
+        "level": 1,
+        "summary": "5 勘查成果",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11 竣工地质报告",
+        "level": 1,
+        "summary": "11 竣工地质报告",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11.",
+        "level": 1,
+        "summary": "11.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡防治工程验收应提交竣工地质报告。",
+        "level": 1,
+        "summary": "1 滑坡防治工程验收应提交竣工地质报告。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11.",
+        "level": 1,
+        "summary": "11.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 竣工地质报告应对原勘查结论、施工过程和施工后的地质环境条件(要素)等进行评价和总结。",
+        "level": 1,
+        "summary": "2 竣工地质报告应对原勘查结论、施工过程和施工后的地质环境条件(要素)等进行评价和总结。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11.",
+        "level": 1,
+        "summary": "11.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 竣工地质报告应包括相应的图册。",
+        "level": 1,
+        "summary": "3 竣工地质报告应包括相应的图册。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "12 主要勘查方法",
+        "level": 1,
+        "summary": "12 主要勘查方法",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 一般规定",
+        "level": 1,
+        "summary": "1 一般规定",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 应充分利用前期已有地质资料,加强综合分析,合理布置勘探工作。",
+        "level": 1,
+        "summary": "1 应充分利用前期已有地质资料,加强综合分析,合理布置勘探工作。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 勘查方法的选用应论证其对滑坡的扰动程度。",
+        "level": 1,
+        "summary": "2 勘查方法的选用应论证其对滑坡的扰动程度。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 初步勘查以地表地质测绘和主剖面勘查为主要勘查方法。",
+        "level": 1,
+        "summary": "3 初步勘查以地表地质测绘和主剖面勘查为主要勘查方法。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 详细勘查应在初步勘查成果上,以补充钻探、物探、井硐探等勘查方法为主,以地质修测为辅。",
+        "level": 1,
+        "summary": "4 详细勘查应在初步勘查成果上,以补充钻探、物探、井硐探等勘查方法为主,以地质修测为辅。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 补充勘查应以工程揭露地质验证、编录、修测为主,需工程变更设计的部位可补充钻探、井探。",
+        "level": 1,
+        "summary": "5 补充勘查应以工程揭露地质验证、编录、修测为主,需工程变更设计的部位可补充钻探、井探。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 地质测绘",
+        "level": 1,
+        "summary": "2 地质测绘",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 应充分收集已有资料,了解前人工作程度,并进行现场踏勘。",
+        "level": 1,
+        "summary": "1 应充分收集已有资料,了解前人工作程度,并进行现场踏勘。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 测绘应将滑坡区及周边主要的地质现象和地物要素等表达在地形图上。地形图成图规格应根",
+        "level": 1,
+        "summary": "2 测绘应将滑坡区及周边主要的地质现象和地物要素等表达在地形图上。地形图成图规格应根",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 滑坡区测量坐标和高程系统宜按GB50026条款执行,但对联测困难的山区也可采用独立坐标",
+        "level": 1,
+        "summary": "3 滑坡区测量坐标和高程系统宜按GB50026条款执行,但对联测困难的山区也可采用独立坐标",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 地形图精度,要求图上具有定位意义的独立地物点相对于邻近图根点的点位中误差应小于图",
+        "level": 1,
+        "summary": "4 地形图精度,要求图上具有定位意义的独立地物点相对于邻近图根点的点位中误差应小于图",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 地质测绘应采用定点法进行测绘。对于反映滑坡特征测绘点,应进行追索并沿线合理定点",
+        "level": 1,
+        "summary": "5 地质测绘应采用定点法进行测绘。对于反映滑坡特征测绘点,应进行追索并沿线合理定点",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 根据观测点之间的联系,应在野外实地勾绘连接观测点之间的地质界线草图。",
+        "level": 1,
+        "summary": "6 根据观测点之间的联系,应在野外实地勾绘连接观测点之间的地质界线草图。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 滑坡区内地质观测点的布置与测量点密度至少图上达到1cm×1cm 布置一点,滑坡区外可适",
+        "level": 1,
+        "summary": "7 滑坡区内地质观测点的布置与测量点密度至少图上达到1cm×1cm 布置一点,滑坡区外可适",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 对于与滑坡有关的重要地质现象,应有足够的调查点控制。",
+        "level": 1,
+        "summary": "8 对于与滑坡有关的重要地质现象,应有足够的调查点控制。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 对重要观测点的定位应采用仪器测量,一般观测点可采用半仪器定位。",
+        "level": 1,
+        "summary": "9 对重要观测点的定位应采用仪器测量,一般观测点可采用半仪器定位。",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 滑坡平面图测绘精度应满足如下要求:",
+        "level": 1,
+        "summary": "10 滑坡平面图测绘精度应满足如下要求:",
+        "page_start": 13,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11 滑坡剖面图宜与滑坡勘探线一致,采用与平面图等同或更大的比例尺。滑坡剖面的两端点、",
+        "level": 1,
+        "summary": "11 滑坡剖面图宜与滑坡勘探线一致,采用与平面图等同或更大的比例尺。滑坡剖面的两端点、",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "12 与滑坡有关的水文点、微地貌、地形变点等应测在剖面图上,图上地形和地质测绘内容误差不",
+        "level": 1,
+        "summary": "12 与滑坡有关的水文点、微地貌、地形变点等应测在剖面图上,图上地形和地质测绘内容误差不",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "13",
+        "structure": "13",
+        "title": "13 受表土覆盖影响的重要地质观测点宜采用剥土、槽探等手段进行人工揭露。",
+        "level": 1,
+        "summary": "13 受表土覆盖影响的重要地质观测点宜采用剥土、槽探等手段进行人工揭露。",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "14",
+        "structure": "14",
+        "title": "14 地质调查与测绘野外记录应分类采用统一的专门卡片记录观测点。",
+        "level": 1,
+        "summary": "14 地质调查与测绘野外记录应分类采用统一的专门卡片记录观测点。",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "15 地质测绘应提交地形测量、地质调查和测绘正式成果,图册及相关原始附件。",
+        "level": 1,
+        "summary": "15 地质测绘应提交地形测量、地质调查和测绘正式成果,图册及相关原始附件。",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 勘探线(剖面)布设",
+        "level": 1,
+        "summary": "3 勘探线(剖面)布设",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 主勘探线布设应纵贯整个滑坡体,宜与初步认定的滑动方向平行,其起点应在滑坡后缘以上稳",
+        "level": 1,
+        "summary": "1 主勘探线布设应纵贯整个滑坡体,宜与初步认定的滑动方向平行,其起点应在滑坡后缘以上稳",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 主勘探线上所投入的工程量及点位布设应满足主剖面图绘制、试验及稳定性评价的要求,并兼",
+        "level": 1,
+        "summary": "2 主勘探线上所投入的工程量及点位布设应满足主剖面图绘制、试验及稳定性评价的要求,并兼",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 对于分布有多个次级滑体,或后缘出现两个以上弧顶的中型及以上规模的滑坡,主勘探线不宜",
+        "level": 1,
+        "summary": "3 对于分布有多个次级滑体,或后缘出现两个以上弧顶的中型及以上规模的滑坡,主勘探线不宜",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 主勘探线(剖面)不宜少于三个勘探点,且对于地质条件复杂、后缘边界不确定的滑坡,宜有勘",
+        "level": 1,
+        "summary": "4 主勘探线(剖面)不宜少于三个勘探点,且对于地质条件复杂、后缘边界不确定的滑坡,宜有勘",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 对于大型规模以上的滑坡,纵向勘探剖面应反映每一个滑坡地貌要素。",
+        "level": 1,
+        "summary": "5 对于大型规模以上的滑坡,纵向勘探剖面应反映每一个滑坡地貌要素。",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 滑坡横向勘查剖面钻孔布设宜控制滑面横断面形态,可依据地质、地貌或地球物理资料从滑坡",
+        "level": 1,
+        "summary": "6 滑坡横向勘查剖面钻孔布设宜控制滑面横断面形态,可依据地质、地貌或地球物理资料从滑坡",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 辅助勘探线分布在主勘探线两侧,线间距据勘查阶段要求而定。",
+        "level": 1,
+        "summary": "7 辅助勘探线分布在主勘探线两侧,线间距据勘查阶段要求而定。",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 辅助勘探线上的勘探点宜与主勘探线上的勘探点位置相对应(或隔一个勘探点相对应),使横",
+        "level": 1,
+        "summary": "8 辅助勘探线上的勘探点宜与主勘探线上的勘探点位置相对应(或隔一个勘探点相对应),使横",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 工程轴线勘探线应按防治工程方案,有针对性地布设。",
+        "level": 1,
+        "summary": "9 工程轴线勘探线应按防治工程方案,有针对性地布设。",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 勘探点的布设原则:",
+        "level": 1,
+        "summary": "10 勘探点的布设原则:",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 钻探",
+        "level": 1,
+        "summary": "4 钻探",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 钻探孔位的布置应在地质调查或测绘的基础上,沿确定的纵向或横向勘探线布置,针对需查明",
+        "level": 1,
+        "summary": "1 钻探孔位的布置应在地质调查或测绘的基础上,沿确定的纵向或横向勘探线布置,针对需查明",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑体内地下水位以上的粘性土、粉土、人工填土和不易塌孔的砂土内应采用干法钻进。",
+        "level": 1,
+        "summary": "2 滑体内地下水位以上的粘性土、粉土、人工填土和不易塌孔的砂土内应采用干法钻进。",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 滑体内地下水位以下的岩(土)层内,以及在滑带及其上下5m 范围内应采用单管双动钻进技",
+        "level": 1,
+        "summary": "3 滑体内地下水位以下的岩(土)层内,以及在滑带及其上下5m 范围内应采用单管双动钻进技",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 勘探孔终孔孔径不宜小于110mm。",
+        "level": 1,
+        "summary": "4 勘探孔终孔孔径不宜小于110mm。",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 在滑带及其上下5m 范围内,采用干法钻进方法时,回次进尺不得大于0.",
+        "level": 1,
+        "summary": "5 在滑带及其上下5m 范围内,采用干法钻进方法时,回次进尺不得大于0.",
+        "page_start": 14,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 孔深误差及分层精度应符合下列规定:",
+        "level": 1,
+        "summary": "6 孔深误差及分层精度应符合下列规定:",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 孔斜误差应符合:",
+        "level": 1,
+        "summary": "7 孔斜误差应符合:",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 钻孔岩心采取应符合:",
+        "level": 1,
+        "summary": "8 钻孔岩心采取应符合:",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 钻孔简易水文地质观测应符合:",
+        "level": 1,
+        "summary": "9 钻孔简易水文地质观测应符合:",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 钻孔验收后对不需保留的钻孔应进行封孔处理。",
+        "level": 1,
+        "summary": "10 钻孔验收后对不需保留的钻孔应进行封孔处理。",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11 勘查报告验收前,各孔全部岩心均要妥善保留。",
+        "level": 1,
+        "summary": "11 勘查报告验收前,各孔全部岩心均要妥善保留。",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "12 钻孔地质编录应符合:",
+        "level": 1,
+        "summary": "12 钻孔地质编录应符合:",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "13",
+        "structure": "13",
+        "title": "13 钻孔施工记录:",
+        "level": 1,
+        "summary": "13 钻孔施工记录:",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "14",
+        "structure": "14",
+        "title": "14 钻孔验收要求:",
+        "level": 1,
+        "summary": "14 钻孔验收要求:",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "15 钻探成果应符合:",
+        "level": 1,
+        "summary": "15 钻探成果应符合:",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 井探、硐探和槽探",
+        "level": 1,
+        "summary": "5 井探、硐探和槽探",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 15,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 对二级及以上滑坡防治工程,且地质条件复杂时,宜沿主剖面采用钻探与井探相结合的方法进",
+        "level": 1,
+        "summary": "1 对二级及以上滑坡防治工程,且地质条件复杂时,宜沿主剖面采用钻探与井探相结合的方法进",
+        "page_start": 15,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 井探前,应根据地质测绘和露头剖面,推测地质条件,编制探井工程设计书,并建立探井结构理",
+        "level": 1,
+        "summary": "2 井探前,应根据地质测绘和露头剖面,推测地质条件,编制探井工程设计书,并建立探井结构理",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 矩型探井断面短边长宜大于1.",
+        "level": 1,
+        "summary": "3 矩型探井断面短边长宜大于1.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 对地质结构复杂难以定论,且等级为一级的滑坡防治工程宜用探硐进行勘探。",
+        "level": 1,
+        "summary": "4 对地质结构复杂难以定论,且等级为一级的滑坡防治工程宜用探硐进行勘探。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 硐探工程轴线上应布置一定数量的钻孔或探井,并安排先施工。",
+        "level": 1,
+        "summary": "5 硐探工程轴线上应布置一定数量的钻孔或探井,并安排先施工。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 探硐净断面高×宽宜大于1.",
+        "level": 1,
+        "summary": "6 探硐净断面高×宽宜大于1.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 探硐宜进行支护,并综合利用,且探洞护壁应预留足够的观测窗,面积不小于20cm×20cm。",
+        "level": 1,
+        "summary": "7 探硐宜进行支护,并综合利用,且探洞护壁应预留足够的观测窗,面积不小于20cm×20cm。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 硐探工程应编制专门的设计书,或在滑坡总体勘查设计中编写专门章节论证其必要性和可行",
+        "level": 1,
+        "summary": "8 硐探工程应编制专门的设计书,或在滑坡总体勘查设计中编写专门章节论证其必要性和可行",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 开挖掘进过程中及时记录掘进中遇到的地质现象,每5m 宜作一掌子面素描图。",
+        "level": 1,
+        "summary": "9 开挖掘进过程中及时记录掘进中遇到的地质现象,每5m 宜作一掌子面素描图。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 对于围岩失稳而必须支护的地段,应及早进行素描、拍照、录像、采样及埋设监测仪器,可在支",
+        "level": 1,
+        "summary": "10 对于围岩失稳而必须支护的地段,应及早进行素描、拍照、录像、采样及埋设监测仪器,可在支",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11 在滑坡体前缘、后缘、侧缘部位及勘探线上地质露头不清时,应布置必要的槽探。",
+        "level": 1,
+        "summary": "11 在滑坡体前缘、后缘、侧缘部位及勘探线上地质露头不清时,应布置必要的槽探。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "12 应及时进行探井、探硐或探槽展示图和地质编录,展示图比例尺宜为1∶100~1∶50。",
+        "level": 1,
+        "summary": "12 应及时进行探井、探硐或探槽展示图和地质编录,展示图比例尺宜为1∶100~1∶50。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "13",
+        "structure": "13",
+        "title": "13 应按要求配合进行滑动面(带)力学抗剪强度的原位试验,同时在预定层位按要求采取岩、土、",
+        "level": 1,
+        "summary": "13 应按要求配合进行滑动面(带)力学抗剪强度的原位试验,同时在预定层位按要求采取岩、土、",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "14",
+        "structure": "14",
+        "title": "14 勘探完成后的探井不得裸露或直接废弃,可作为滑坡监测井或浇筑钢筋砼形成抗滑桩。",
+        "level": 1,
+        "summary": "14 勘探完成后的探井不得裸露或直接废弃,可作为滑坡监测井或浇筑钢筋砼形成抗滑桩。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 地球物理勘探",
+        "level": 1,
+        "summary": "6 地球物理勘探",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 地球物理勘探可作为辅助勘查手段,不宜单独以物探结果直接作为防治工程设计依据。",
+        "level": 1,
+        "summary": "1 地球物理勘探可作为辅助勘查手段,不宜单独以物探结果直接作为防治工程设计依据。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 地球物理勘探线的布设应与滑坡主要勘探线相叠合。",
+        "level": 1,
+        "summary": "2 地球物理勘探线的布设应与滑坡主要勘探线相叠合。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 当物探反映有重大异常时,应补充钻探、井探、硐探和槽探等予以验证。",
+        "level": 1,
+        "summary": "3 当物探反映有重大异常时,应补充钻探、井探、硐探和槽探等予以验证。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 进行地球物理勘探前,应通过现场试验,研究方法有效性,确定合适的野外观测系统和仪器工",
+        "level": 1,
+        "summary": "4 进行地球物理勘探前,应通过现场试验,研究方法有效性,确定合适的野外观测系统和仪器工",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 监测",
+        "level": 1,
+        "summary": "7 监测",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡防治工程监测包括长期监测、施工安全监测和工程效果监测。",
+        "level": 1,
+        "summary": "1 滑坡防治工程监测包括长期监测、施工安全监测和工程效果监测。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 监测内容一般包括:地表变形监测、地表裂缝位移监测、地面倾斜监测、建(构)筑物变形监测、",
+        "level": 1,
+        "summary": "2 监测内容一般包括:地表变形监测、地表裂缝位移监测、地面倾斜监测、建(构)筑物变形监测、",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 对于一级滑坡防治工程,应实施长期监测。",
+        "level": 1,
+        "summary": "3 对于一级滑坡防治工程,应实施长期监测。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 对于二级滑坡防治工程,在施工期间应建立安全监测和防治效果监测点,同时,宜建立以简易",
+        "level": 1,
+        "summary": "4 对于二级滑坡防治工程,在施工期间应建立安全监测和防治效果监测点,同时,宜建立以简易",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 对于三级滑坡防治工程,宜建立简易长期监测点。",
+        "level": 1,
+        "summary": "5 对于三级滑坡防治工程,宜建立简易长期监测点。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 施工安全监测应对滑坡体进行实时监控,了解由于工程扰动等因素对滑坡体的影响,及时地指",
+        "level": 1,
+        "summary": "6 施工安全监测应对滑坡体进行实时监控,了解由于工程扰动等因素对滑坡体的影响,及时地指",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 施工安全监测点应布置在滑坡体稳定性差,或工程扰动大的部位,力求形成完整的剖面,采用",
+        "level": 1,
+        "summary": "7 施工安全监测点应布置在滑坡体稳定性差,或工程扰动大的部位,力求形成完整的剖面,采用",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 防治效果监测应结合施工安全和长期监测进行,了解工程实施后滑坡体的变化特征,为工程的",
+        "level": 1,
+        "summary": "8 防治效果监测应结合施工安全和长期监测进行,了解工程实施后滑坡体的变化特征,为工程的",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 防治效果监测时间长度不应小于一个水文年,数据采集时间间隔不应大于30d。",
+        "level": 1,
+        "summary": "9 防治效果监测时间长度不应小于一个水文年,数据采集时间间隔不应大于30d。",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12.",
+        "level": 1,
+        "summary": "12.",
+        "page_start": 16,
+        "page_end": 15,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 监测报告应以时报、日报、旬报、月报、季报或年报等形式提交。",
+        "level": 1,
+        "summary": "10 监测报告应以时报、日报、旬报、月报、季报或年报等形式提交。",
+        "page_start": 16,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "13",
+        "structure": "13",
+        "title": "13 物理力学试验和稳定状态分析",
+        "level": 1,
+        "summary": "13 物理力学试验和稳定状态分析",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 一般规定",
+        "level": 1,
+        "summary": "1 一般规定",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 物理力学试验和稳定状态分析应在详细了解滑坡地质特征和变形演化过程的基础上进行。",
+        "level": 1,
+        "summary": "1 物理力学试验和稳定状态分析应在详细了解滑坡地质特征和变形演化过程的基础上进行。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑带土抗剪强度指标的确定,应据试验成果,结合经验反演和类比,推荐合理的设计参数。",
+        "level": 1,
+        "summary": "2 滑带土抗剪强度指标的确定,应据试验成果,结合经验反演和类比,推荐合理的设计参数。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 滑坡稳定状态的分析及稳定性评价应采用定性为基础,并与定量相结合的方式进行。",
+        "level": 1,
+        "summary": "3 滑坡稳定状态的分析及稳定性评价应采用定性为基础,并与定量相结合的方式进行。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 滑坡稳定系数计算应考虑滑坡变形历程、参数试验方法和所采用的计算模型间的关联性,并据",
+        "level": 1,
+        "summary": "4 滑坡稳定系数计算应考虑滑坡变形历程、参数试验方法和所采用的计算模型间的关联性,并据",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 物理力学试验",
+        "level": 1,
+        "summary": "2 物理力学试验",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡物理力学试验宜按GB/T50123和GB/T50266条款执行,应提供可供滑坡防治工程设计",
+        "level": 1,
+        "summary": "1 滑坡物理力学试验宜按GB/T50123和GB/T50266条款执行,应提供可供滑坡防治工程设计",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 中型及中型以上规模的土质滑坡宜进行滑坡体大型重度试验,大型重度试验宜采用容积法,试",
+        "level": 1,
+        "summary": "2 中型及中型以上规模的土质滑坡宜进行滑坡体大型重度试验,大型重度试验宜采用容积法,试",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 采用井探、硐探、槽探揭露的滑带应取原状土样进行试验,原状土样尺寸不小于200 mm×",
+        "level": 1,
+        "summary": "3 采用井探、硐探、槽探揭露的滑带应取原状土样进行试验,原状土样尺寸不小于200 mm×",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "200mm×200mm,土样不应少于6件。",
+        "level": 1,
+        "summary": "200mm×200mm,土样不应少于6件。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 当通过钻探等无法采取原状土样时,应采取保持天然含水量的扰动土样,作重塑土样试验。",
+        "level": 1,
+        "summary": "4 当通过钻探等无法采取原状土样时,应采取保持天然含水量的扰动土样,作重塑土样试验。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 钻孔中采集土样应使用薄壁取土器,采用静力压入法,土样样品直径不应小于110mm,高度不",
+        "level": 1,
+        "summary": "5 钻孔中采集土样应使用薄壁取土器,采用静力压入法,土样样品直径不应小于110mm,高度不",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6 岩(土)体抗剪强度指标标准值取值时应根据滑坡所处变形滑动阶段及含水状态分别选用峰值",
+        "level": 1,
+        "summary": "6 岩(土)体抗剪强度指标标准值取值时应根据滑坡所处变形滑动阶段及含水状态分别选用峰值",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7 当滑带土中粗颗粒含量较高时,其抗剪强度指标宜以原位大面积直剪试验测试值为主,并参考",
+        "level": 1,
+        "summary": "7 当滑带土中粗颗粒含量较高时,其抗剪强度指标宜以原位大面积直剪试验测试值为主,并参考",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15~1.",
+        "level": 1,
+        "summary": "15~1.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "25",
+        "structure": "25",
+        "title": "25的增大系数。",
+        "level": 1,
+        "summary": "25的增大系数。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8 对滑坡体宜分类进行不同岩(土)体的室内直剪试验与压缩试验,确定c、φ 值,压缩模量及其他",
+        "level": 1,
+        "summary": "8 对滑坡体宜分类进行不同岩(土)体的室内直剪试验与压缩试验,确定c、φ 值,压缩模量及其他",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9 大型及以上规模,且防治等级为一级的滑坡,应进行不少于2组的滑带原位大面积直剪强度",
+        "level": 1,
+        "summary": "9 大型及以上规模,且防治等级为一级的滑坡,应进行不少于2组的滑带原位大面积直剪强度",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10 对有易溶或膨胀岩(土)分布的滑坡,应进行不少于3组的滑带土易溶盐及膨胀性试验。",
+        "level": 1,
+        "summary": "10 对有易溶或膨胀岩(土)分布的滑坡,应进行不少于3组的滑带土易溶盐及膨胀性试验。",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "11 当采用抗滑桩、锚索等进行滑坡防治时,应在支挡工程布置部位对滑床基岩不同岩组取样进",
+        "level": 1,
+        "summary": "11 当采用抗滑桩、锚索等进行滑坡防治时,应在支挡工程布置部位对滑床基岩不同岩组取样进",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "12 采用井探、硐探、坑槽探揭露的滑带宜进行原位大面积直剪试验,可在天然含水状态和人工浸",
+        "level": 1,
+        "summary": "12 采用井探、硐探、坑槽探揭露的滑带宜进行原位大面积直剪试验,可在天然含水状态和人工浸",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "13",
+        "structure": "13",
+        "title": "13 原位大面积直剪试验剪切面积不小于2500cm",
+        "level": 1,
+        "summary": "13 原位大面积直剪试验剪切面积不小于2500cm",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "14",
+        "structure": "14",
+        "title": "14 原位大面积直剪试验中基座或滑床的长度和宽度应大于试样的长度和宽度的15cm,且试样",
+        "level": 1,
+        "summary": "14 原位大面积直剪试验中基座或滑床的长度和宽度应大于试样的长度和宽度的15cm,且试样",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "15",
+        "structure": "15",
+        "title": "15 原位大面积直剪试验的推力方向应与滑体的滑动方向一致,着力点与剪切面的距离不宜大于",
+        "level": 1,
+        "summary": "15 原位大面积直剪试验的推力方向应与滑体的滑动方向一致,着力点与剪切面的距离不宜大于",
+        "page_start": 17,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "16",
+        "structure": "16",
+        "title": "16 中型及以上规模,且危害等级为一级的滑坡,应进行抽水试验以获得滑坡体渗透系数。当无",
+        "level": 1,
+        "summary": "16 中型及以上规模,且危害等级为一级的滑坡,应进行抽水试验以获得滑坡体渗透系数。当无",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "17",
+        "structure": "17",
+        "title": "17 对滑坡及周围分布有煤层、膏盐等富含等侵蚀性强的岩(土)体,应进行不少于3组地下水及",
+        "level": 1,
+        "summary": "17 对滑坡及周围分布有煤层、膏盐等富含等侵蚀性强的岩(土)体,应进行不少于3组地下水及",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "18",
+        "structure": "18",
+        "title": "18 当无法准确判定勘查区地表水和地下水的腐蚀性时,应采集水样进行腐蚀性评价,水样数量",
+        "level": 1,
+        "summary": "18 当无法准确判定勘查区地表水和地下水的腐蚀性时,应采集水样进行腐蚀性评价,水样数量",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 滑坡滑带参数反演",
+        "level": 1,
+        "summary": "3 滑坡滑带参数反演",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑带抗剪强度参数可采用试验、经验数据类比与反演相结合的方法确定。通过给定粘聚力c",
+        "level": 1,
+        "summary": "1 滑带抗剪强度参数可采用试验、经验数据类比与反演相结合的方法确定。通过给定粘聚力c",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑坡稳定状态可据滑坡稳定系数进行划分,见表7。",
+        "level": 1,
+        "summary": "2 滑坡稳定状态可据滑坡稳定系数进行划分,见表7。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 小型或中型规模,且结构简单的滑坡,其滑带抗剪强度参数可用类比法和反演法确定。",
+        "level": 1,
+        "summary": "3 小型或中型规模,且结构简单的滑坡,其滑带抗剪强度参数可用类比法和反演法确定。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 滑坡滑带抗剪强度参数指标应结合滑坡稳定状态和试验方法综合考虑,参照表8进行选取。",
+        "level": 1,
+        "summary": "4 滑坡滑带抗剪强度参数指标应结合滑坡稳定状态和试验方法综合考虑,参照表8进行选取。",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "00",
+        "level": 1,
+        "summary": "00",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "00≤Fs<1.",
+        "level": 1,
+        "summary": "00≤Fs<1.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "05",
+        "level": 1,
+        "summary": "05",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "05≤Fs<1.",
+        "level": 1,
+        "summary": "05≤Fs<1.",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 18,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15",
+        "level": 1,
+        "summary": "15",
+        "page_start": 18,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 滑坡稳定性评价",
+        "level": 1,
+        "summary": "4 滑坡稳定性评价",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡稳定性评价应根据滑动面类型和物质组成选用恰当的方法,并可参考数值模拟方法结果。",
+        "level": 1,
+        "summary": "1 滑坡稳定性评价应根据滑动面类型和物质组成选用恰当的方法,并可参考数值模拟方法结果。",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑坡稳定性评价和推力计算公式推荐采用如下方法:",
+        "level": 1,
+        "summary": "2 滑坡稳定性评价和推力计算公式推荐采用如下方法:",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 地下水位以下范围内水压力应按下列方法计算:",
+        "level": 1,
+        "summary": "3 地下水位以下范围内水压力应按下列方法计算:",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "13.",
+        "level": 1,
+        "summary": "13.",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4 对一级、二级滑坡防治工程,设计水平地震动峰值加速度为0.",
+        "level": 1,
+        "summary": "4 对一级、二级滑坡防治工程,设计水平地震动峰值加速度为0.",
+        "page_start": 19,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 斜坡运动分类",
+        "level": 1,
+        "summary": "1 斜坡运动分类",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 斜坡运动简要分类(Varnes,1978)",
+        "level": 1,
+        "summary": "1 斜坡运动简要分类(Varnes,1978)",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 典型滑坡要素",
+        "level": 1,
+        "summary": "2 典型滑坡要素",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1所示。",
+        "level": 1,
+        "summary": "1所示。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 典型滑坡要素",
+        "level": 1,
+        "summary": "1 典型滑坡要素",
+        "page_start": 20,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡岩土体和结构因素分类(表B.",
+        "level": 1,
+        "summary": "1 滑坡岩土体和结构因素分类(表B.",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡岩土体和结构因素分类",
+        "level": 1,
+        "summary": "1 滑坡岩土体和结构因素分类",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑坡其他因素分类(表B.",
+        "level": 1,
+        "summary": "2 滑坡其他因素分类(表B.",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑坡其他因素分类",
+        "level": 1,
+        "summary": "2 滑坡其他因素分类",
+        "page_start": 21,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10×10",
+        "level": 1,
+        "summary": "10×10",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "100×10",
+        "level": 1,
+        "summary": "100×10",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "1000×10",
+        "level": 1,
+        "summary": "1000×10",
+        "page_start": 22,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1给出了滑坡的地球物理勘探方法选择目的、适用条件及经济技术特点,表C.",
+        "level": 1,
+        "summary": "1给出了滑坡的地球物理勘探方法选择目的、适用条件及经济技术特点,表C.",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2给出了地球物",
+        "level": 1,
+        "summary": "2给出了地球物",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡的地球物理勘探方法选择",
+        "level": 1,
+        "summary": "1 滑坡的地球物理勘探方法选择",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测滑坡体中地下水赋存状况;",
+        "level": 1,
+        "summary": "1.探测滑坡体中地下水赋存状况;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.分析滑坡的活动性;",
+        "level": 1,
+        "summary": "2.分析滑坡的活动性;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.探测隐伏断层、破碎带位置",
+        "level": 1,
+        "summary": "3.探测隐伏断层、破碎带位置",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.受地形、环境影响较小;",
+        "level": 1,
+        "summary": "1.受地形、环境影响较小;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.地下水位埋深较浅",
+        "level": 1,
+        "summary": "2.地下水位埋深较浅",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.监测滑坡体位移",
+        "level": 1,
+        "summary": "2.监测滑坡体位移",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层、破碎带的位置;",
+        "level": 1,
+        "summary": "1.探测隐伏断层、破碎带的位置;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探测隐伏地下洞穴的位置、埋深,判断",
+        "level": 1,
+        "summary": "2.探测隐伏地下洞穴的位置、埋深,判断",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.探测拉张裂缝的位置、充填状况",
+        "level": 1,
+        "summary": "3.探测拉张裂缝的位置、充填状况",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.测定覆盖层厚度,确定基岩面形态;",
+        "level": 1,
+        "summary": "1.测定覆盖层厚度,确定基岩面形态;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.划分基岩风化带,确定其厚度;",
+        "level": 1,
+        "summary": "2.划分基岩风化带,确定其厚度;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.探测滑坡体的岩性结构,岩性接触关系;",
+        "level": 1,
+        "summary": "3.探测滑坡体的岩性结构,岩性接触关系;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.测定滑坡堆积体的厚度,确定堆积床",
+        "level": 1,
+        "summary": "4.测定滑坡堆积体的厚度,确定堆积床",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.地形无剧烈变化;",
+        "level": 1,
+        "summary": "1.地形无剧烈变化;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.电性变化大且地层倾角较",
+        "level": 1,
+        "summary": "2.电性变化大且地层倾角较",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层,破碎带位置、产状、性质;",
+        "level": 1,
+        "summary": "1.探测隐伏断层,破碎带位置、产状、性质;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探测后缘拉张裂缝、前缘鼓胀裂缝的",
+        "level": 1,
+        "summary": "2.探测后缘拉张裂缝、前缘鼓胀裂缝的",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.测定覆盖层厚度,确定基岩面形态;",
+        "level": 1,
+        "summary": "3.测定覆盖层厚度,确定基岩面形态;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.划分基岩风化带,确定其厚度;",
+        "level": 1,
+        "summary": "4.划分基岩风化带,确定其厚度;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.探测滑坡体地层结构,岩性接触关系;",
+        "level": 1,
+        "summary": "5.探测滑坡体地层结构,岩性接触关系;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.测定滑坡堆积体的厚度,确定堆积床",
+        "level": 1,
+        "summary": "6.测定滑坡堆积体的厚度,确定堆积床",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.地形无剧烈变化,要求有",
+        "level": 1,
+        "summary": "1.地形无剧烈变化,要求有",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.勘探深度一般较小,小于",
+        "level": 1,
+        "summary": "2.勘探深度一般较小,小于",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60m",
+        "level": 1,
+        "summary": "60m",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层、破碎带的位置;",
+        "level": 1,
+        "summary": "1.探测隐伏断层、破碎带的位置;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探测拉张裂缝的位置",
+        "level": 1,
+        "summary": "2.探测拉张裂缝的位置",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.受地形、场地限制小;",
+        "level": 1,
+        "summary": "1.受地形、场地限制小;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.天然场变影响较大时不宜",
+        "level": 1,
+        "summary": "2.天然场变影响较大时不宜",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.输电线、变压器附近不宜",
+        "level": 1,
+        "summary": "3.输电线、变压器附近不宜",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层,破碎带位置;",
+        "level": 1,
+        "summary": "1.探测隐伏断层,破碎带位置;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探测拉张裂缝的位置",
+        "level": 1,
+        "summary": "2.探测拉张裂缝的位置",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.地形相对平坦;",
+        "level": 1,
+        "summary": "1.地形相对平坦;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.强游散电流干扰区不宜",
+        "level": 1,
+        "summary": "2.强游散电流干扰区不宜",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层、破碎带位置;",
+        "level": 1,
+        "summary": "1.探测隐伏断层、破碎带位置;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探测拉张裂缝的位置",
+        "level": 1,
+        "summary": "2.探测拉张裂缝的位置",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.有效勘探深度较小,一般",
+        "level": 1,
+        "summary": "1.有效勘探深度较小,一般",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.受电力传输线干扰易形成",
+        "level": 1,
+        "summary": "2.受电力传输线干扰易形成",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层、破碎带位置、产状;",
+        "level": 1,
+        "summary": "1.探测隐伏断层、破碎带位置、产状;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探测滑坡体的地层结构,岩性接触关系;",
+        "level": 1,
+        "summary": "2.探测滑坡体的地层结构,岩性接触关系;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.测定滑坡堆积体的厚度,堆积床的形态",
+        "level": 1,
+        "summary": "3.测定滑坡堆积体的厚度,堆积床的形态",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.适于地表岩性较均匀地区;",
+        "level": 1,
+        "summary": "1.适于地表岩性较均匀地区;",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.电网密集、游散电流干扰",
+        "level": 1,
+        "summary": "2.电网密集、游散电流干扰",
+        "page_start": 23,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层,破碎带的位置、产状;",
+        "level": 1,
+        "summary": "1.探测隐伏断层,破碎带的位置、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.测定覆盖层厚度,确定基岩面形态;",
+        "level": 1,
+        "summary": "2.测定覆盖层厚度,确定基岩面形态;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.划分基岩风化带,确定其厚度;",
+        "level": 1,
+        "summary": "3.划分基岩风化带,确定其厚度;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.探测滑坡体的地层结构,岩性接触关系;",
+        "level": 1,
+        "summary": "4.探测滑坡体的地层结构,岩性接触关系;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.探测滑坡堆积体的厚度,确定堆积床形态",
+        "level": 1,
+        "summary": "5.探测滑坡堆积体的厚度,确定堆积床形态",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.受地形、接地影响小;",
+        "level": 1,
+        "summary": "1.受地形、接地影响小;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.电网密集、游散电流区不",
+        "level": 1,
+        "summary": "2.电网密集、游散电流区不",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层的位置、产状;",
+        "level": 1,
+        "summary": "1.探测隐伏断层的位置、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探测拉张裂缝的位置、产状;",
+        "level": 1,
+        "summary": "2.探测拉张裂缝的位置、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.探测覆盖层厚度,确定基岩面形态;",
+        "level": 1,
+        "summary": "3.探测覆盖层厚度,确定基岩面形态;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.划分基岩风化带,确定其厚度;",
+        "level": 1,
+        "summary": "4.划分基岩风化带,确定其厚度;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.测定滑动面的埋深,确定滑动面形态;",
+        "level": 1,
+        "summary": "5.测定滑动面的埋深,确定滑动面形态;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.探测滑坡体地层结构,岩性接触关系;",
+        "level": 1,
+        "summary": "6.探测滑坡体地层结构,岩性接触关系;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.探测滑坡体堆积体的厚度",
+        "level": 1,
+        "summary": "7.探测滑坡体堆积体的厚度",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.受地形、场地限制较小;",
+        "level": 1,
+        "summary": "1.受地形、场地限制较小;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.勘探深度较小,最大深度",
+        "level": 1,
+        "summary": "2.勘探深度较小,最大深度",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30m~50m",
+        "level": 1,
+        "summary": "30m~50m",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏断层的位置、产状;",
+        "level": 1,
+        "summary": "1.探测隐伏断层的位置、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.测定覆盖层厚度,确定基岩面形态;",
+        "level": 1,
+        "summary": "2.测定覆盖层厚度,确定基岩面形态;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.测定滑动面的埋深,确定滑动面形态;",
+        "level": 1,
+        "summary": "3.测定滑动面的埋深,确定滑动面形态;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.探测滑坡体的地层结构,岩性接触关系;",
+        "level": 1,
+        "summary": "4.探测滑坡体的地层结构,岩性接触关系;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.探测滑坡堆积体的厚度,确定堆积床形态",
+        "level": 1,
+        "summary": "5.探测滑坡堆积体的厚度,确定堆积床形态",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.人工噪音大的地区施工难",
+        "level": 1,
+        "summary": "1.人工噪音大的地区施工难",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.要求一定范围的施工场地",
+        "level": 1,
+        "summary": "2.要求一定范围的施工场地",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.测定覆盖层厚度,确定基岩面形态;",
+        "level": 1,
+        "summary": "1.测定覆盖层厚度,确定基岩面形态;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探测滑坡堆积体的厚度,确定堆积床",
+        "level": 1,
+        "summary": "2.探测滑坡堆积体的厚度,确定堆积床",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.受地形、场地条件限制",
+        "level": 1,
+        "summary": "1.受地形、场地条件限制",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.勘探深度较小,一般在",
+        "level": 1,
+        "summary": "2.勘探深度较小,一般在",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "30m~50m 左右",
+        "level": 1,
+        "summary": "30m~50m 左右",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探测隐伏裂缝的延深、产状;",
+        "level": 1,
+        "summary": "1.探测隐伏裂缝的延深、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.测定堆积体和岩石完整程度;",
+        "level": 1,
+        "summary": "2.测定堆积体和岩石完整程度;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.探测破碎带、裂缝带,较弱带位置、",
+        "level": 1,
+        "summary": "3.探测破碎带、裂缝带,较弱带位置、",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.检测防治工程质量",
+        "level": 1,
+        "summary": "4.检测防治工程质量",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.钻孔测试需在下井管之前",
+        "level": 1,
+        "summary": "1.钻孔测试需在下井管之前",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.干孔测试需要特殊的耦合",
+        "level": 1,
+        "summary": "2.干孔测试需要特殊的耦合",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.可对岩心(样)进行测定",
+        "level": 1,
+        "summary": "3.可对岩心(样)进行测定",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探明滑坡体地层结构,确定地层、厚",
+        "level": 1,
+        "summary": "1.探明滑坡体地层结构,确定地层、厚",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探明隐伏断层、破碎带的位置、产状;",
+        "level": 1,
+        "summary": "2.探明隐伏断层、破碎带的位置、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.探明拉张裂缝的位置、产状",
+        "level": 1,
+        "summary": "3.探明拉张裂缝的位置、产状",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.充水(液)孔、孔内无套管;",
+        "level": 1,
+        "summary": "1.充水(液)孔、孔内无套管;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.井—井探测有效距离小于",
+        "level": 1,
+        "summary": "2.井—井探测有效距离小于",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "12",
+        "structure": "12",
+        "title": "120m;",
+        "level": 1,
+        "summary": "120m;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.剖面与孔深比一般要求小",
+        "level": 1,
+        "summary": "3.剖面与孔深比一般要求小",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探明滑坡体地层结构,确定地层厚度、",
+        "level": 1,
+        "summary": "1.探明滑坡体地层结构,确定地层厚度、",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探明隐伏断层,破碎带的位置、产状;",
+        "level": 1,
+        "summary": "2.探明隐伏断层,破碎带的位置、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.探明拉张裂缝的位置、产状",
+        "level": 1,
+        "summary": "3.探明拉张裂缝的位置、产状",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.孔内无套管;",
+        "level": 1,
+        "summary": "1.孔内无套管;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.井—井探测有效距离一般",
+        "level": 1,
+        "summary": "2.井—井探测有效距离一般",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.剖面与孔深比一般要求小",
+        "level": 1,
+        "summary": "3.剖面与孔深比一般要求小",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探明滑坡体的地层结构,确定地层厚",
+        "level": 1,
+        "summary": "1.探明滑坡体的地层结构,确定地层厚",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探明隐伏断层的位置、产状;",
+        "level": 1,
+        "summary": "2.探明隐伏断层的位置、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.探明拉张裂缝的位置、产状",
+        "level": 1,
+        "summary": "3.探明拉张裂缝的位置、产状",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.钻孔的激发、接收条件应",
+        "level": 1,
+        "summary": "1.钻孔的激发、接收条件应",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.可在井管孔中施工;",
+        "level": 1,
+        "summary": "2.可在井管孔中施工;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.井—井探测距离小于120m;",
+        "level": 1,
+        "summary": "3.井—井探测距离小于120m;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.剖面与孔深比一般要求小",
+        "level": 1,
+        "summary": "4.剖面与孔深比一般要求小",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.探明拉张裂缝的位置、产状;",
+        "level": 1,
+        "summary": "1.探明拉张裂缝的位置、产状;",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.探明滑动带、滑动面的形态、埋深",
+        "level": 1,
+        "summary": "2.探明滑动带、滑动面的形态、埋深",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.受发射能量限制,井—井",
+        "level": 1,
+        "summary": "1.受发射能量限制,井—井",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "50m。",
+        "level": 1,
+        "summary": "50m。",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.剖面与孔深比一般要求小",
+        "level": 1,
+        "summary": "2.剖面与孔深比一般要求小",
+        "page_start": 24,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 滑坡的地球物理勘查方法优化组合",
+        "level": 1,
+        "summary": "2 滑坡的地球物理勘查方法优化组合",
+        "page_start": 25,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1给出了滑坡主要监测方法、监测仪器与监测方法的特点,并对适用性进行评价。",
+        "level": 1,
+        "summary": "1给出了滑坡主要监测方法、监测仪器与监测方法的特点,并对适用性进行评价。",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 滑坡监测适用方法技术简表",
+        "level": 1,
+        "summary": "1 滑坡监测适用方法技术简表",
+        "page_start": 26,
+        "page_end": 27,
+        "children": []
+      }
+    ],
+    "stats": {
+      "page_count": 27,
+      "node_count": 575,
+      "depth": 1
+    }
+  }
+}

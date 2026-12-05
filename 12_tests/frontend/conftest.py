@@ -1,0 +1,93 @@
+# -*- coding: utf-8 -*-
+"""
+12_tests/frontend/conftest.py - 前端测试公共 fixture
+
+server_url：独立测试服务（uvicorn 随机端口，不影响正式 1003 服务）
+browser：Playwright + 本机 Chrome（headless）
+
+说明：两个前端测试文件共用一份 session fixture，
+避免同名 fixture 定义冲突（pytest 同名覆盖问题）。
+"""
+from __future__ import annotations
+
+import atexit
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+pytest.importorskip("playwright")
+
+# uvicorn 子进程隔离（评审 #18）：conftest 的 sqlite3.connect 重定向只覆盖 pytest
+# 主进程，子进程导入期 authm.init_db / W2 起 _migrate 补列会直连现网 users 库。
+# 经 env 覆盖入口（auth_module GEA_USERS_DB，配置清单 9.6 GEA_* 口径）把子进程
+# 的 users 库落点指向测试临时库；GEA_TOKEN_SECRET 继承根 conftest 设置的测试密钥。
+_SUB_USERS_DIR = Path(tempfile.mkdtemp(prefix="gea_frontend_users_"))
+atexit.register(shutil.rmtree, str(_SUB_USERS_DIR), ignore_errors=True)
+
+
+def _subprocess_env() -> dict:
+    env = dict(os.environ)
+    env["GEA_USERS_DB"] = str(_SUB_USERS_DIR / "users.db")
+    return env
+
+
+def _free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+@pytest.fixture(scope="session")
+def server_url():
+    port = _free_port()
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "app:app", "--app-dir", str(ROOT / "13_backend"),
+         "--port", str(port), "--log-level", "warning"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        env=_subprocess_env(),
+    )
+    url = f"http://127.0.0.1:{port}/"
+    try:
+        deadline = time.time() + 60
+        while time.time() < deadline:
+            try:
+                import urllib.request
+                urllib.request.urlopen(url + "health", timeout=2)
+                break
+            except Exception:
+                time.sleep(1)
+        else:
+            raise RuntimeError("测试服务未在 60s 内就绪")
+        yield url
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except Exception:
+            proc.kill()
+
+
+@pytest.fixture(scope="session")
+def browser():
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel="chrome", headless=True)
+        # 前端测试统一游客模式：页面加载前注入标记，auth_ui.js 检测后直接进主界面
+        _orig_new_page = b.new_page
+        def new_page(*a, **kw):
+            pg = _orig_new_page(*a, **kw)
+            pg.add_init_script("try{localStorage.setItem('ghz_guest','1')}catch(e){}")
+            return pg
+        b.new_page = new_page
+        yield b
+        b.close()

@@ -1,0 +1,8 @@
+# copy_snapshot log 2026-07-24T11:54:14.771765+00:00
+src: E:\科研+论文\40、地灾调查skills\geohazard_image_skill_v2
+dst: E:\科研+论文\40、地灾调查skills\01_baseline\skill_geohazard_v2
+total_seen: 6
+copied: 6
+skipped: 0
+excluded: 0
+errors: 0

@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-07-24T11:54:14.771765+00:00",
+  "src_root": "E:\\科研+论文\\40、地灾调查skills\\geohazard_image_skill_v2",
+  "dst_root": "E:\\科研+论文\\40、地灾调查skills\\01_baseline\\skill_geohazard_v2",
+  "stats": {
+    "copied": 6,
+    "skipped": 0,
+    "errors": 0,
+    "excluded": 0,
+    "total_files_seen": 6
+  },
+  "rules": {
+    "exclude_file_patterns": [
+      "*.pyc",
+      "*.pyo",
+      ".ds_store",
+      ".env",
+      ".env.example",
+      "thumbs.db"
+    ],
+    "exclude_dir_names": [
+      ".git",
+      ".venv",
+      "__pycache__",
+      "_rebuild_tools",
+      "build",
+      "dist",
+      "env",
+      "node_modules",
+      "venv",
+      "公司管理文件",
+      "法律",
+      "索引资料_kb"
+    ],
+    "exclude_dir_suffixes": [
+      "_kb"
+    ]
+  },
+  "records": [
+    {
+      "src": "E:\\科研+论文\\40、地灾调查skills\\geohazard_image_skill_v2\\README.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\01_baseline\\skill_geohazard_v2\\README.md",
+      "sha256": "ee08a475803bfd52b132b5714c4fc010e98169b144b8791ebe54381f23583e52",
+      "size": 640,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\40、地灾调查skills\\geohazard_image_skill_v2\\SKILL.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\01_baseline\\skill_geohazard_v2\\SKILL.md",
+      "sha256": "d3a162da9611462152d4db2394f90b05ddcd0b0ae24533badfe6ef1bfc7163c1",
+      "size": 22730,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\40、地灾调查skills\\geohazard_image_skill_v2\\examples\\input.template.json",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\01_baseline\\skill_geohazard_v2\\examples\\input.template.json",
+      "sha256": "b24391225fd51923b4d4fa00e3470ac33b5e5cd65cddd42c7a0ef55f7ca25fbb",
+      "size": 711,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\40、地灾调查skills\\geohazard_image_skill_v2\\examples\\synthetic_output.demo.json",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\01_baseline\\skill_geohazard_v2\\examples\\synthetic_output.demo.json",
+      "sha256": "aea30f7f4f346a91df216795f5ffc9b717d9ba20e6b35bb3aa7e12a0e53151ae",
+      "size": 17479,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\40、地灾调查skills\\geohazard_image_skill_v2\\schemas\\output.schema.json",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\01_baseline\\skill_geohazard_v2\\schemas\\output.schema.json",
+      "sha256": "f660fd8b6accba4478db1c18efbb1061ba2fbfa8637e341ac97a2d0d2c09d5f1",
+      "size": 32168,
+      "status": "copied"
+    },
+    {
+      "src": "E:\\科研+论文\\40、地灾调查skills\\geohazard_image_skill_v2\\tests\\TEST_GUIDE.md",
+      "dst": "E:\\科研+论文\\40、地灾调查skills\\01_baseline\\skill_geohazard_v2\\tests\\TEST_GUIDE.md",
+      "sha256": "cf7f79ecbf0b111db3483d31dcb7d40322f194540f1f75976b8fe79e1847b75e",
+      "size": 3425,
+      "status": "copied"
+    }
+  ]
+}

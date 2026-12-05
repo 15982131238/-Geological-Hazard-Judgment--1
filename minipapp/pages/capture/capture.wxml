@@ -1,0 +1,72 @@
+<!-- ⑤ 判别 screen-capture（定稿 L118-130）：顶部常显点位信息，拍/相册 + 描述 + 识别 -->
+<view class="page">
+  <view class="topbar">
+    <view class="back" bindtap="onBack">←</view>
+    <view class="ptitle">判别 · {{code || ('点位 #' + pointId)}}</view>
+  </view>
+
+  <view wx:if="{{abandoned}}" class="card warn">
+    <view class="text">该点位已废弃，不能新增判别记录（记录保留可查；请回地图另选点位）</view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <button class="btn ghost" bindtap="onChooseImage" data-source="camera">拍照</button>
+      <button class="btn ghost" bindtap="onChooseImage" data-source="album">相册</button>
+    </view>
+    <view class="thumbs">
+      <image wx:if="{{imagePath}}" class="thumb" src="{{imagePath}}" mode="aspectFill"></image>
+      <view wx:else class="thumb placeholder">未选图</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <textarea class="desc" placeholder="现场描述（{{descMax}} 字以内，可点✨润色）"
+              value="{{description}}" bindinput="onInput" maxlength="{{descMax}}"></textarea>
+    <view class="row">
+      <view class="muted">{{description.length}}/{{descMax}}</view>
+      <button class="btn ghost" bindtap="onPolish">✨ 润色描述</button>
+    </view>
+    <!-- 润色候选：自定义弹层预览（ActionSheet 会截断长版本，用户无法逐字比较） -->
+    <view class="polish" wx:if="{{polishOptions.length}}">
+      <view class="polish-title">选择要使用的版本（{{polishOptions.length}}）</view>
+      <view wx:for="{{polishOptions}}" wx:key="idx" class="polish-item">
+        <view class="polish-text">{{item.text}}</view>
+        <button class="btn small" bindtap="onUsePolish" data-idx="{{item.idx}}">使用此版本</button>
+      </view>
+      <view class="muted" wx:if="{{polishNote}}">{{polishNote}}</view>
+      <button class="btn ghost small" bindtap="onClosePolish">收起</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">标签（≤10 个，每个 ≤20 字）</view>
+    <view class="tags">
+      <text wx:for="{{tags}}" wx:key="*this" class="tag" bindtap="onRemoveTag" data-idx="{{index}}">#{{item}} ×</text>
+    </view>
+    <view class="row">
+      <input class="input" placeholder="输入标签后点添加" value="{{tagInput}}" bindinput="onTagInput" maxlength="20" />
+      <button class="btn ghost small" bindtap="onAddTag">添加</button>
+    </view>
+    <view class="label" wx:if="{{recentTags.length}}">常用建议（本机最近使用）</view>
+    <view class="tags" wx:if="{{recentTags.length}}">
+      <text wx:for="{{recentTags}}" wx:key="*this" class="tag suggest"
+            bindtap="onPickRecent" data-tag="{{item}}">＋{{item}}</text>
+    </view>
+  </view>
+
+  <view class="stages" wx:if="{{analyzing}}">
+    <view class="stage current">{{stage}}</view>
+    <view class="muted">识别中，请稍候（约 1 分钟）…</view>
+  </view>
+  <view class="stages error" wx:if="{{error}}">
+    <view class="stage error-text">{{error}}</view>
+    <button class="btn ghost" bindtap="onRetry">重新识别</button>
+  </view>
+
+  <view class="footer">
+    <button class="btn" bindtap="onRecognize" disabled="{{!canSubmit || analyzing || abandoned}}">
+      开始识别 · 约1分钟
+    </button>
+  </view>
+</view>

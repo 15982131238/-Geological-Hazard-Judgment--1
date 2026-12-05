@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG_T 3660-2020 公路隧道施工技术规范.pdf",
+    "filename": "JTG_T 3660-2020 公路隧道施工技术规范.pdf",
+    "sha256": "b93ffa77affb71db1a9a9381ce1263ef53e639197d1a3dd39d3289451fc74e2d",
+    "page_count": 246,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T 3660",
+    "year": "2020",
+    "title": "公路隧道施工技术规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG_T 3660-2020 公路隧道施工技术规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 246,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

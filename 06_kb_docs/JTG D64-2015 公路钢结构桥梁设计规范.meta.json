@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG D64-2015 公路钢结构桥梁设计规范.pdf",
+    "filename": "JTG D64-2015 公路钢结构桥梁设计规范.pdf",
+    "sha256": "05ed04d6a4defcea2c99b4a6f6da1fa39a44c6dfb6ba8368e5f986a5455afbe2",
+    "page_count": 168,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG D64",
+    "year": "2015",
+    "title": "公路钢结构桥梁设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG D64-2015 公路钢结构桥梁设计规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 168,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

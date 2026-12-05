@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG_T D21-2014 公路立体交叉设计细则.pdf",
+    "filename": "JTG_T D21-2014 公路立体交叉设计细则.pdf",
+    "sha256": "d0a40d3209c23c3b9e21439f737534b609b9d0cebcd52662b0da3dc5e43b2b6a",
+    "page_count": 130,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T D21",
+    "year": "2014",
+    "title": "公路立体交叉设计细则",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG_T D21-2014 公路立体交叉设计细则.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 130,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

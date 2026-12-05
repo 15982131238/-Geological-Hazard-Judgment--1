@@ -1,0 +1,1341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-image-output-v2.json",
+  "title": "Geohazard Image Preliminary Assessment Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_id",
+    "generated_at",
+    "language",
+    "assessment_scope",
+    "input_summary",
+    "executive_summary",
+    "emergency_screening",
+    "image_quality",
+    "observations",
+    "hazard_assessment",
+    "risk_assessment",
+    "action_plan",
+    "monitoring_plan",
+    "investigation_plan",
+    "treatment_options",
+    "cost_estimate",
+    "uncertainties",
+    "data_requests",
+    "compliance_statement"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "language": {
+      "const": "zh-CN"
+    },
+    "assessment_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "statutory_conclusion_permitted",
+        "limitations"
+      ],
+      "properties": {
+        "mode": {
+          "const": "image_only_preliminary_screening"
+        },
+        "statutory_conclusion_permitted": {
+          "const": false
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "input_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_count",
+        "metadata_received",
+        "missing_critical_inputs"
+      ],
+      "properties": {
+        "image_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "metadata_received": {
+          "type": "object"
+        },
+        "missing_critical_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "executive_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "one_sentence",
+        "primary_hazard_candidate",
+        "confidence",
+        "urgency",
+        "key_evidence_ids",
+        "immediate_action"
+      ],
+      "properties": {
+        "one_sentence": {
+          "type": "string"
+        },
+        "primary_hazard_candidate": {
+          "$ref": "#/$defs/hazardType"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidenceLabel"
+        },
+        "urgency": {
+          "$ref": "#/$defs/urgency"
+        },
+        "key_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "immediate_action": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "emergency_screening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "rationale",
+        "red_flags",
+        "actions_now"
+      ],
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/urgency"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "red_flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "flag",
+              "present",
+              "evidence_ids",
+              "confidence"
+            ],
+            "properties": {
+              "flag": {
+                "type": "string"
+              },
+              "present": {
+                "type": "boolean"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "confidence": {
+                "$ref": "#/$defs/confidenceLabel"
+              }
+            }
+          }
+        },
+        "actions_now": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "image_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall",
+        "scale_available",
+        "cross_image_consistency",
+        "per_image"
+      ],
+      "properties": {
+        "overall": {
+          "enum": [
+            "good",
+            "usable_with_limits",
+            "poor",
+            "not_assessable"
+          ]
+        },
+        "scale_available": {
+          "type": "boolean"
+        },
+        "cross_image_consistency": {
+          "enum": [
+            "consistent",
+            "partly_consistent",
+            "inconsistent",
+            "not_assessable"
+          ]
+        },
+        "per_image": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "image_id",
+              "quality",
+              "visible_zones",
+              "limitations"
+            ],
+            "properties": {
+              "image_id": {
+                "type": "string"
+              },
+              "quality": {
+                "enum": [
+                  "good",
+                  "usable_with_limits",
+                  "poor",
+                  "not_assessable"
+                ]
+              },
+              "visible_zones": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "obs_id",
+          "image_id",
+          "region",
+          "category",
+          "statement",
+          "confidence",
+          "measurement"
+        ],
+        "properties": {
+          "obs_id": {
+            "type": "string",
+            "pattern": "^OBS-[0-9]{3,}$"
+          },
+          "image_id": {
+            "type": "string"
+          },
+          "region": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "bbox_normalized"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "bbox_normalized": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    ],
+                    "items": false
+                  }
+                ]
+              }
+            }
+          },
+          "category": {
+            "enum": [
+              "terrain_geomorphology",
+              "slope_geometry",
+              "rock_mass",
+              "soil_deposit",
+              "deformation",
+              "rockfall_collapse_deposit",
+              "channel_debris_flow_feature",
+              "surface_groundwater",
+              "vegetation",
+              "structure_infrastructure",
+              "human_activity",
+              "exposed_element",
+              "other"
+            ]
+          },
+          "statement": {
+            "type": "string"
+          },
+          "confidence": {
+            "$ref": "#/$defs/confidenceLabel"
+          },
+          "measurement": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "available",
+              "value",
+              "low",
+              "high",
+              "unit",
+              "scale_basis",
+              "method"
+            ],
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scale_basis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "method": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "hazard_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_candidate",
+        "candidates",
+        "statutory_scale_grade"
+      ],
+      "properties": {
+        "primary_candidate": {
+          "$ref": "#/$defs/hazardType"
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rank",
+              "hazard_type",
+              "status",
+              "confidence_score",
+              "confidence_label",
+              "supporting_evidence_ids",
+              "contradictory_evidence",
+              "missing_key_evidence",
+              "possible_mechanism",
+              "activity_state"
+            ],
+            "properties": {
+              "rank": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "hazard_type": {
+                "$ref": "#/$defs/hazardType"
+              },
+              "status": {
+                "enum": [
+                  "possible",
+                  "probable",
+                  "unlikely",
+                  "not_assessable"
+                ]
+              },
+              "confidence_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confidence_label": {
+                "$ref": "#/$defs/confidenceLabel"
+              },
+              "supporting_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "contradictory_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "missing_key_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "possible_mechanism": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "activity_state": {
+                "enum": [
+                  "no_visible_activity_evidence",
+                  "suspected_deformation",
+                  "possibly_recent_activity",
+                  "visibly_active",
+                  "not_assessable"
+                ]
+              }
+            }
+          }
+        },
+        "statutory_scale_grade": {
+          "const": "not_determinable_from_image"
+        }
+      }
+    },
+    "risk_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hazard_likelihood_screening",
+        "exposure",
+        "vulnerability",
+        "consequence",
+        "overall_risk_screening",
+        "urgency"
+      ],
+      "properties": {
+        "hazard_likelihood_screening": {
+          "$ref": "#/$defs/riskComponent"
+        },
+        "exposure": {
+          "$ref": "#/$defs/riskComponent"
+        },
+        "vulnerability": {
+          "$ref": "#/$defs/riskComponent"
+        },
+        "consequence": {
+          "$ref": "#/$defs/riskComponent"
+        },
+        "overall_risk_screening": {
+          "$ref": "#/$defs/riskComponent"
+        },
+        "urgency": {
+          "$ref": "#/$defs/urgency"
+        }
+      }
+    },
+    "action_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "immediate_0_2h",
+        "short_2_24h",
+        "near_1_7d",
+        "medium_long_term",
+        "prohibited_actions"
+      ],
+      "properties": {
+        "immediate_0_2h": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "short_2_24h": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "near_1_7d": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "medium_long_term": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prohibited_actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "monitoring_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objectives",
+        "manual_monitoring",
+        "instrument_monitoring",
+        "frequency_strategy",
+        "trigger_conditions",
+        "numeric_threshold_policy"
+      ],
+      "properties": {
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "manual_monitoring": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/monitorItem"
+          }
+        },
+        "instrument_monitoring": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/monitorItem"
+          }
+        },
+        "frequency_strategy": {
+          "type": "string"
+        },
+        "trigger_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "numeric_threshold_policy": {
+          "type": "string"
+        }
+      }
+    },
+    "investigation_plan": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "priority",
+          "work_package",
+          "purpose",
+          "methods",
+          "deliverables",
+          "safety_prerequisites"
+        ],
+        "properties": {
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "work_package": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deliverables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "safety_prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "treatment_options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "options",
+        "preferred_option_ids",
+        "selection_rationale"
+      ],
+      "properties": {
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option_id",
+              "applicable_hazards",
+              "strategy",
+              "components",
+              "prerequisites",
+              "contraindications",
+              "expected_effect",
+              "residual_risk",
+              "construction_difficulty",
+              "environmental_impacts",
+              "operation_maintenance",
+              "cost_class",
+              "confidence",
+              "design_status"
+            ],
+            "properties": {
+              "option_id": {
+                "type": "string"
+              },
+              "applicable_hazards": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/hazardType"
+                }
+              },
+              "strategy": {
+                "type": "string"
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "contraindications": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "expected_effect": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "residual_risk": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "construction_difficulty": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "very_high",
+                  "undetermined"
+                ]
+              },
+              "environmental_impacts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "operation_maintenance": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cost_class": {
+                "enum": [
+                  "very_low",
+                  "low",
+                  "medium",
+                  "high",
+                  "very_high",
+                  "undetermined"
+                ]
+              },
+              "confidence": {
+                "$ref": "#/$defs/confidenceLabel"
+              },
+              "design_status": {
+                "const": "concept_only_not_for_construction"
+              }
+            }
+          }
+        },
+        "preferred_option_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selection_rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "cost_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "currency",
+        "price_base_location",
+        "price_base_date",
+        "estimate_stage",
+        "can_numeric_total",
+        "reason_if_not",
+        "quantity_basis",
+        "cost_items",
+        "cost_summary",
+        "exclusions",
+        "key_cost_drivers",
+        "value_engineering",
+        "accuracy_note"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "no_price",
+            "parametric",
+            "quota_based"
+          ]
+        },
+        "currency": {
+          "const": "CNY"
+        },
+        "price_base_location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "price_base_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estimate_stage": {
+          "const": "image_based_conceptual"
+        },
+        "can_numeric_total": {
+          "type": "boolean"
+        },
+        "reason_if_not": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity_basis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "unit",
+              "low",
+              "base",
+              "high",
+              "formula",
+              "source",
+              "assumptions",
+              "confidence",
+              "parameters_to_verify"
+            ],
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "base": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "formula": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "confidence": {
+                "$ref": "#/$defs/confidenceLabel"
+              },
+              "parameters_to_verify": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "cost_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "quantity_low",
+              "quantity_base",
+              "quantity_high",
+              "unit",
+              "unit_price_low",
+              "unit_price_base",
+              "unit_price_high",
+              "price_source_type",
+              "price_source_reference",
+              "amount_low",
+              "amount_base",
+              "amount_high"
+            ],
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "quantity_low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "quantity_base": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "quantity_high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "unit_price_low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit_price_base": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit_price_high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "price_source_type": {
+                "enum": [
+                  "local_quota",
+                  "official_cost_info",
+                  "comparable_project",
+                  "market_quote",
+                  "user_provided",
+                  "not_available"
+                ]
+              },
+              "price_source_reference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "amount_low": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "amount_base": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "amount_high": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "cost_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "direct_work_low",
+            "direct_work_base",
+            "direct_work_high",
+            "other_costs_low",
+            "other_costs_base",
+            "other_costs_high",
+            "contingency_low",
+            "contingency_base",
+            "contingency_high",
+            "total_low",
+            "total_base",
+            "total_high"
+          ],
+          "properties": {
+            "direct_work_low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "direct_work_base": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "direct_work_high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "other_costs_low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "other_costs_base": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "other_costs_high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "contingency_low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "contingency_base": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "contingency_high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "total_low": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "total_base": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "total_high": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_cost_drivers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "value_engineering": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "accuracy_note": {
+          "type": "string"
+        }
+      }
+    },
+    "uncertainties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "critical_unknowns",
+        "alternative_interpretations",
+        "confidence_summary",
+        "failure_modes_if_wrong"
+      ],
+      "properties": {
+        "critical_unknowns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternative_interpretations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence_summary": {
+          "type": "string"
+        },
+        "failure_modes_if_wrong": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "data_requests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "priority",
+          "item",
+          "why_needed",
+          "safe_collection_method",
+          "unsafe_for_untrained_person"
+        ],
+        "properties": {
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "item": {
+            "type": "string"
+          },
+          "why_needed": {
+            "type": "string"
+          },
+          "safe_collection_method": {
+            "type": "string"
+          },
+          "unsafe_for_untrained_person": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "compliance_statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statutory_grade",
+        "not_a_substitute_for",
+        "human_review_required",
+        "standard_basis",
+        "local_standard_check_required"
+      ],
+      "properties": {
+        "statutory_grade": {
+          "const": "not_determinable_from_image"
+        },
+        "not_a_substitute_for": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "human_review_required": {
+          "const": true
+        },
+        "standard_basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "local_standard_check_required": {
+          "const": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hazardType": {
+      "enum": [
+        "landslide",
+        "collapse_rockfall",
+        "debris_flow",
+        "unstable_slope",
+        "ground_collapse",
+        "ground_fissure",
+        "land_subsidence",
+        "erosion_or_flood_damage",
+        "engineering_defect",
+        "multiple_hazards",
+        "no_clear_geohazard_evidence",
+        "not_assessable"
+      ]
+    },
+    "confidenceLabel": {
+      "enum": [
+        "very_low",
+        "low",
+        "medium",
+        "high",
+        "very_high"
+      ]
+    },
+    "urgency": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "riskComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "confidence",
+        "basis",
+        "unknowns"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "very_high",
+            "not_assessable"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidenceLabel"
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "monitorItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "method",
+        "location_principle",
+        "frequency",
+        "responsible_role",
+        "safety_note"
+      ],
+      "properties": {
+        "item": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "location_principle": {
+          "type": "string"
+        },
+        "frequency": {
+          "type": "string"
+        },
+        "responsible_role": {
+          "type": "string"
+        },
+        "safety_note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

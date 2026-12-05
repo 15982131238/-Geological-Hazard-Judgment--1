@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-analysis-task-v2.json",
+  "title": "Geohazard Analysis Task (V2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "status",
+    "created_at",
+    "updated_at",
+    "stage",
+    "image_count",
+    "input_hash",
+    "submitter_id"
+  ],
+  "properties": {
+    "task_id":     { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT", "UPLOADING", "QUEUED", "IMAGE_CHECKING", "SAFETY_SCREENING",
+        "ANALYZING", "WAITING_FOR_USER_INPUT", "GENERATING_REPORT",
+        "PENDING_PROFESSIONAL_REVIEW", "APPROVED", "COMPLETED",
+        "FAILED", "CANCELLED"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "uploading", "preprocessing", "quality_gate", "evidence_extraction",
+        "spatial_annotation", "hazard_reasoning", "emergency_screening",
+        "rag_retrieval", "action_generation", "professional_review",
+        "summary_ready", "professional_ready", "done",
+        "awaiting_user_questions", "awaiting_parameter_review", "awaiting_cost_input"
+      ]
+    },
+    "created_at":  { "type": "string", "format": "date-time" },
+    "updated_at":  { "type": "string", "format": "date-time" },
+    "submitter_id":{ "type": "string" },
+    "image_count": { "type": "integer", "minimum": 1 },
+    "input_hash":  { "type": "string", "description": "sha256 of all image hashes in order, comma-separated" },
+    "retry_count": { "type": "integer", "minimum": 0, "default": 0 },
+    "failure":     {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage":   { "type": "string" },
+        "code":    { "type": "string" },
+        "message": { "type": "string" }
+      }
+    },
+    "professional_report_id": { "type": ["string", "null"] },
+    "miniapp_summary_id":     { "type": ["string", "null"] }
+  }
+}

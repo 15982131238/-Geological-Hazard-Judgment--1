@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-miniapp-summary-v2.json",
+  "title": "Geohazard MiniApp Summary (V2)",
+  "description": "只暴露给普通用户/小程序客户端的精简摘要；不暴露 raw evidence 或内部 reasoning",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "status",
+    "emergency_level",
+    "headline",
+    "preliminary_hazard",
+    "what_to_do_now",
+    "do_not_do",
+    "why",
+    "information_missing",
+    "photos_to_add",
+    "requires_professional_review",
+    "disclaimer"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT", "UPLOADING", "QUEUED", "IMAGE_CHECKING", "SAFETY_SCREENING",
+        "ANALYZING", "WAITING_FOR_USER_INPUT", "GENERATING_REPORT",
+        "PENDING_PROFESSIONAL_REVIEW", "APPROVED", "COMPLETED",
+        "FAILED", "CANCELLED"
+      ]
+    },
+    "emergency_level": {
+      "type": "string",
+      "enum": ["E0", "E1", "E2", "E3", "E4"]
+    },
+    "headline": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "preliminary_hazard": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "what_to_do_now": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "do_not_do": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "why": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "information_missing": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "photos_to_add": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "requires_professional_review": { "type": "boolean", "const": true },
+    "disclaimer": { "type": "string", "minLength": 1 }
+  }
+}

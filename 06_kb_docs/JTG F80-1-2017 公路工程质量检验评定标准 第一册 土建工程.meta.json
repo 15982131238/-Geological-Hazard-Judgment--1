@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.pdf",
+    "filename": "JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.pdf",
+    "sha256": "5c8896682de3149b84cb450b1bcaf47e39f378fbb6cc1c080dcb9824f60b5670",
+    "page_count": 256,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG F80-1",
+    "year": "2017",
+    "title": "公路工程质量检验评定标准 第一册 土建工程",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 256,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

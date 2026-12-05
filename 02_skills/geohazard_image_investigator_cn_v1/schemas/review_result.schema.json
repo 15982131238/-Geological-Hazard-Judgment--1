@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/geohazard-review-result-v2.json",
+  "title": "Geohazard Review Result (V2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id", "verdict", "reviewed_by", "reviewed_at",
+    "edits", "added_questions", "comments"
+  ],
+  "properties": {
+    "task_id":     { "type": "string", "minLength": 1 },
+    "verdict": {
+      "type": "string",
+      "enum": ["RETURNED", "APPROVED", "REJECTED", "ARCHIVED"]
+    },
+    "reviewed_by": { "type": "string" },
+    "reviewed_at": { "type": "string", "format": "date-time" },
+    "edits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observations_modified": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^OBS-[0-9]{3,}$" }
+        },
+        "hazard_candidates_reordered": { "type": "boolean" },
+        "emergency_level_adjusted":    {
+          "type": "string",
+          "enum": ["E0", "E1", "E2", "E3", "E4", "unchanged"]
+        },
+        "treatments_modified":         { "type": "array", "items": { "type": "string" } },
+        "normative_references_removed":{
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "added_questions":    { "type": "array", "items": { "type": "string" } },
+    "comments":           { "type": "array", "items": { "type": "string" } },
+    "version_before":     { "type": "string" },
+    "version_after":      { "type": "string" },
+    "comments_for_desensitization": {
+      "type": "boolean",
+      "description": "true if this review should NOT be used for fine-tuning without explicit consent"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+.page { display: flex; flex-direction: column; height: 100vh; }
+.topbar { display: flex; align-items: center; padding: 12rpx 20rpx; background: #fff; }
+.back { width: 60rpx; font-size: 36rpx; color: #176B63; }
+.ptitle { flex: 1; font-size: 32rpx; font-weight: 600; }
+.icons { display: flex; }
+.icon { padding-left: 20rpx; font-size: 32rpx; }
+.stats { font-size: 24rpx; color: #666; padding: 4rpx 20rpx 8rpx; background: #fff; }
+.mapbox { position: relative; flex: 1; }
+.map { width: 100%; height: 100%; }
+.overlay { position: absolute; left: 40rpx; right: 40rpx; bottom: 40rpx; background: rgba(255,255,255,.95); border-radius: 10rpx; padding: 20rpx; text-align: center; }
+.overlay.tip { color: #666; }
+.overlay-text { font-size: 26rpx; }
+.btn { background: #176B63; color: #fff; border-radius: 10rpx; margin: 20rpx 4rpx 0; }
+.btn.ghost { background: #fff; color: #176B63; border: 1rpx solid #176B63; }
+.footer { padding: 12rpx 20rpx 24rpx; background: #f5f7f6; }
+
+/* W5 评审补充：定位重试条（可点）与地图重建容器 */
+.overlay.loc { bottom: 120rpx; border: 1rpx solid #176B63; color: #176B63; }

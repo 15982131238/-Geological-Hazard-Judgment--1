@@ -1,0 +1,8 @@
+# copy_snapshot log 2026-07-24T11:54:07.640009+00:00
+src: E:\科研+论文\31_minimax_web_api\企业级AI\交通-agent\KBIndexPro（索引）\索引资料\勘察设计规范
+dst: E:\科研+论文\40、地灾调查skills\05_standards
+total_seen: 58
+copied: 58
+skipped: 0
+excluded: 0
+errors: 0

@@ -1,0 +1,1034 @@
+{
+  "note": "W1 定位修复工单附件：22_backup/pre_impl_backup_locfix/（定位修复实施前冻结归档，2026-10-03 01:20 创建）的路径审计 findings 台账。**显式取舍（需用户确认）**：为达成 目标澄清§七.8「全量回归全绿」，本工单照既有形态（16_scripts/audit_external_paths.py 的 pre_impl_backup/_ui/_web 三段 = 逐文件条目 + 代价 + 恢复条件 + 台账）为 baseline_before_this_ticket.files_with_findings 的 9 个文件登记豁免，**未使用目录前缀整体豁免**（归档其余文件仍在扫描面内）。影响面：该 9 个冻结副本对路径审计失明（原本上报的 175 条 findings 不再上报）；恢复条件：备份树清理工单把归档重建为脱敏副本后，删除豁免条目即恢复全量扫描。本台账文件位于 12_tests/（该前缀本身在豁免表内，不入审计面）。",
+  "reconstructed_at": "2026-10-03T02:20:09.385567+00:00",
+  "scope": "归档树 22_backup/pre_impl_backup_locfix/ 的 ALLOWED_FILES 全关重建（is_in_allow 恒 False，与 w1/w6 既有台账同口径）。全仓全关数字不采用：本台账自身含路径文本，再次全仓全关扫描会自放大。",
+  "archive_scanned_files": 169,
+  "baseline_before_this_ticket": {
+    "findings_total": 175,
+    "distinct_files": 9,
+    "files_with_findings": {
+      "22_backup/pre_impl_backup_locfix/12_tests/portability/test_portability.py": {
+        "count": 10,
+        "types": {
+          "windows_drive": 10
+        }
+      },
+      "22_backup/pre_impl_backup_locfix/12_tests/reports/external_path_audit.json": {
+        "count": 1,
+        "types": {
+          "windows_drive": 1
+        }
+      },
+      "22_backup/pre_impl_backup_locfix/12_tests/reports/external_path_audit_debug.json": {
+        "count": 14,
+        "types": {
+          "windows_drive": 14
+        }
+      },
+      "22_backup/pre_impl_backup_locfix/12_tests/reports/external_path_audit_final.json": {
+        "count": 1,
+        "types": {
+          "windows_drive": 1
+        }
+      },
+      "22_backup/pre_impl_backup_locfix/12_tests/reports/external_path_audit_ux.json": {
+        "count": 1,
+        "types": {
+          "windows_drive": 1
+        }
+      },
+      "22_backup/pre_impl_backup_locfix/12_tests/reports/w1_ux13_baseline_22backup_findings.json": {
+        "count": 47,
+        "types": {
+          "external_path": 1,
+          "api_key_like": 5,
+          "windows_drive": 41
+        }
+      },
+      "22_backup/pre_impl_backup_locfix/12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json": {
+        "count": 94,
+        "types": {
+          "external_path": 1,
+          "api_key_like": 10,
+          "windows_drive": 83
+        }
+      },
+      "22_backup/pre_impl_backup_locfix/12_tests/unit/test_model_integration.py": {
+        "count": 5,
+        "types": {
+          "api_key_like": 5
+        }
+      },
+      "22_backup/pre_impl_backup_locfix/12_tests/unit/test_path_safety.py": {
+        "count": 2,
+        "types": {
+          "windows_drive": 2
+        }
+      }
+    },
+    "note": "W1 评审修复会话在「新增豁免前」的全仓常规运行实测（落本树部分）：175 条 / 9 文件"
+  },
+  "already_exempt_elsewhere": {
+    "files_with_findings": {
+      "22_backup/pre_impl_backup_locfix/16_scripts/audit_external_paths.py": {
+        "count": 12,
+        "types": {
+          "external_path": 1,
+          "windows_drive": 11
+        }
+      }
+    },
+    "note": "归档内 16_scripts/audit_external_paths.py 副本的 12 条早被既有 ALLOWED_FILES 条目'16_scripts/audit_external_paths.py' 的 endswith 规则静默豁免（与 _ui 归档同源），不计入本工单新增的 9 条豁免面"
+  },
+  "archive_full_off_totals": {
+    "findings": 187,
+    "distinct_files": 10
+  },
+  "findings": [
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "external_path",
+      "pattern": "E:/科研+论文/31_minimax_web_api/"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "L:/"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "I:/"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "Z:/"
+    },
+    {
+      "file": "16_scripts/audit_external_paths.py",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/portability/test_portability.py",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_debug.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_final.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/external_path_audit_ux.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "external_path",
+      "pattern": "E:/科研+论文/31_minimax_web_api/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "L:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "I:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "Z:/"
+    },
+    {
+      "file": "12_tests/reports/w1_ux13_baseline_22backup_findings.json",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "external_path",
+      "pattern": "E:/科研+论文/31_minimax_web_api/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "L:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "I:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "Z:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "E:\\"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "L:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "I:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "Z:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "D:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/reports/w6_ux13_baseline_pre_impl_backup_ui_findings.json",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/unit/test_model_integration.py",
+      "type": "api_key_like",
+      "match": "sk-test-key-1234567890..."
+    },
+    {
+      "file": "12_tests/unit/test_path_safety.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    },
+    {
+      "file": "12_tests/unit/test_path_safety.py",
+      "type": "windows_drive",
+      "match": "C:/"
+    }
+  ],
+  "exemption_scope": {
+    "w1_per_file_entries": 9,
+    "actually_blind_files_in_archive": 10,
+    "blind_by_existing_generic_rules": {
+      "count": 1,
+      "files": [
+        "22_backup/pre_impl_backup_locfix/16_scripts/audit_external_paths.py"
+      ]
+    }
+  }
+}

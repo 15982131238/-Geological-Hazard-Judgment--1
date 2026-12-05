@@ -1,0 +1,19 @@
+.page { min-height: 100vh; padding-bottom: 160rpx; background: #f5f7f6; }
+.topbar { display: flex; align-items: center; padding: 12rpx 20rpx; background: #fff; }
+.back { width: 60rpx; font-size: 36rpx; color: #176B63; }
+.ptitle { flex: 1; font-size: 32rpx; font-weight: 600; }
+.card { background: #fff; border-radius: 12rpx; padding: 20rpx; margin: 12rpx 20rpx; }
+.row { display: flex; align-items: center; justify-content: space-between; padding: 12rpx 0; }
+.who { flex: 1; }
+.name { font-size: 30rpx; }
+.muted { color: #888; font-size: 24rpx; }
+.label { font-size: 26rpx; color: #666; }
+.role-tag { font-size: 22rpx; color: #176B63; border: 1rpx solid #176B63; border-radius: 6rpx; padding: 2rpx 10rpx; margin-right: 12rpx; }
+.role-tag.pending { color: #999; border-color: #bbb; }
+.tag { font-size: 20rpx; color: #999; margin-left: 8rpx; }
+.btn { background: #176B63; color: #fff; border-radius: 10rpx; }
+.btn.small { font-size: 24rpx; padding: 0 16rpx; }
+.btn.danger { background: #c62828; }
+.btn.ghost { background: #fff; color: #176B63; border: 1rpx solid #176B63; }
+.errbox { text-align: center; padding: 24rpx; }
+.footer { position: fixed; left: 20rpx; right: 20rpx; bottom: 24rpx; }

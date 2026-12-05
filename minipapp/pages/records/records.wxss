@@ -1,0 +1,23 @@
+.page { display: flex; flex-direction: column; height: 100vh; }
+.topbar { display: flex; align-items: center; padding: 12rpx 20rpx; background: #fff; }
+.back { width: 60rpx; font-size: 36rpx; color: #176B63; }
+.ptitle { flex: 1; font-size: 32rpx; font-weight: 600; }
+.edit { width: 60rpx; text-align: right; font-size: 34rpx; color: #176B63; }
+.statusbar { background: #eceff1; color: #555; font-size: 24rpx; padding: 10rpx 20rpx; }
+.list { flex: 1; padding: 8rpx 20rpx; }
+.muted { color: #888; font-size: 26rpx; padding: 24rpx 0; text-align: center; }
+.item { background: #fff; border-radius: 10rpx; padding: 18rpx; margin: 12rpx 0; }
+.line { display: flex; align-items: center; justify-content: space-between; }
+.time { font-size: 28rpx; color: #333; }
+.owner { font-size: 28rpx; color: #176B63; }
+.level { color: #fff; font-size: 22rpx; border-radius: 6rpx; padding: 2rpx 10rpx; }
+.hazard { font-size: 28rpx; color: #333; margin-left: 12rpx; flex: 1; }
+.tags { display: flex; flex-wrap: wrap; }
+.tag { font-size: 22rpx; color: #176B63; margin-left: 8rpx; }
+.btn { background: #176B63; color: #fff; border-radius: 10rpx; }
+.footer { padding: 12rpx 20rpx 24rpx; background: #f5f7f6; }
+
+/* W5 评审补充：错误态与禁用主按钮样式 */
+.errbox { text-align: center; padding: 24rpx 0; }
+.btn.small { font-size: 26rpx; padding: 0 20rpx; }
+.btn.disabled { background: #bdbdbd; color: #fff; }

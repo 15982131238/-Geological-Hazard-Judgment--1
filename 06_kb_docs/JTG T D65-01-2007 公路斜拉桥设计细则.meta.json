@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG T D65-01-2007 公路斜拉桥设计细则.pdf",
+    "filename": "JTG T D65-01-2007 公路斜拉桥设计细则.pdf",
+    "sha256": "1fecd1db57c986a56d81315bba7b49b4c8dc5af0e9f27ed88c17a405f19fa4a5",
+    "page_count": 103,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T D65-01",
+    "year": "2007",
+    "title": "公路斜拉桥设计细则",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG T D65-01-2007 公路斜拉桥设计细则.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 103,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

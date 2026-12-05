@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG C20-2011 公路工程地质勘察规范.pdf",
+    "filename": "JTG C20-2011 公路工程地质勘察规范.pdf",
+    "sha256": "749b90c6a7c04996d6b18600572bdf8229e632b57f5b8ed96773e26474742502",
+    "page_count": 199,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG C20",
+    "year": "2011",
+    "title": "公路工程地质勘察规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG C20-2011 公路工程地质勘察规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 199,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

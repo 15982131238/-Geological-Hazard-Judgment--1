@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG C10-2007 公路勘测规范.pdf",
+    "filename": "JTG C10-2007 公路勘测规范.pdf",
+    "sha256": "d31cad77d50d87ac8603c0a710cf5177d35fd72d4ba02cc2c7dbd9e8ca2f3af7",
+    "page_count": 100,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG C10",
+    "year": "2007",
+    "title": "公路勘测规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG C10-2007 公路勘测规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 100,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

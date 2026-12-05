@@ -1,0 +1,41 @@
+# ===== 密钥与凭证（绝不入库）=====
+.geohazard_env
+**/*.env
+11_runtime/token_secret
+17_config/ssl_dev/
+*.pem
+*.key
+
+# ===== 用户数据与运行时数据（绝不入库）=====
+11_runtime/
+17_运行数据/
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== 备份 / 产物 / 工作目录 =====
+22_backup/
+work/
+dist/
+10_audit/
+20_docs/
+00_meta/
+.plans/
+.zcode/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.pyc
+nul
+
+# ===== 依赖目录 =====
+node_modules/
+**/node_modules/
+
+# ===== 杂项 =====
+logo.png
+click.ps1
+devtools_automation.py
+.analyze_seg.py
+.merge_func.py
+云端上传清单.md

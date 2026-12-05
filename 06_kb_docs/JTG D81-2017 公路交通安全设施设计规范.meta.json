@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG D81-2017 公路交通安全设施设计规范.pdf",
+    "filename": "JTG D81-2017 公路交通安全设施设计规范.pdf",
+    "sha256": "70425dc2483c6a7e3200604e9e1a3c9d513c615aa08d6942df5746b4c847463c",
+    "page_count": 127,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG D81",
+    "year": "2017",
+    "title": "公路交通安全设施设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG D81-2017 公路交通安全设施设计规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 127,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

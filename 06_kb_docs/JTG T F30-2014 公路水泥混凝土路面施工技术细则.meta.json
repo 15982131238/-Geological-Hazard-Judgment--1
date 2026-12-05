@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG T F30-2014 公路水泥混凝土路面施工技术细则.pdf",
+    "filename": "JTG T F30-2014 公路水泥混凝土路面施工技术细则.pdf",
+    "sha256": "8aea8c148e5b1ff2f1a8a74235b511c41eb27658cf8d1e04f0a56a7e95e22f69",
+    "page_count": 152,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T F30",
+    "year": "2014",
+    "title": "公路水泥混凝土路面施工技术细则",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG T F30-2014 公路水泥混凝土路面施工技术细则.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 152,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

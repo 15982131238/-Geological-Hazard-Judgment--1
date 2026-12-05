@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG B04-2010 公路环境保护设计规范.pdf",
+    "filename": "JTG B04-2010 公路环境保护设计规范.pdf",
+    "sha256": "2396e4e1565b5293fec5c06d7a9e281f36c6d247d7aeecbb2ea0816da891752c",
+    "page_count": 70,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG B04",
+    "year": "2010",
+    "title": "公路环境保护设计规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG B04-2010 公路环境保护设计规范.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 70,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+.container { padding: 32rpx; }
+.section-title { color: #176B63; font-size: 30rpx; font-weight: 600; margin: 20rpx 0 12rpx; border-left: 8rpx solid #176B63; padding-left: 16rpx; }
+.card { background: #fff; border-radius: 16rpx; padding: 28rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); }
+.text { color: #2c3e50; font-size: 28rpx; line-height: 1.7; margin: 4rpx 0; }
+.muted { color: #5a6c6d; font-size: 26rpx; line-height: 1.7; margin: 2rpx 0; }
+.btn { background: #176B63; color: #fff; border-radius: 999rpx; padding: 24rpx 0; font-size: 30rpx; font-weight: 600; width: 100%; border: none; margin-top: 32rpx; }
+.btn::after { border: none; }

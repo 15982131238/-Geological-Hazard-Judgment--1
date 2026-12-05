@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG T F20-2015 公路路面基层施工技术细则.pdf",
+    "filename": "JTG T F20-2015 公路路面基层施工技术细则.pdf",
+    "sha256": "8b90f8248729a9a7eadfc133abd9c44b7cbf5a50629a05f41a2bf6985b7ba372",
+    "page_count": 85,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG/T F20",
+    "year": "2015",
+    "title": "公路路面基层施工技术细则",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG T F20-2015 公路路面基层施工技术细则.pdf",
+    "sections": [],
+    "stats": {
+      "page_count": 85,
+      "node_count": 0,
+      "depth": 0
+    }
+  }
+}

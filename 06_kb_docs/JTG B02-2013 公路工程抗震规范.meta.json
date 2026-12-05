@@ -1,0 +1,2763 @@
+{
+  "metadata": {
+    "rel": "05_standards/JTG B02-2013 公路工程抗震规范.pdf",
+    "filename": "JTG B02-2013 公路工程抗震规范.pdf",
+    "sha256": "8907fa20ce457e275c4a4eb2634eb0556b7ca435f7f466fe2aec6b7b9eff6fed",
+    "page_count": 79,
+    "kind": "pdf",
+    "source_dir": "05_standards",
+    "code": "JTG B02",
+    "year": "2013",
+    "title": "公路工程抗震规范",
+    "domain": "highway",
+    "status": "unknown"
+  },
+  "structure": {
+    "rel": "05_standards/JTG B02-2013 公路工程抗震规范.pdf",
+    "sections": [
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2013 年第76 号",
+        "level": 1,
+        "summary": "2013 年第76 号",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "00",
+        "structure": "00",
+        "title": "004—",
+        "level": 1,
+        "summary": "004—",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2013 年12 月10 日",
+        "level": 1,
+        "summary": "2013 年12 月10 日",
+        "page_start": 2,
+        "page_end": 1,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2013 年12 月11 日印发",
+        "level": 1,
+        "summary": "2013 年12 月11 日印发",
+        "page_start": 2,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "18",
+        "structure": "18",
+        "title": "18306—2〇01) 的有关规定，修改了地震",
+        "level": 1,
+        "summary": "18306—2〇01) 的有关规定，修改了地震",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 增加了“基本规定”章，对公路工程抗震设防目标、设防标准、地震作用、抗",
+        "level": 1,
+        "summary": "2. 增加了“基本规定”章，对公路工程抗震设防目标、设防标准、地震作用、抗",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3. 调整了公路工程构筑物的抗震重要性分类和设防标准的规定，提出了对于生命",
+        "level": 1,
+        "summary": "3. 调整了公路工程构筑物的抗震重要性分类和设防标准的规定，提出了对于生命",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4. 增加了液化土的判别及处治措施的内容。",
+        "level": 1,
+        "summary": "4. 增加了液化土的判别及处治措施的内容。",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5. 提出了桥梁两水平设防的设计要求和方法，增加了桥梁延性设计和减隔震设计",
+        "level": 1,
+        "summary": "5. 提出了桥梁两水平设防的设计要求和方法，增加了桥梁延性设计和减隔震设计",
+        "page_start": 4,
+        "page_end": 3,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6. 增加了一些成功的抗震设防措施，并尽量使其与地震作用相对应，提髙规范的",
+        "level": 1,
+        "summary": "6. 增加了一些成功的抗震设防措施，并尽量使其与地震作用相对应，提髙规范的",
+        "page_start": 4,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.3",
+        "level": 1,
+        "summary": "3.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.4",
+        "level": 1,
+        "summary": "3.4",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.5",
+        "level": 1,
+        "summary": "3.5",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.6",
+        "level": 1,
+        "summary": "3.6",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.1",
+        "level": 1,
+        "summary": "4.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.2",
+        "level": 1,
+        "summary": "4.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3",
+        "level": 1,
+        "summary": "4.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4",
+        "level": 1,
+        "summary": "4.4",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1",
+        "level": 1,
+        "summary": "5.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2",
+        "level": 1,
+        "summary": "5.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3",
+        "level": 1,
+        "summary": "5.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4",
+        "level": 1,
+        "summary": "5.4",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.5",
+        "level": 1,
+        "summary": "5.5",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6",
+        "level": 1,
+        "summary": "5.6",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1",
+        "level": 1,
+        "summary": "6.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.2",
+        "level": 1,
+        "summary": "6.2",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3",
+        "level": 1,
+        "summary": "6.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1",
+        "level": 1,
+        "summary": "7.1",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3",
+        "level": 1,
+        "summary": "7.3",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20",
+        "level": 1,
+        "summary": "20",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "23",
+        "level": 1,
+        "summary": "23",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "23",
+        "level": 1,
+        "summary": "23",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "23",
+        "level": 1,
+        "summary": "23",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "24",
+        "level": 1,
+        "summary": "24",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "26",
+        "level": 1,
+        "summary": "26",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "26",
+        "level": 1,
+        "summary": "26",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "26",
+        "level": 1,
+        "summary": "26",
+        "page_start": 6,
+        "page_end": 5,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "28",
+        "level": 1,
+        "summary": "28",
+        "page_start": 6,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "60",
+        "level": 1,
+        "summary": "60",
+        "page_start": 7,
+        "page_end": 6,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "68",
+        "level": 1,
+        "summary": "68",
+        "page_start": 7,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.2",
+        "level": 1,
+        "summary": "2.1.2",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "50 年超越概率10% 的地震动峰值加速度，也即重现期为475 年的地震动峰值加",
+        "level": 1,
+        "summary": "50 年超越概率10% 的地震动峰值加速度，也即重现期为475 年的地震动峰值加",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.3",
+        "level": 1,
+        "summary": "2.1.3",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.4",
+        "level": 1,
+        "summary": "2.1.4",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.5",
+        "level": 1,
+        "summary": "2.1.5",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.6",
+        "level": 1,
+        "summary": "2.1.6",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.7",
+        "level": 1,
+        "summary": "2.1.7",
+        "page_start": 9,
+        "page_end": 8,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.8",
+        "level": 1,
+        "summary": "2.1.8",
+        "page_start": 9,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 1.12",
+        "level": 1,
+        "summary": "2. 1.12",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.13",
+        "level": 1,
+        "summary": "2.1.13",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 1.14",
+        "level": 1,
+        "summary": "2. 1.14",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.15",
+        "level": 1,
+        "summary": "2.1.15",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.16",
+        "level": 1,
+        "summary": "2.1.16",
+        "page_start": 10,
+        "page_end": 9,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.1.17",
+        "level": 1,
+        "summary": "2.1.17",
+        "page_start": 10,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "0.43",
+        "structure": "0.43",
+        "title": "0.43 (0.5)",
+        "level": 2,
+        "summary": "0.43 (0.5)",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1.3",
+        "structure": "1.3",
+        "title": "1.3 (1.7)",
+        "level": 2,
+        "summary": "1.3 (1.7)",
+        "page_start": 13,
+        "page_end": 36,
+        "children": [
+          "4.3.5"
+        ]
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.34",
+        "level": 1,
+        "summary": "0.34",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 13,
+        "page_end": 12,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.23",
+        "level": 1,
+        "summary": "0.23",
+        "page_start": 13,
+        "page_end": 13,
+        "children": [
+          "0.43",
+          "1.3"
+        ]
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.2.1",
+        "level": 1,
+        "summary": "3.2.1",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3. 2.2",
+        "level": 1,
+        "summary": "3. 2.2",
+        "page_start": 14,
+        "page_end": 13,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.2.3",
+        "level": 1,
+        "summary": "3.2.3",
+        "page_start": 14,
+        "page_end": 14,
+        "children": []
+      },
+      {
+        "id": "10",
+        "structure": "10",
+        "title": "10客",
+        "level": 1,
+        "summary": "10客",
+        "page_start": 15,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.6.12",
+        "level": 1,
+        "summary": "3.6.12",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.6.13",
+        "level": 1,
+        "summary": "3.6.13",
+        "page_start": 17,
+        "page_end": 16,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.6.14",
+        "level": 1,
+        "summary": "3.6.14",
+        "page_start": 17,
+        "page_end": 17,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "11",
+        "level": 1,
+        "summary": "11",
+        "page_start": 18,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1面边缘I",
+        "level": 1,
+        "summary": "1面边缘I",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.2.4",
+        "level": 1,
+        "summary": "4.2.4",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3",
+        "level": 1,
+        "summary": "4.3",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4. 3.1",
+        "level": 1,
+        "summary": "4. 3.1",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4. 3.2",
+        "level": 1,
+        "summary": "4. 3.2",
+        "page_start": 19,
+        "page_end": 18,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20m 范围内有饱和砂土或饱和粉土（不含黄土），符合下列条件之一时，可判定为不液",
+        "level": 1,
+        "summary": "20m 范围内有饱和砂土或饱和粉土（不含黄土），符合下列条件之一时，可判定为不液",
+        "page_start": 19,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3.3",
+        "level": 1,
+        "summary": "4.3.3",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 10g (0. 15g)",
+        "level": 1,
+        "summary": "0. 10g (0. 15g)",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.20g (0.30g)",
+        "level": 1,
+        "summary": "0.20g (0.30g)",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10 (13)",
+        "level": 1,
+        "summary": "10 (13)",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "12 (15)",
+        "level": 1,
+        "summary": "12 (15)",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.40ÿ0.45",
+        "level": 1,
+        "summary": "0.40ÿ0.45",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 括号内数值用于设计基本地篇动峰值加速度为",
+        "level": 1,
+        "summary": "2. 括号内数值用于设计基本地篇动峰值加速度为",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "15g 和0. 30g 的地区。",
+        "level": 1,
+        "summary": "15g 和0. 30g 的地区。",
+        "page_start": 20,
+        "page_end": 19,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3.4",
+        "level": 1,
+        "summary": "4.3.4",
+        "page_start": 20,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3.5",
+        "level": 1,
+        "summary": "4.3.5",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "4.3.5",
+        "structure": "4.3.5",
+        "title": "4. 3. 5 的耍求。",
+        "level": 3,
+        "summary": "4. 3. 5 的耍求。",
+        "page_start": 21,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1. 高速公路、一级公路、二级公路",
+        "level": 1,
+        "summary": "1. 高速公路、一级公路、二级公路",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 各级公路I:的隧道工程；",
+        "level": 1,
+        "summary": "2. 各级公路I:的隧道工程；",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3. Aÿ B 类桥梁",
+        "level": 1,
+        "summary": "3. Aÿ B 类桥梁",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1. 髙速公路、一-级公路、二级公路",
+        "level": 1,
+        "summary": "1. 髙速公路、一-级公路、二级公路",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 三级公路上的挡土墙；",
+        "level": 1,
+        "summary": "2. 三级公路上的挡土墙；",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4. 高速公路和?级公路路基",
+        "level": 1,
+        "summary": "4. 高速公路和?级公路路基",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5. C 类桥梁",
+        "level": 1,
+        "summary": "5. C 类桥梁",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1. 四级公路上髙度小于或等于5m",
+        "level": 1,
+        "summary": "1. 四级公路上髙度小于或等于5m",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 二级公路路某；",
+        "level": 1,
+        "summary": "2. 二级公路路某；",
+        "page_start": 21,
+        "page_end": 20,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3. U 类桥梁",
+        "level": 1,
+        "summary": "3. U 类桥梁",
+        "page_start": 21,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3.8",
+        "level": 1,
+        "summary": "4.3.8",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3.9",
+        "level": 1,
+        "summary": "4.3.9",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4",
+        "level": 1,
+        "summary": "4.4",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.1",
+        "level": 1,
+        "summary": "4.4.1",
+        "page_start": 22,
+        "page_end": 21,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.2",
+        "level": 1,
+        "summary": "4.4.2",
+        "page_start": 22,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10",
+        "level": 1,
+        "summary": "10",
+        "page_start": 23,
+        "page_end": 22,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.4.3",
+        "level": 1,
+        "summary": "4.4.3",
+        "page_start": 23,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.1.3",
+        "level": 1,
+        "summary": "5.1.3",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4向上产生的",
+        "level": 1,
+        "summary": "4向上产生的",
+        "page_start": 24,
+        "page_end": 23,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2.1",
+        "level": 1,
+        "summary": "5.2.1",
+        "page_start": 24,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 10g",
+        "level": 1,
+        "summary": "0. 10g",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 30g",
+        "level": 1,
+        "summary": "0. 30g",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.2",
+        "level": 1,
+        "summary": "1.2",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.9",
+        "level": 1,
+        "summary": "0.9",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.9",
+        "level": 1,
+        "summary": "0.9",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.9",
+        "level": 1,
+        "summary": "0.9",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.9",
+        "level": 1,
+        "summary": "0.9",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.2",
+        "level": 1,
+        "summary": "1.2",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.2",
+        "level": 1,
+        "summary": "1.2",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.2",
+        "level": 1,
+        "summary": "1.2",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.3",
+        "level": 1,
+        "summary": "1.3",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.9",
+        "level": 1,
+        "summary": "0.9",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "18",
+        "structure": "18",
+        "title": "18306) 上的特征周期和相应的场地类别，按表5. 2. 3 取值。",
+        "level": 1,
+        "summary": "18306) 上的特征周期和相应的场地类别，按表5. 2. 3 取值。",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5. 2.3",
+        "level": 1,
+        "summary": "5. 2.3",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 35",
+        "level": 1,
+        "summary": "0. 35",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 25",
+        "level": 1,
+        "summary": "0. 25",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 35",
+        "level": 1,
+        "summary": "0. 35",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.45",
+        "level": 1,
+        "summary": "0.45",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 65",
+        "level": 1,
+        "summary": "0. 65",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 40",
+        "level": 1,
+        "summary": "0. 40",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 30",
+        "level": 1,
+        "summary": "0. 30",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 40",
+        "level": 1,
+        "summary": "0. 40",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 55",
+        "level": 1,
+        "summary": "0. 55",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.75",
+        "level": 1,
+        "summary": "0.75",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 45",
+        "level": 1,
+        "summary": "0. 45",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 35",
+        "level": 1,
+        "summary": "0. 35",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 45",
+        "level": 1,
+        "summary": "0. 45",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 65",
+        "level": 1,
+        "summary": "0. 65",
+        "page_start": 25,
+        "page_end": 24,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 90",
+        "level": 1,
+        "summary": "0. 90",
+        "page_start": 25,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 26,
+        "page_end": 25,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.5",
+        "level": 1,
+        "summary": "0.5",
+        "page_start": 26,
+        "page_end": 26,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.5.2",
+        "level": 1,
+        "summary": "5.5.2",
+        "page_start": 27,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6.7",
+        "level": 1,
+        "summary": "5.6.7",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6.8",
+        "level": 1,
+        "summary": "5.6.8",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6.9",
+        "level": 1,
+        "summary": "5.6.9",
+        "page_start": 28,
+        "page_end": 27,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.6.10",
+        "level": 1,
+        "summary": "5.6.10",
+        "page_start": 28,
+        "page_end": 29,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20g 的地区。",
+        "level": 1,
+        "summary": "20g 的地区。",
+        "page_start": 30,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0焉（0?'，",
+        "level": 1,
+        "summary": "0焉（0?'，",
+        "page_start": 31,
+        "page_end": 30,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20g",
+        "level": 1,
+        "summary": "20g",
+        "page_start": 31,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "20容",
+        "level": 1,
+        "summary": "20容",
+        "page_start": 32,
+        "page_end": 31,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5 章；! |",
+        "level": 1,
+        "summary": "5 章；! |",
+        "page_start": 32,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.1.3",
+        "level": 1,
+        "summary": "7.1.3",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2",
+        "level": 1,
+        "summary": "7.2",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7. 2.1",
+        "level": 1,
+        "summary": "7. 2.1",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.40发",
+        "level": 1,
+        "summary": "0.40发",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7. 2. 2",
+        "level": 1,
+        "summary": "7. 2. 2",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2.3",
+        "level": 1,
+        "summary": "7.2.3",
+        "page_start": 33,
+        "page_end": 32,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2.3-2) 计算：",
+        "level": 1,
+        "summary": "2.3-2) 计算：",
+        "page_start": 33,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 3-2) 计算取值",
+        "level": 1,
+        "summary": "2. 3-2) 计算取值",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3 H",
+        "level": 1,
+        "summary": "3 H",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2 H",
+        "level": 1,
+        "summary": "2 H",
+        "page_start": 34,
+        "page_end": 33,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 6) 的规定。基础底面的合力偏心",
+        "level": 1,
+        "summary": "2. 6) 的规定。基础底面的合力偏心",
+        "page_start": 34,
+        "page_end": 34,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1震动I",
+        "level": 1,
+        "summary": "1震动I",
+        "page_start": 35,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2.2",
+        "level": 1,
+        "summary": "8.2.2",
+        "page_start": 36,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2",
+        "level": 1,
+        "summary": "8.2",
+        "page_start": 36,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8. 2.1",
+        "level": 1,
+        "summary": "8. 2.1",
+        "page_start": 36,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2. 1",
+        "level": 1,
+        "summary": "8.2. 1",
+        "page_start": 36,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1范围",
+        "level": 1,
+        "summary": "1范围",
+        "page_start": 36,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 10? (0. 15ÿ) 0.20g (0.30g)",
+        "level": 1,
+        "summary": "0. 10? (0. 15ÿ) 0.20g (0.30g)",
+        "page_start": 36,
+        "page_end": 35,
+        "children": []
+      },
+      {
+        "id": "40",
+        "structure": "40",
+        "title": "40客",
+        "level": 1,
+        "summary": "40客",
+        "page_start": 36,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.2.6",
+        "level": 1,
+        "summary": "8.2.6",
+        "page_start": 37,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 6-3) 取值",
+        "level": 1,
+        "summary": "2. 6-3) 取值",
+        "page_start": 37,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0",
+        "level": 1,
+        "summary": "1.0",
+        "page_start": 37,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "0.6",
+        "structure": "0.6",
+        "title": "0.6 (h, -20)",
+        "level": 2,
+        "summary": "0.6 (h, -20)",
+        "page_start": 37,
+        "page_end": 36,
+        "children": []
+      },
+      {
+        "id": "1.0",
+        "structure": "1.0",
+        "title": "1.0 + H -20",
+        "level": 2,
+        "summary": "1.0 + H -20",
+        "page_start": 37,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "2. 6-4) 确定，’也可采用",
+        "level": 1,
+        "summary": "2. 6-4) 确定，’也可采用",
+        "page_start": 37,
+        "page_end": 37,
+        "children": [
+          "0.6",
+          "1.0"
+        ]
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.20ÿ(0.30g)",
+        "level": 1,
+        "summary": "0.20ÿ(0.30g)",
+        "page_start": 38,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.40g",
+        "level": 1,
+        "summary": "0.40g",
+        "page_start": 38,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.40g",
+        "level": 1,
+        "summary": "0.40g",
+        "page_start": 38,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.4%",
+        "level": 1,
+        "summary": "0.4%",
+        "page_start": 38,
+        "page_end": 37,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20g 地区的高速公路和一级、",
+        "level": 1,
+        "summary": "20g 地区的高速公路和一级、",
+        "page_start": 38,
+        "page_end": 38,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.1。",
+        "level": 1,
+        "summary": "1.1。",
+        "page_start": 39,
+        "page_end": 40,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9.0.4",
+        "level": 1,
+        "summary": "9.0.4",
+        "page_start": 41,
+        "page_end": 43,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1现行有关标?",
+        "level": 1,
+        "summary": "1现行有关标?",
+        "page_start": 44,
+        "page_end": 47,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1. 0. 2",
+        "level": 1,
+        "summary": "1. 0. 2",
+        "page_start": 48,
+        "page_end": 47,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0.3",
+        "level": 1,
+        "summary": "1.0.3",
+        "page_start": 48,
+        "page_end": 47,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.0.5",
+        "level": 1,
+        "summary": "1.0.5",
+        "page_start": 48,
+        "page_end": 49,
+        "children": []
+      },
+      {
+        "id": "00",
+        "structure": "00",
+        "title": "004—89) 中桥梁抗震设防性能目标要求的延续性和一致性。实",
+        "level": 1,
+        "summary": "004—89) 中桥梁抗震设防性能目标要求的延续性和一致性。实",
+        "page_start": 50,
+        "page_end": 49,
+        "children": []
+      },
+      {
+        "id": "20",
+        "structure": "20",
+        "title": "2001) 所给出的设防水准，即该地区未来50 年内在平坦稳定的一般（中硬",
+        "level": 1,
+        "summary": "2001) 所给出的设防水准，即该地区未来50 年内在平坦稳定的一般（中硬",
+        "page_start": 50,
+        "page_end": 50,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3. 2.1",
+        "level": 1,
+        "summary": "3. 2.1",
+        "page_start": 51,
+        "page_end": 50,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.2.2~3.2.5",
+        "level": 1,
+        "summary": "3.2.2~3.2.5",
+        "page_start": 51,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "10%超越概习",
+        "level": 1,
+        "summary": "10%超越概习",
+        "page_start": 52,
+        "page_end": 51,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 3ÿg 的;",
+        "level": 1,
+        "summary": "0. 3ÿg 的;",
+        "page_start": 52,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.3",
+        "level": 1,
+        "summary": "3.3",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.3.2",
+        "level": 1,
+        "summary": "3.3.2",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "18",
+        "structure": "18",
+        "title": "18306—2001) 除给出《中国地震动峰值加",
+        "level": 1,
+        "summary": "18306—2001) 除给出《中国地震动峰值加",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.35$ 和1.75尽。因此，近年来各国研究者对竖向地震反应日益重视。部分国家对竖向",
+        "level": 1,
+        "summary": "1.35$ 和1.75尽。因此，近年来各国研究者对竖向地震反应日益重视。部分国家对竖向",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "0.65",
+        "structure": "0.65",
+        "title": "0.65 Ah",
+        "level": 2,
+        "summary": "0.65 Ah",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0. 5-4,,",
+        "level": 1,
+        "summary": "0. 5-4,,",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.5/1,",
+        "level": 1,
+        "summary": "0.5/1,",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "11",
+        "structure": "11",
+        "title": "111—87)",
+        "level": 1,
+        "summary": "111—87)",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.5/U",
+        "level": 1,
+        "summary": "0.5/U",
+        "page_start": 53,
+        "page_end": 52,
+        "children": []
+      },
+      {
+        "id": "0.5",
+        "structure": "0.5",
+        "title": "0.5 ~0.65\\",
+        "level": 2,
+        "summary": "0.5 ~0.65\\",
+        "page_start": 53,
+        "page_end": 74,
+        "children": [
+          "4.3.2",
+          "4.2.2"
+        ]
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "46",
+        "level": 1,
+        "summary": "46",
+        "page_start": 53,
+        "page_end": 53,
+        "children": [
+          "0.65",
+          "0.5"
+        ]
+      },
+      {
+        "id": "18",
+        "structure": "18",
+        "title": "18306—2001) 规定的是某一地区重现期为",
+        "level": 1,
+        "summary": "18306—2001) 规定的是某一地区重现期为",
+        "page_start": 54,
+        "page_end": 53,
+        "children": []
+      },
+      {
+        "id": "47",
+        "structure": "47",
+        "title": "475 年的地震动峰值加速度设计值，它反映了一个地区内各处地面受到地震影响的程度",
+        "level": 1,
+        "summary": "475 年的地震动峰值加速度设计值，它反映了一个地区内各处地面受到地震影响的程度",
+        "page_start": 54,
+        "page_end": 54,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3. 6.3",
+        "level": 1,
+        "summary": "3. 6.3",
+        "page_start": 55,
+        "page_end": 54,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.6.4-3.6.5%Ml",
+        "level": 1,
+        "summary": "3.6.4-3.6.5%Ml",
+        "page_start": 55,
+        "page_end": 54,
+        "children": []
+      },
+      {
+        "id": "34",
+        "structure": "34",
+        "title": "34 处，其中唐家山堰塞湖是体量最大的一处，滑坡体坝高82 ~ 124mÿ因此，在工程地",
+        "level": 1,
+        "summary": "34 处，其中唐家山堰塞湖是体量最大的一处，滑坡体坝高82 ~ 124mÿ因此，在工程地",
+        "page_start": 55,
+        "page_end": 54,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "48",
+        "level": 1,
+        "summary": "48",
+        "page_start": 55,
+        "page_end": 55,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3.6.11",
+        "level": 1,
+        "summary": "3.6.11",
+        "page_start": 56,
+        "page_end": 55,
+        "children": []
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "3丨起的地",
+        "level": 1,
+        "summary": "3丨起的地",
+        "page_start": 56,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3",
+        "level": 1,
+        "summary": "4.3",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "4.3.2",
+        "structure": "4.3.2",
+        "title": "4.3.2 -4.3.3",
+        "level": 3,
+        "summary": "4.3.2 -4.3.3",
+        "page_start": 57,
+        "page_end": 63,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "50021—2009) 规定，地震液化的判别应",
+        "level": 1,
+        "summary": "50021—2009) 规定，地震液化的判别应",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "50021—2009) 规定，土按颗粒级配分为：碎石土、砂",
+        "level": 1,
+        "summary": "50021—2009) 规定，土按颗粒级配分为：碎石土、砂",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "00",
+        "structure": "00",
+        "title": "004—89)。",
+        "level": 1,
+        "summary": "004—89)。",
+        "page_start": 57,
+        "page_end": 56,
+        "children": []
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.3.4",
+        "level": 1,
+        "summary": "4.3.4",
+        "page_start": 57,
+        "page_end": 57,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "00mÿ",
+        "level": 1,
+        "summary": "00mÿ",
+        "page_start": 58,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2",
+        "level": 1,
+        "summary": "5.2",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.2.4",
+        "level": 1,
+        "summary": "5.2.4",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "50",
+        "structure": "50",
+        "title": "50011—2|Dl)",
+        "level": 1,
+        "summary": "50011—2|Dl)",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3",
+        "level": 1,
+        "summary": "5.3",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.3.2",
+        "level": 1,
+        "summary": "5.3.2",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4",
+        "level": 1,
+        "summary": "5.4",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4.2",
+        "level": 1,
+        "summary": "5.4.2",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.43",
+        "level": 1,
+        "summary": "5.43",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "19",
+        "structure": "19",
+        "title": "1971 年美国圣弗尔南多",
+        "level": 1,
+        "summary": "1971 年美国圣弗尔南多",
+        "page_start": 59,
+        "page_end": 58,
+        "children": []
+      },
+      {
+        "id": "19",
+        "structure": "19",
+        "title": "1995 年日本神户",
+        "level": 1,
+        "summary": "1995 年日本神户",
+        "page_start": 59,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1点及基础按_",
+        "level": 1,
+        "summary": "1点及基础按_",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "5.4.4",
+        "level": 1,
+        "summary": "5.4.4",
+        "page_start": 60,
+        "page_end": 59,
+        "children": []
+      },
+      {
+        "id": "5",
+        "structure": "5",
+        "title": "53",
+        "level": 1,
+        "summary": "53",
+        "page_start": 60,
+        "page_end": 62,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.1.2",
+        "level": 1,
+        "summary": "6.1.2",
+        "page_start": 63,
+        "page_end": 62,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1墙",
+        "level": 1,
+        "summary": "1墙",
+        "page_start": 63,
+        "page_end": 62,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1工期亦】#展线短，线路",
+        "level": 1,
+        "summary": "1工期亦】#展线短，线路",
+        "page_start": 63,
+        "page_end": 62,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0皮高度大，运营",
+        "level": 1,
+        "summary": "0皮高度大，运营",
+        "page_start": 63,
+        "page_end": 63,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1前对隧道围岩",
+        "level": 1,
+        "summary": "1前对隧道围岩",
+        "page_start": 64,
+        "page_end": 64,
+        "children": []
+      },
+      {
+        "id": "4.2.2",
+        "structure": "4.2.2",
+        "title": "4.2.2 内的系数是根",
+        "level": 3,
+        "summary": "4.2.2 内的系数是根",
+        "page_start": 64,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.5",
+        "level": 1,
+        "summary": "6.3.5",
+        "page_start": 65,
+        "page_end": 64,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.6",
+        "level": 1,
+        "summary": "6.3.6",
+        "page_start": 65,
+        "page_end": 64,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.7",
+        "level": 1,
+        "summary": "6.3.7",
+        "page_start": 65,
+        "page_end": 64,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "6.3.8",
+        "level": 1,
+        "summary": "6.3.8",
+        "page_start": 65,
+        "page_end": 64,
+        "children": []
+      },
+      {
+        "id": "36",
+        "structure": "36",
+        "title": "3603A) 为：一般而言，场地的避让距离应由负责场地勘察的岩土工程师与主管建筑和",
+        "level": 1,
+        "summary": "3603A) 为：一般而言，场地的避让距离应由负责场地勘察的岩土工程师与主管建筑和",
+        "page_start": 65,
+        "page_end": 66,
+        "children": []
+      },
+      {
+        "id": "2",
+        "structure": "2",
+        "title": "20g 的地",
+        "level": 1,
+        "summary": "20g 的地",
+        "page_start": 67,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1.也",
+        "level": 1,
+        "summary": "1.也",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "38",
+        "structure": "38",
+        "title": "389",
+        "level": 1,
+        "summary": "389",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "9、12、15|20、25m) 挡",
+        "level": 1,
+        "summary": "9、12、15|20、25m) 挡",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "18",
+        "structure": "18",
+        "title": "18 条地震波",
+        "level": 1,
+        "summary": "18 条地震波",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8、9%) 愉、",
+        "level": 1,
+        "summary": "8、9%) 愉、",
+        "page_start": 68,
+        "page_end": 67,
+        "children": []
+      },
+      {
+        "id": "9",
+        "structure": "9",
+        "title": "90%不超过的安全保障D",
+        "level": 1,
+        "summary": "90%不超过的安全保障D",
+        "page_start": 68,
+        "page_end": 68,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2.4",
+        "level": 1,
+        "summary": "7.2.4",
+        "page_start": 69,
+        "page_end": 68,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.2.5",
+        "level": 1,
+        "summary": "7.2.5",
+        "page_start": 69,
+        "page_end": 70,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1的内摩擦h ”一",
+        "level": 1,
+        "summary": "1的内摩擦h ”一",
+        "page_start": 71,
+        "page_end": 72,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3",
+        "level": 1,
+        "summary": "7.3",
+        "page_start": 73,
+        "page_end": 72,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.1-7.3.2",
+        "level": 1,
+        "summary": "7.3.1-7.3.2",
+        "page_start": 73,
+        "page_end": 72,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.3",
+        "level": 1,
+        "summary": "7.3.3",
+        "page_start": 73,
+        "page_end": 72,
+        "children": []
+      },
+      {
+        "id": "7",
+        "structure": "7",
+        "title": "7.3.4",
+        "level": 1,
+        "summary": "7.3.4",
+        "page_start": 73,
+        "page_end": 74,
+        "children": []
+      },
+      {
+        "id": "1.6",
+        "structure": "1.6",
+        "title": "1.6 时，",
+        "level": 2,
+        "summary": "1.6 时，",
+        "page_start": 75,
+        "page_end": 79,
+        "children": [
+          "8.3.1"
+        ]
+      },
+      {
+        "id": "4",
+        "structure": "4",
+        "title": "4.5/f 法",
+        "level": 1,
+        "summary": "4.5/f 法",
+        "page_start": 75,
+        "page_end": 74,
+        "children": []
+      },
+      {
+        "id": "6",
+        "structure": "6",
+        "title": "68",
+        "level": 1,
+        "summary": "68",
+        "page_start": 75,
+        "page_end": 75,
+        "children": [
+          "1.6"
+        ]
+      },
+      {
+        "id": "3",
+        "structure": "3",
+        "title": "36°法",
+        "level": 1,
+        "summary": "36°法",
+        "page_start": 76,
+        "page_end": 75,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3",
+        "level": 1,
+        "summary": "8.3",
+        "page_start": 76,
+        "page_end": 77,
+        "children": []
+      },
+      {
+        "id": "8.3.1",
+        "structure": "8.3.1",
+        "title": "8.3.1 ~8. 3.2",
+        "level": 3,
+        "summary": "8.3.1 ~8. 3.2",
+        "page_start": 76,
+        "page_end": 79,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3.7",
+        "level": 1,
+        "summary": "8.3.7",
+        "page_start": 78,
+        "page_end": 78,
+        "children": []
+      },
+      {
+        "id": "0",
+        "structure": "0",
+        "title": "0.20g 的",
+        "level": 1,
+        "summary": "0.20g 的",
+        "page_start": 79,
+        "page_end": 78,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1 10m",
+        "level": 1,
+        "summary": "1 10m",
+        "page_start": 79,
+        "page_end": 78,
+        "children": []
+      },
+      {
+        "id": "1",
+        "structure": "1",
+        "title": "1公路路基4十规范",
+        "level": 1,
+        "summary": "1公路路基4十规范",
+        "page_start": 79,
+        "page_end": 78,
+        "children": []
+      },
+      {
+        "id": "8",
+        "structure": "8",
+        "title": "8.3.10",
+        "level": 1,
+        "summary": "8.3.10",
+        "page_start": 79,
+        "page_end": 79,
+        "children": []
+      }
+    ],
+    "stats": {
+      "page_count": 79,
+      "node_count": 272,
+      "depth": 3
+    }
+  }
+}
