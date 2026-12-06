@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "degraded_count": 13,
+    "degraded_count_note": "工单 W5 实测 old-schema professional_report 13 条（方案 4.6 写 12 条，以实测 13 为准）。2026-09-28 复核 17_运行数据/tasks/ 现状漂移为 31 条 old-schema（12 条存量 + 19 条测试残留），真库迁移以脚本运行报告的 degraded_marked 为准；测试基准按 13 条构造（12_tests/professional/test_migration.py）。",
+    "submitter_id_distribution": {
+      "tester": 104,
+      "ux": 32,
+      "test_user": 13,
+      "note": "工单 W5 实测 149 份存量任务的 submitter_id 分布（104+32+13=149）"
+    },
+    "uid_note": "现网 11_runtime/users.db 实测仅有 admin(id=1)/testadmin(id=134)/uC1(id=135) 三名用户，不存在 tester/ux/test_user（SELECT id,username FROM users 实测输出），无可采信 uid；按决策 #14「映射失败一律 owner_uid=0、project_id=NULL（未归属/系统归档，仅全局 admin 可读）」一律映射 0。不猜归属：取得权威 submitter_id→uid 对照后直接改填本表数值即可生效（脚本仍校验 uid 必须存在于 users，不存在即归 0）。",
+    "attribution_rule": "归属解析顺序（migrate_v2_tasks._resolve_owner_project）：1) task JSON 自带 owner_uid/project_id（已记录事实，owner_uid 须为 0 或存在于 users）原样采信；2) 否则本表映射（uid 须存在）；3) 否则 owner_uid=0、project_id=NULL。禁止猜值。",
+    "review_17": "工单 W5 评审 #17：mapping body 改为空对象 {}，_load_mapping 显式拒绝 uid==0（决策 #14 失败兜底专用值不能映射进合法映射的 subkey）。原 tester/ux/test_user 三个 key 已被评审结论否定作为「合法映射」——现网无对应 uid，留空等价于「全部归未归属/失败兜底」，语义未变且消歧。"
+  }
+}
