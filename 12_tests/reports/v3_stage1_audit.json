@@ -1,0 +1,494 @@
+{
+  "schema_version": "v3.stage1.audit.1",
+  "generated_at_utc": "2026-12-06T02:19:35.081483+00:00",
+  "entry_resolution": {
+    "active_backend_entry": "13_backend/app.py",
+    "app_v2_imports_app_v1": false,
+    "freeze_backend_app_v1": false,
+    "freeze_frontend_v1_app_js": false,
+    "run_server_ast": {
+      "path": "13_backend/run_server.py",
+      "exists": true,
+      "imports": [
+        "importlib:util",
+        "os",
+        "pathlib:Path",
+        "sys",
+        "uvicorn"
+      ],
+      "uvicorn_run_targets": [],
+      "mentions_app_v2": false,
+      "mentions_app_v1": true
+    },
+    "app_v1_imports_count": 30,
+    "app_v2_imports_count": 18,
+    "index_html": {
+      "path": "14_miniapp/static/index.html",
+      "exists": true,
+      "stylesheets": [
+        "/static/assets/leaflet/leaflet.css?v=1",
+        "/static/styles.css?v=45"
+      ],
+      "scripts": [
+        "/static/app.js?v=31",
+        "/static/assets/leaflet/leaflet.js?v=1",
+        "/static/levels.js?v=1",
+        "/static/wgs84.js?v=1",
+        "/static/v2_map.js?v=29",
+        "/static/v2_capture.js?v=4",
+        "/static/v2_result.js?v=8",
+        "/static/v2_edit.js?v=3",
+        "/static/v2_export.js?v=14",
+        "/static/v2_ui.js?v=8",
+        "/static/v2_members.js?v=4",
+        "/static/v2_invite.js?v=5",
+        "/static/auth_ui.js?v=26"
+      ],
+      "manifests": [
+        "/static/manifest.json"
+      ],
+      "loads_v1_app_js": true,
+      "v2_scripts_count": 8
+    }
+  },
+  "monoliths": [
+    {
+      "path": "07_kb_index/bm25_index.json",
+      "exists": true,
+      "size_bytes": 40399869,
+      "size_kb": 39453.0,
+      "lines": 1,
+      "sha256": "82abf7e24612db9b2a0c368fa2698446219b091b97acedb312290e1ab6adbf5f"
+    },
+    {
+      "path": "14_miniapp/static/styles.css",
+      "exists": true,
+      "size_bytes": 85266,
+      "size_kb": 83.27,
+      "lines": 1517,
+      "sha256": "dee39e68c7af23addf74fcc14b0633a461c95cd20f47418724b36530cc1477b8"
+    },
+    {
+      "path": "14_miniapp/static/app.js",
+      "exists": true,
+      "size_bytes": 58881,
+      "size_kb": 57.5,
+      "lines": 1010,
+      "sha256": "af8706dd3934a9553c0c6d895e4727e46c40d054887485b944d79908e98e4635"
+    },
+    {
+      "path": "14_miniapp/static/v2_map.js",
+      "exists": true,
+      "size_bytes": 72860,
+      "size_kb": 71.15,
+      "lines": 1243,
+      "sha256": "1e66475c2f4e26d81a4fb078e86ffd38e42d447744502f5779443ef5df9970dd"
+    },
+    {
+      "path": "14_miniapp/static/v2_export.js",
+      "exists": true,
+      "size_bytes": 54552,
+      "size_kb": 53.27,
+      "lines": 994,
+      "sha256": "f38ee0c8353eab2aec8f3aeb43242e32f1af2d7374239f24b3cfeff000afc779"
+    },
+    {
+      "path": "14_miniapp/static/v2_capture.js",
+      "exists": true,
+      "size_bytes": 22403,
+      "size_kb": 21.88,
+      "lines": 420,
+      "sha256": "9d03fc7b249206c8223fa44102bc320fa4abce5721832cace0db92d25bcc43a2"
+    },
+    {
+      "path": "14_miniapp/static/v2_result.js",
+      "exists": true,
+      "size_bytes": 18694,
+      "size_kb": 18.26,
+      "lines": 346,
+      "sha256": "ed87230e3fd1d9bfbd432c5637f40aa12d20ce45ae3518a41a2fb862b7d9ff4f"
+    },
+    {
+      "path": "14_miniapp/static/v2_edit.js",
+      "exists": true,
+      "size_bytes": 10486,
+      "size_kb": 10.24,
+      "lines": 179,
+      "sha256": "e27916e1ac856cb48f095216a392fd074d6d18dadda2aef855359496b8c231da"
+    },
+    {
+      "path": "13_backend/run_server.py",
+      "exists": true,
+      "size_bytes": 3734,
+      "size_kb": 3.65,
+      "lines": 110,
+      "sha256": "873fab432e490046f418f641ba893152761f1c20e86f5ee9b5a9500c22adb20b"
+    },
+    {
+      "path": "13_backend/app.py",
+      "exists": true,
+      "size_bytes": 120702,
+      "size_kb": 117.87,
+      "lines": 2679,
+      "sha256": "0617c69f944ad7188b543f8e6562e8f91b9458fa1ed310155b293b61bea17093"
+    },
+    {
+      "path": "13_backend/app_v2.py",
+      "exists": true,
+      "size_bytes": 106858,
+      "size_kb": 104.35,
+      "lines": 2032,
+      "sha256": "5d634292aabba34675768f139826520698362698eb897b42d82f7dd4313d99c4"
+    },
+    {
+      "path": "13_backend/project_auth.py",
+      "exists": true,
+      "size_bytes": 148932,
+      "size_kb": 145.44,
+      "lines": 2746,
+      "sha256": "c5e4a795e46e79c8000424e57ec136e8b36584669a3b2873078c1468fa6402fd"
+    },
+    {
+      "path": "13_backend/record_routes.py",
+      "exists": true,
+      "size_bytes": 110162,
+      "size_kb": 107.58,
+      "lines": 2002,
+      "sha256": "a8f6278048368d16e9c769796ebea28af2028569457c1e1bd9a186c1782fa50c"
+    },
+    {
+      "path": "13_backend/auth_module.py",
+      "exists": true,
+      "size_bytes": 67447,
+      "size_kb": 65.87,
+      "lines": 1440,
+      "sha256": "f475502de49e4cc09b70753ef0308aaabdc9883ef1ad9d5d6a12febd875b9fd2"
+    },
+    {
+      "path": "13_backend/analyze_pipeline.py",
+      "exists": true,
+      "size_bytes": 13550,
+      "size_kb": 13.23,
+      "lines": 282,
+      "sha256": "2e882b6f4e49aac37384d53be5bf5227635b49d8d8d72487abff9d7e68f0f0bb"
+    },
+    {
+      "path": "03_core/prompt_builder.py",
+      "exists": true,
+      "size_bytes": 44190,
+      "size_kb": 43.15,
+      "lines": 540,
+      "sha256": "3ddb4ade4a61846b25edb5185b84f579d75daa022a4fa8ec1982e0e37be4227d"
+    },
+    {
+      "path": "03_core/cost_engine.py",
+      "exists": true,
+      "size_bytes": 29621,
+      "size_kb": 28.93,
+      "lines": 652,
+      "sha256": "34587a18e2a1b7312197ec6ce562c03aeb37274cc4ffc50d374452d292f85669"
+    },
+    {
+      "path": "03_core/safety.py",
+      "exists": true,
+      "size_bytes": 24937,
+      "size_kb": 24.35,
+      "lines": 513,
+      "sha256": "d58e680b575d3aadd4113c07162c01a42a1827af6332377cf54b532ac4f5fcad"
+    }
+  ],
+  "background_images": {
+    "count": 5,
+    "total_kb": 1149.8,
+    "files": [
+      {
+        "path": "14_miniapp/static/assets/bg-1.jpg",
+        "size_kb": 234.56
+      },
+      {
+        "path": "14_miniapp/static/assets/bg-2.jpg",
+        "size_kb": 223.82
+      },
+      {
+        "path": "14_miniapp/static/assets/bg-4.jpg",
+        "size_kb": 227.09
+      },
+      {
+        "path": "14_miniapp/static/assets/bg-5.jpg",
+        "size_kb": 227.31
+      },
+      {
+        "path": "14_miniapp/static/assets/bg-6.jpg",
+        "size_kb": 237.02
+      }
+    ]
+  },
+  "kb_docs_audit": {
+    "threshold_kb": 15.0,
+    "total_md_files": 60,
+    "truncated_count": 38,
+    "healthy_count": 22,
+    "truncated_files": [
+      {
+        "file": "JTG 2232-2019 公路隧道抗震设计规范.md",
+        "size_kb": 5.81
+      },
+      {
+        "file": "JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.md",
+        "size_kb": 6.01
+      },
+      {
+        "file": "JTG B01-2014 公路工程技术标准.md",
+        "size_kb": 2.46
+      },
+      {
+        "file": "JTG B04-2010 公路环境保护设计规范.md",
+        "size_kb": 1.57
+      },
+      {
+        "file": "JTG B05-2015 公路项目安全性评价规范.md",
+        "size_kb": 1.67
+      },
+      {
+        "file": "JTG C10-2007 公路勘测规范.md",
+        "size_kb": 2.15
+      },
+      {
+        "file": "JTG C20-2011 公路工程地质勘察规范.md",
+        "size_kb": 4.19
+      },
+      {
+        "file": "JTG D30-2015 公路路基设计规范.md",
+        "size_kb": 4.69
+      },
+      {
+        "file": "JTG D40-2011 公路水泥混凝土路面设计规范.md",
+        "size_kb": 2.45
+      },
+      {
+        "file": "JTG D50-2017 公路沥青路面设计规范.md",
+        "size_kb": 2.22
+      },
+      {
+        "file": "JTG D60-2015 公路桥涵设计通用规范.md",
+        "size_kb": 1.61
+      },
+      {
+        "file": "JTG D63-2019 公路桥涵地基与基础设计规范.md",
+        "size_kb": 4.42
+      },
+      {
+        "file": "JTG D64-2015 公路钢结构桥梁设计规范.md",
+        "size_kb": 3.55
+      },
+      {
+        "file": "JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.md",
+        "size_kb": 2.01
+      },
+      {
+        "file": "JTG D82-2009 公路交通标志和标线设置规范.md",
+        "size_kb": 5.18
+      },
+      {
+        "file": "JTG E40-2007 公路土工试验规程.md",
+        "size_kb": 3.05
+      },
+      {
+        "file": "JTG E60-2019 公路路基路面现场测试规程.md",
+        "size_kb": 4.34
+      },
+      {
+        "file": "JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.md",
+        "size_kb": 5.39
+      },
+      {
+        "file": "JTG F90-2015 公路工程施工安全技术规范.md",
+        "size_kb": 2.66
+      },
+      {
+        "file": "JTG T 5431-2025 公路桥梁加固设计规范.md",
+        "size_kb": 4.11
+      },
+      {
+        "file": "JTG T 5531-2025 公路桥梁加固施工技术规范.md",
+        "size_kb": 2.41
+      },
+      {
+        "file": "JTG T D65-01-2007 公路斜拉桥设计细则.md",
+        "size_kb": 2.22
+      },
+      {
+        "file": "JTG T F20-2015 公路路面基层施工技术细则.md",
+        "size_kb": 1.87
+      },
+      {
+        "file": "JTG T F30-2014 公路水泥混凝土路面施工技术细则.md",
+        "size_kb": 3.24
+      },
+      {
+        "file": "JTG3820-2018公路工程建设项目投资估算编制办法.md",
+        "size_kb": 2.48
+      },
+      {
+        "file": "JTG3830-2018公路工程建设项目概算预算编制办法.md",
+        "size_kb": 2.65
+      },
+      {
+        "file": "JTG_T 3332-2026 公路土工合成材料应用技术规范.md",
+        "size_kb": 2.34
+      },
+      {
+        "file": "JTG_T 3660-2020 公路隧道施工技术规范.md",
+        "size_kb": 5.15
+      },
+      {
+        "file": "JTG_T D21-2014 公路立体交叉设计细则.md",
+        "size_kb": 2.77
+      },
+      {
+        "file": "JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.md",
+        "size_kb": 2.1
+      },
+      {
+        "file": "JTG_T D33-2012 公路排水设计规范.md",
+        "size_kb": 1.49
+      },
+      {
+        "file": "JTG_T H21-2011 公路桥梁技术状况评定标准.md",
+        "size_kb": 2.68
+      },
+      {
+        "file": "JTGT 3365-02-2020 公路涵洞设计规范 .md",
+        "size_kb": 2.53
+      },
+      {
+        "file": "JTGT 3832—2018公路工程预算定额（下）.md",
+        "size_kb": 12.97
+      },
+      {
+        "file": "JTGT3821-2018公路工程估算指标.md",
+        "size_kb": 10.13
+      },
+      {
+        "file": "JTGT3831-2018公路工程概算定额（上）.md",
+        "size_kb": 9.11
+      },
+      {
+        "file": "JTGT3831-2018公路工程概算定额（下）.md",
+        "size_kb": 13.21
+      },
+      {
+        "file": "《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.md",
+        "size_kb": 1.8
+      }
+    ],
+    "largest_10_files": [
+      {
+        "file": "JTG T 3650-2020 公路桥涵施工技术规范.md",
+        "size_kb": 949.61
+      },
+      {
+        "file": "GB 50017-2017 钢结构设计标准.md",
+        "size_kb": 815.73
+      },
+      {
+        "file": "GB 50010-2010 混凝土结构设计规范.md",
+        "size_kb": 709.4
+      },
+      {
+        "file": "JTG 3362-2018 公路钢筋混凝土及预应力混凝土桥涵设计规范.md",
+        "size_kb": 582.48
+      },
+      {
+        "file": "JTG-T-D70-2010 《公路隧道设计细则》.md",
+        "size_kb": 572.76
+      },
+      {
+        "file": "JTG D20-2017 公路路线设计规范.md",
+        "size_kb": 530.98
+      },
+      {
+        "file": "JTG 3363-2019 公路桥涵地基与基础设计规范.md",
+        "size_kb": 386.42
+      },
+      {
+        "file": "JTG F40-2004 公路沥青路面施工技术规范.md",
+        "size_kb": 344.18
+      },
+      {
+        "file": "GB 50550-2010 建筑结构加固工程施工质量验收规范.md",
+        "size_kb": 328.59
+      },
+      {
+        "file": "JTG_T 3610-2019 公路路基施工技术规范.md",
+        "size_kb": 315.29
+      }
+    ]
+  },
+  "test_coupling": {
+    "refs_backend_app_v1": {
+      "count": 3,
+      "files": [
+        "12_tests/portability/test_release_package.py",
+        "12_tests/professional/test_w3_deploy_scripts_contract.py",
+        "12_tests/unit/test_w2_deploy_release_packaging.py"
+      ]
+    },
+    "refs_backend_app_v2": {
+      "count": 25,
+      "files": [
+        "12_tests/conftest.py",
+        "12_tests/e2e/test_image_refs.py",
+        "12_tests/e2e/test_record_edit.py",
+        "12_tests/e2e/test_records_batch_delete.py",
+        "12_tests/e2e/test_records_docx_content.py",
+        "12_tests/e2e/test_status_lock.py",
+        "12_tests/e2e/test_w2_acceptance.py",
+        "12_tests/e2e/test_w2_boundaries.py",
+        "12_tests/e2e/test_w2_record_boundaries.py",
+        "12_tests/e2e/test_w3_boundaries.py",
+        "12_tests/e2e/test_w5_image_ref_boundaries.py",
+        "12_tests/frontend/test_batch_wiring_xlsx_invite_photos.py",
+        "12_tests/frontend/test_g3_result_photos_static.py",
+        "12_tests/frontend/test_w3_capture_result_edit_structure.py",
+        "12_tests/frontend/test_web_capture_result_edit.py",
+        "12_tests/frontend/test_web_v2_map_points.py",
+        "12_tests/professional/test_auth_coverage.py",
+        "12_tests/professional/test_minipapp_points_ui.py",
+        "12_tests/professional/test_polish_v2_boundaries.py",
+        "12_tests/professional/test_w1_auth_gate_contract.py",
+        "12_tests/professional/test_w5_migration_boundaries.py",
+        "12_tests/unit/test_sqlite_wal_concurrency.py",
+        "12_tests/unit/test_w1_static_gates.py",
+        "12_tests/unit/test_w2_location_conclusion_doc.py",
+        "12_tests/usability/test_usability_kpis.py"
+      ]
+    },
+    "refs_frontend_v1_app_js": {
+      "count": 4,
+      "files": [
+        "12_tests/frontend/test_w1_shell_structure.py",
+        "12_tests/frontend/test_w3_capture_result_edit_structure.py",
+        "12_tests/frontend/test_w3_capture_structure.py",
+        "12_tests/professional/test_tiny_image_guard.py"
+      ]
+    },
+    "refs_minipapp_dir": {
+      "count": 7,
+      "files": [
+        "12_tests/e2e/test_record_edit.py",
+        "12_tests/frontend/test_w5_members_invite_static_structure.py",
+        "12_tests/professional/test_minipapp_boundaries.py",
+        "12_tests/professional/test_minipapp_points_ui.py",
+        "12_tests/professional/test_minipapp_structure.py",
+        "12_tests/professional/test_minipapp_w5_ui_boundaries.py",
+        "12_tests/professional/test_minipapp_w6_pages.py"
+      ]
+    }
+  },
+  "frontend_directories": {
+    "14_miniapp": true,
+    "miniapp_webview": true,
+    "minipapp": true
+  }
+}

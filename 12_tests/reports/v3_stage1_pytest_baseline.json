@@ -1,0 +1,126 @@
+{
+  "schema_version": "v3.stage1.pytest.1",
+  "generated_at_utc": "2026-12-06T02:57:18.701048+00:00",
+  "python_executable": "C:\\Program Files\\Python312\\python.exe",
+  "total_duration_sec": 1280.08,
+  "totals": {
+    "passed": 1082,
+    "failed": 19,
+    "error": 0,
+    "skipped": 2,
+    "xfailed": 0
+  },
+  "domains": [
+    {
+      "domain": "core_safety",
+      "paths": [
+        "12_tests/unit",
+        "12_tests/schema",
+        "12_tests/cost",
+        "12_tests/safety"
+      ],
+      "returncode": 0,
+      "duration_sec": 102.39,
+      "counts": {
+        "passed": 237,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "failed_nodes": [],
+      "tail_output": "........................................................................ [ 30%]\n........................................................................ [ 60%]\n........................................................................ [ 91%]\n.....................                                                    [100%]\n============================== warnings summary ===============================\n12_tests/unit/test_w1_static_gates.py::test_a3_every_v2_referencing_test_file_builds_bearer_header\n12_tests/unit/test_w1_static_gates.py::test_a3_no_bare_v2_calls_without_headers\n  E:\\科研+论文\\40、地灾调查skills\\12_tests\\frontend\\test_w5_members_invite_static_structure.py:10: SyntaxWarning: invalid escape sequence '\\d'\n    SW CACHE（随资源版本联动，正则匹配 geohazard-v\\d+） + ASSETS 与 index 版本化引用逐字同步\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n"
+    },
+    {
+      "domain": "kb_integration",
+      "paths": [
+        "12_tests/rag",
+        "12_tests/integration",
+        "12_tests/portability"
+      ],
+      "returncode": 0,
+      "duration_sec": 47.4,
+      "counts": {
+        "passed": 31,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "failed_nodes": [],
+      "tail_output": "...............................                                          [100%]\n"
+    },
+    {
+      "domain": "professional_usability",
+      "paths": [
+        "12_tests/professional",
+        "12_tests/usability"
+      ],
+      "returncode": 1,
+      "duration_sec": 228.28,
+      "counts": {
+        "passed": 211,
+        "failed": 19,
+        "error": 0,
+        "skipped": 1,
+        "xfailed": 0
+      },
+      "failed_nodes": [
+        "FAILED 12_tests/professional/test_minipapp_boundaries.py::test_a2_login_approved_routes_to_projects_pending_and_unbound_stay",
+        "FAILED 12_tests/professional/test_minipapp_boundaries.py::test_a5_projects_onshow_no_token_routes_to_login",
+        "FAILED 12_tests/professional/test_minipapp_boundaries.py::test_a6_project_detail_map_page_no_direct_invite",
+        "FAILED 12_tests/professional/test_minipapp_boundaries.py::test_a5_api_upload_401_and_onunauthorized_route",
+        "FAILED 12_tests/professional/test_minipapp_boundaries.py::test_a3_recognize_timeout_throws_err_with_timeout_flag",
+        "FAILED 12_tests/professional/test_minipapp_boundaries.py::test_a4_a3_js_function_level_runner",
+        "FAILED 12_tests/professional/test_minipapp_points_ui.py::test_w5_nine_pages_and_privacy_and_nav_color",
+        "FAILED 12_tests/professional/test_minipapp_points_ui.py::test_w5_main_page_cards_and_create_and_states",
+        "FAILED 12_tests/professional/test_minipapp_structure.py::test_a1_app_json_valid_and_pages_registered",
+        "FAILED 12_tests/professional/test_minipapp_structure.py::test_a1_page_js_contains_required_apis",
+        "FAILED 12_tests/professional/test_minipapp_structure.py::test_a3_recognize_polls_task_status_only_once_description",
+        "FAILED 12_tests/professional/test_minipapp_w5_ui_boundaries.py::test_w5_projects_create_name_length_guard",
+        "FAILED 12_tests/professional/test_minipapp_w5_ui_boundaries.py::test_w5_result_can_edit_uses_local_user_id",
+        "FAILED 12_tests/professional/test_minipapp_w5_ui_boundaries.py::test_w5_recognize_create_payload_point_and_tags",
+        "FAILED 12_tests/professional/test_minipapp_w6_pages.py::test_w6_edit_author_gate_and_whitelist_fields",
+        "FAILED 12_tests/professional/test_minipapp_w6_pages.py::test_w6_invitations_page_and_projects_red_dot_wiring",
+        "FAILED 12_tests/professional/test_minipapp_w6_pages.py::test_w6_review_edit_unknown_urgency_and_load_error",
+        "FAILED 12_tests/professional/test_minipapp_w6_pages.py::test_w6_review_invitations_truncation_hint_and_result_edit_entry",
+        "FAILED 12_tests/usability/test_usability_kpis.py::test_ux_13_14_external_path_audit"
+      ],
+      "tail_output": "E   assert [{'file': 'wo..._drive'}, ...] == []\nE     \nE     Left contains 9 more items, first extra item: {'file': 'work/fill_tpl.py', 'match': 'E:\\\\', 'type': 'windows_drive'}\nE     Use -v to get more diff\n=========================== short test summary info ===========================\nFAILED 12_tests/professional/test_minipapp_boundaries.py::test_a2_login_approved_routes_to_projects_pending_and_unbound_stay\nFAILED 12_tests/professional/test_minipapp_boundaries.py::test_a5_projects_onshow_no_token_routes_to_login\nFAILED 12_tests/professional/test_minipapp_boundaries.py::test_a6_project_detail_map_page_no_direct_invite\nFAILED 12_tests/professional/test_minipapp_boundaries.py::test_a5_api_upload_401_and_onunauthorized_route\nFAILED 12_tests/professional/test_minipapp_boundaries.py::test_a3_recognize_timeout_throws_err_with_timeout_flag\nFAILED 12_tests/professional/test_minipapp_boundaries.py::test_a4_a3_js_function_level_runner\nFAILED 12_tests/professional/test_minipapp_points_ui.py::test_w5_nine_pages_and_privacy_and_nav_color\nFAILED 12_tests/professional/test_minipapp_points_ui.py::test_w5_main_page_cards_and_create_and_states\nFAILED 12_tests/professional/test_minipapp_structure.py::test_a1_app_json_valid_and_pages_registered\nFAILED 12_tests/professional/test_minipapp_structure.py::test_a1_page_js_contains_required_apis\nFAILED 12_tests/professional/test_minipapp_structure.py::test_a3_recognize_polls_task_status_only_once_description\nFAILED 12_tests/professional/test_minipapp_w5_ui_boundaries.py::test_w5_projects_create_name_length_guard\nFAILED 12_tests/professional/test_minipapp_w5_ui_boundaries.py::test_w5_result_can_edit_uses_local_user_id\nFAILED 12_tests/professional/test_minipapp_w5_ui_boundaries.py::test_w5_recognize_create_payload_point_and_tags\nFAILED 12_tests/professional/test_minipapp_w6_pages.py::test_w6_edit_author_gate_and_whitelist_fields\nFAILED 12_tests/professional/test_minipapp_w6_pages.py::test_w6_invitations_page_and_projects_red_dot_wiring\nFAILED 12_tests/professional/test_minipapp_w6_pages.py::test_w6_review_edit_unknown_urgency_and_load_error\nFAILED 12_tests/professional/test_minipapp_w6_pages.py::test_w6_review_invitations_truncation_hint_and_result_edit_entry\nFAILED 12_tests/usability/test_usability_kpis.py::test_ux_13_14_external_path_audit\n"
+    },
+    {
+      "domain": "e2e",
+      "paths": [
+        "12_tests/e2e"
+      ],
+      "returncode": 0,
+      "duration_sec": 505.18,
+      "counts": {
+        "passed": 312,
+        "failed": 0,
+        "error": 0,
+        "skipped": 1,
+        "xfailed": 0
+      },
+      "failed_nodes": [],
+      "tail_output": "..s..................................................................... [ 23%]\n........................................................................ [ 46%]\n........................................................................ [ 69%]\n........................................................................ [ 92%]\n.........................                                                [100%]\n"
+    },
+    {
+      "domain": "frontend",
+      "paths": [
+        "12_tests/frontend"
+      ],
+      "returncode": 0,
+      "duration_sec": 396.83,
+      "counts": {
+        "passed": 291,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "failed_nodes": [],
+      "tail_output": "........................................................................ [ 24%]\n........................................................................ [ 49%]\n........................................................................ [ 74%]\n........................................................................ [ 98%]\n...                                                                      [100%]\n"
+    }
+  ]
+}
