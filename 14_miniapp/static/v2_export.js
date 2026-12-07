@@ -479,6 +479,27 @@
       } catch (e) {}
     }
     bindSelection();
+
+    // Stage 3 补：KPI 卡点击 → 查询中心列表视觉联动（高危=E3/E4 高亮、待核验=
+    // 未定稿高亮、其余降透明度；仅视觉呈现，不改选择集与导出范围——零逻辑风险）
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function'
+        && !window.__ghzV3KpiFilterExportWired) {
+      window.__ghzV3KpiFilterExportWired = true;
+      window.addEventListener('v3:kpi-filter', function (e) {
+        var filter = (e.detail && e.detail.filter) || 'all';
+        var listBox = $('expResults');
+        if (!listBox) return;
+        listBox.querySelectorAll('.exp-row').forEach(function (row) {
+          var txt = row.textContent || '';
+          var isHigh = /E3|E4/.test(txt);
+          var isFrozen = !!row.querySelector('.exp-frozen-badge');
+          var dim = (filter === 'high_risk' && !isHigh)
+                 || (filter === 'pending_review' && isFrozen);
+          row.style.opacity = dim ? '0.35' : '';
+          row.style.outline = (!dim && filter !== 'all') ? '2px solid var(--v3-brand-500, #2E74F5)' : '';
+        });
+      });
+    }
   }
 
   // ====== G1：⑧批量勾选 / 全选 / 单行与批量删除 / 导出所选 ======

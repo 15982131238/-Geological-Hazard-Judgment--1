@@ -407,6 +407,15 @@
       // 20261118 DOM 审计 B-overflow(high)：手机项目名两行夹断后仍可能被裁——
       // title 挂全名供悬停/长按查看（配合 styles.css .map-topbar__name 两行夹断）
       if (el) { el.textContent = brief.name || '项目地图'; el.title = brief.name || ''; }
+      // Stage 3 补传：项目中文名透传 KPI 驾驶舱第 1 格副标题（点位缓存已就绪）
+      if (window.V3Workspace && window.V3Workspace.syncFromRecords) {
+        try {
+          window.__ghzV3ProjName = brief.name || '';
+          var c3 = readPtsCache(pid);
+          window.V3Workspace.syncFromRecords({ pid: pid, name: window.__ghzV3ProjName },
+            (c3 && c3.points) || [], []);
+        } catch (e) {}
+      }
     });
 
     var statusUi = {
@@ -475,7 +484,7 @@
       // Stage 3：地图数据就绪 → 驱动顶部 KPI 驾驶舱（点位兼判别面：高危数按
       // last_urgency 归一化；记录级造价/复核态全量统计在查询中心页提供）
       if (window.V3Workspace && window.V3Workspace.syncFromRecords) {
-        try { window.V3Workspace.syncFromRecords({ pid: pid }, points, points); } catch (e) {}
+        try { window.V3Workspace.syncFromRecords({ pid: pid, name: window.__ghzV3ProjName || '' }, points, points); } catch (e) {}
       }
       if (s && s.textContent === '正在加载点位…') s.style.display = 'none';   // 不覆盖定位提示
     }).catch(function (e) {

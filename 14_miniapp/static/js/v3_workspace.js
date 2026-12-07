@@ -31,7 +31,7 @@
   /** 将后端多种风险/紧急程度编码归一化为 critical / high / medium / low */
   function normalizeRiskLevel(record) {
     const raw = String(
-      (record && (record.risk_level || record.urgency_level || record.urgency || record.grade)) || ""
+      (record && (record.risk_level || record.urgency_level || record.urgency || record.last_urgency || record.grade)) || ""
     ).trim().toUpperCase();
 
     if (/^(E4|极高|CRITICAL|特别重大|红色)/.test(raw)) return "critical";

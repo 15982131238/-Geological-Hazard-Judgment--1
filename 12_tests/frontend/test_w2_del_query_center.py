@@ -161,11 +161,11 @@ def test_a5_version_pins_four_places():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    for ref in ("styles.css?v=46", "v2_map.js?v=30", "v2_export.js?v=15", "v2_ui.js?v=9"):
+    for ref in ("styles.css?v=46", "v2_map.js?v=30", "v2_export.js?v=16", "v2_ui.js?v=9"):
         assert ref in html, f"index.html 应挂载 {ref}（本票 bump）"
     # SW ASSETS 逐字同步（双向逐字对账由 test_w6_version_closure 收口）
     for entry in ("'/static/styles.css?v=46'", "'/static/v2_map.js?v=30'",
-                  "'/static/v2_export.js?v=15'", "'/static/v2_ui.js?v=9'"):
+                  "'/static/v2_export.js?v=16'", "'/static/v2_ui.js?v=9'"):
         assert entry in sw, f"SW ASSETS 应同步 {entry}"
     # G1 RCA 修复 bump 到 v43（v42 的 G3/G1 历史保留；v41 等已发布记录保留）
     assert "const CACHE = 'geohazard-v54';" in sw, "CACHE 应 bump 到 v49（20261118 分支C·UX：顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 42→44）"

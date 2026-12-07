@@ -352,9 +352,9 @@ def test_a7_styles_and_version_pins():
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
     assert "styles.css?v=46" in html
-    assert "v2_export.js?v=15" in html
+    assert "v2_export.js?v=16" in html
     assert "'/static/styles.css?v=46'" in sw
-    assert "'/static/v2_export.js?v=15'" in sw
+    assert "'/static/v2_export.js?v=16'" in sw
     assert "const CACHE = 'geohazard-v54';" in sw
     assert "v43：G1 ⑧批量操作 RCA 修复" in sw and "v2_export v9" in sw, \
         "v43 注释链应登记本轮 RCA 修复与 v9/styles v37"

@@ -53,7 +53,7 @@ def test_w5_index_wiring_load_order_and_sw_sync():
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
     for ref in ("styles.css?v=46", "v2_ui.js?v=9", "auth_ui.js?v=26",
                 "v2_members.js?v=4", "v2_invite.js?v=5",
-                "v2_map.js?v=30", "v2_export.js?v=15"):
+                "v2_map.js?v=30", "v2_export.js?v=16"):
         assert ref in html, f"index.html 缺版本化引用 {ref}"
     # 加载序：⑨⑩在 v2_ui 之后（v2_ui 调度运行期解引用 __ghzV2Members 等，
     # 先加载不报错）、auth_ui 之前（401 覆写 api 需在其后生效）
