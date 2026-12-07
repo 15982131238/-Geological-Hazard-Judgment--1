@@ -7,9 +7,10 @@
   <link rel="stylesheet" href="/static/assets/leaflet/leaflet.css?v=1"/>
   <link rel="stylesheet" href="/static/styles.css?v=46"/>
   <link rel="stylesheet" href="/static/css/tokens.css?v=1"/>
-  <link rel="stylesheet" href="/static/css/v3_theme.css?v=1"/>
+  <link rel="stylesheet" href="/static/css/v3_theme.css?v=2"/>
+  <link rel="stylesheet" href="/static/css/v3_layout.css?v=1"/>
   <link rel="manifest" href="/static/manifest.json"/>
-  <meta name="theme-color" content="#11544d"/>
+  <meta name="theme-color" content="#0F294A"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="地灾判读"/>
@@ -88,7 +89,10 @@
   <div class="layout" id="layout" style="display:none">
     <aside class="sidenav" id="sideNav" style="min-width:168px"></aside>
     <section class="content" id="content" style="flex:1;min-width:0">
-      <div id="mainWrap"><main class="main" id="main"></main></div>
+      <div id="mainWrap">
+        <div class="v3-kpi-bar" id="v3ProjectKpiBar" hidden aria-label="项目隐患管理驾驶舱"></div>
+        <main class="main" id="main"></main>
+      </div>
       <div class="admin-page" id="adminPage" style="display:none">
         <div class="admin-card">
           <div class="admin-head" id="adminHead">用户管理后台</div>
@@ -99,17 +103,35 @@
     </section>
   </div>
 
+  <div class="v3-drawer-backdrop" id="v3DrawerBackdrop" aria-hidden="true"></div>
+  <aside class="v3-review-drawer" id="v3ReviewDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="隐患快速核验抽屉">
+    <div class="v3-drawer__header">
+      <div>
+        <div class="v3-drawer__title" data-drawer-title>隐患快速核验</div>
+        <div class="v3-drawer__sub" data-drawer-sub></div>
+      </div>
+      <button type="button" class="v3-drawer__close" data-drawer-close aria-label="关闭抽屉">×</button>
+    </div>
+    <div class="v3-drawer__body" data-drawer-body></div>
+    <div class="v3-drawer__footer" data-drawer-footer></div>
+  </aside>
+  <nav class="v3-mobile-nav" id="v3MobileNav" aria-label="移动端快捷导航">
+    <button type="button" class="v3-mobile-nav__btn" data-mobile-nav="map">一张图</button>
+    <button type="button" class="v3-mobile-nav__btn v3-mobile-nav__btn--primary" data-mobile-nav="capture">拍隐患</button>
+    <button type="button" class="v3-mobile-nav__btn" data-mobile-nav="export">台账导出</button>
+  </nav>
   <div class="toast" id="toast"></div>
   <script src="/static/app.js?v=31"></script>
   <script src="/static/assets/leaflet/leaflet.js?v=1"></script>
   <script src="/static/levels.js?v=1"></script>
   <script src="/static/wgs84.js?v=1"></script>
-  <script src="/static/v2_map.js?v=29"></script>
+  <script src="/static/js/v3_workspace.js?v=1"></script>
+  <script src="/static/v2_map.js?v=30"></script>
   <script src="/static/v2_capture.js?v=4"></script>
   <script src="/static/v2_result.js?v=8"></script>
   <script src="/static/v2_edit.js?v=3"></script>
-  <script src="/static/v2_export.js?v=14"></script>
-  <script src="/static/v2_ui.js?v=8"></script>
+  <script src="/static/v2_export.js?v=15"></script>
+  <script src="/static/v2_ui.js?v=9"></script>
   <script src="/static/v2_members.js?v=4"></script>
   <script src="/static/v2_invite.js?v=5"></script>
   <script src="/static/auth_ui.js?v=26"></script>

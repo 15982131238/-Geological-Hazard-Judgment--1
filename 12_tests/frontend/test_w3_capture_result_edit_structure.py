@@ -54,16 +54,16 @@ def test_index_wiring_load_order_and_sw_sync():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    for ref in ("styles.css?v=46", "app.js?v=31", "v2_map.js?v=29", "v2_capture.js?v=4",
-                "v2_result.js?v=8", "v2_edit.js?v=3", "v2_ui.js?v=8", "auth_ui.js?v=26"):
+    for ref in ("styles.css?v=46", "app.js?v=31", "v2_map.js?v=30", "v2_capture.js?v=4",
+                "v2_result.js?v=8", "v2_edit.js?v=3", "v2_ui.js?v=9", "auth_ui.js?v=26"):
         assert ref in html, f"index.html 缺版本化引用 {ref}"
     # 加载序：⑤⑥⑦三新屏依赖 app.js 导出（addImages/buildResultHtml/STAGES…）与
     # v2_ui 的路由分发（运行期解引用 __ghzV2Capture 等，先加载不报错）
-    i = {k: html.index(k) for k in ("app.js?v=31", "v2_map.js?v=29", "v2_capture.js?v=4",
+    i = {k: html.index(k) for k in ("app.js?v=31", "v2_map.js?v=30", "v2_capture.js?v=4",
                                     "v2_result.js?v=8", "v2_edit.js?v=3",
-                                    "v2_ui.js?v=8", "auth_ui.js?v=26")}
+                                    "v2_ui.js?v=9", "auth_ui.js?v=26")}
     assert i["app.js?v=31"] < i["v2_capture.js?v=4"] < i["v2_result.js?v=8"] \
-        < i["v2_edit.js?v=3"] < i["v2_ui.js?v=8"] < i["auth_ui.js?v=26"], "加载序错乱"
+        < i["v2_edit.js?v=3"] < i["v2_ui.js?v=9"] < i["auth_ui.js?v=26"], "加载序错乱"
     # SW：CACHE v8 + ASSETS 与 index 版本化引用逐字同步（W3 维护口径：条目带 ?v=）
     sw = _read("geohazard-sw.js")
     assert re.search(r"const CACHE = 'geohazard-v\d+'", sw), "W3 全面 bump 须升 CACHE 触发重缓存"

@@ -1,21 +1,21 @@
 {
- "name": "地灾隐患智能判断",
- "short_name": "地灾判读",
- "description": "公路地质灾害照片智能初判工具",
- "start_url": "/",
- "display": "standalone",
- "background_color": "#0b3d37",
- "theme_color": "#11544d",
- "icons": [
-  {
-   "src": "/static/icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png"
-  },
-  {
-   "src": "/static/icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
-  }
- ]
+  "name": "地灾隐患智能判断",
+  "short_name": "地灾判读",
+  "description": "公路地质灾害照片智能初判工具",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F7FA",
+  "theme_color": "#0F294A",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

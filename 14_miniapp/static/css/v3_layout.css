@@ -1,0 +1,336 @@
+/* ==========================================================================
+   地灾隐患智能判读系统 v3.0 — Stage 3 工作台交互骨架
+   包含：PC 深蓝固定侧栏 / 顶部 4 格 KPI 驾驶舱 / 五态流转胶囊 /
+         右侧 460px 不跳页复核抽屉 / 移动端单手 3 入口底栏
+   ========================================================================== */
+
+/* 1. PC 端布局强化：充分利用桌面宽屏，杜绝内容挤成窄条 */
+body[data-theme="v3-engineering"] .layout {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 58px);
+  background: var(--v3-bg-canvas);
+}
+
+body[data-theme="v3-engineering"] .sidenav {
+  width: 224px;
+  min-width: 224px !important;
+  background: var(--v3-brand-900) !important;
+  color: #CBD5E1;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body[data-theme="v3-engineering"] .sidenav button,
+body[data-theme="v3-engineering"] .sidenav a,
+body[data-theme="v3-engineering"] .sidenav .nav-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #DCE6F2;
+  border: 1px solid transparent;
+  border-radius: var(--v3-radius-sm);
+  padding: 10px 12px;
+  font-size: var(--v3-text-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-theme="v3-engineering"] .sidenav button:hover,
+body[data-theme="v3-engineering"] .sidenav a:hover,
+body[data-theme="v3-engineering"] .sidenav .nav-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+body[data-theme="v3-engineering"] .sidenav button.active,
+body[data-theme="v3-engineering"] .sidenav a.active,
+body[data-theme="v3-engineering"] .sidenav .nav-item.active {
+  background: var(--v3-brand-600) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(21, 94, 239, 0.32);
+}
+
+body[data-theme="v3-engineering"] .content {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 24px 32px;
+}
+
+/* 2. 顶部 4 格项目级 KPI 管理驾驶舱 */
+.v3-kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.v3-kpi-bar[hidden] {
+  display: none !important;
+}
+
+.v3-kpi-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-base);
+  border-top: 3px solid var(--v3-brand-600);
+  border-radius: var(--v3-radius-md);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--v3-shadow-card);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.v3-kpi-card:hover {
+  border-color: var(--v3-brand-500);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+.v3-kpi-card.is-active {
+  background: var(--v3-brand-50);
+  border-color: var(--v3-brand-600);
+  box-shadow: 0 0 0 2px rgba(21, 94, 239, 0.18);
+}
+
+.v3-kpi-card--danger { border-top-color: var(--v3-risk-critical-fg); }
+.v3-kpi-card--warn   { border-top-color: var(--v3-risk-high-fg); }
+.v3-kpi-card--cost   { border-top-color: var(--v3-brand-800); }
+
+.v3-kpi-card__label {
+  font-size: var(--v3-text-xs);
+  color: var(--v3-text-muted);
+  font-weight: 500;
+}
+.v3-kpi-card__value {
+  font-family: var(--v3-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--v3-text-primary);
+}
+.v3-kpi-card--danger .v3-kpi-card__value { color: var(--v3-risk-critical-fg); }
+.v3-kpi-card--warn   .v3-kpi-card__value { color: var(--v3-risk-high-fg); }
+.v3-kpi-card--cost   .v3-kpi-card__value { color: var(--v3-brand-800); }
+
+.v3-kpi-card__sub {
+  font-size: 12px;
+  color: var(--v3-text-secondary);
+}
+
+/* 3. 五态工程闭环流转进度条（草稿 -> AI初判 -> 工程师复核 -> 已锁定 -> 已销号） */
+.v3-lifecycle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: var(--v3-bg-subtle);
+  border: 1px solid var(--v3-border-subtle);
+  border-radius: var(--v3-radius-sm);
+}
+
+.v3-lifecycle__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--v3-radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--v3-text-muted);
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-base);
+}
+.v3-lifecycle__step.is-done {
+  color: var(--v3-status-success-fg);
+  background: var(--v3-status-success-bg);
+  border-color: var(--v3-risk-low-bd);
+}
+.v3-lifecycle__step.is-current {
+  color: var(--v3-text-inverse);
+  background: var(--v3-brand-600);
+  border-color: var(--v3-brand-600);
+  font-weight: 600;
+}
+.v3-lifecycle__arrow {
+  color: var(--v3-border-strong);
+  font-size: 11px;
+  user-select: none;
+}
+
+/* 4. 右侧 460px 滑出式复核抽屉（不跳页、不丢地图与列表状态） */
+.v3-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: calc(var(--v3-z-drawer) - 1);
+}
+.v3-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.v3-review-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 94vw);
+  background: var(--v3-bg-surface);
+  border-left: 1px solid var(--v3-border-base);
+  box-shadow: var(--v3-shadow-drawer);
+  transform: translateX(100%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: var(--v3-z-drawer);
+  display: flex;
+  flex-direction: column;
+}
+.v3-review-drawer.is-open {
+  transform: translateX(0);
+}
+
+.v3-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--v3-brand-900);
+  color: var(--v3-text-inverse);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.v3-drawer__title {
+  font-size: var(--v3-text-lg);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.v3-drawer__sub {
+  margin-top: 4px;
+  font-size: var(--v3-text-xs);
+  color: #CBD5E1;
+}
+.v3-drawer__close {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--v3-radius-sm);
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.v3-drawer__close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.v3-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.v3-drawer__footer {
+  padding: 12px 18px;
+  background: var(--v3-bg-subtle);
+  border-top: 1px solid var(--v3-border-base);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 5. 移动端外业单手三入口底栏（桌面端隐藏） */
+.v3-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body[data-theme="v3-engineering"] .layout {
+    flex-direction: column;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  body[data-theme="v3-engineering"] .sidenav {
+    width: 100%;
+    min-width: 0 !important;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px 10px;
+  }
+  body[data-theme="v3-engineering"] .sidenav button,
+  body[data-theme="v3-engineering"] .sidenav a {
+    width: auto;
+    white-space: nowrap;
+    padding: 7px 12px;
+  }
+  body[data-theme="v3-engineering"] .content {
+    padding: 12px 12px 24px;
+  }
+  .v3-kpi-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .v3-kpi-card {
+    padding: 10px 12px;
+  }
+  .v3-kpi-card__value {
+    font-size: 20px;
+  }
+
+  .v3-mobile-nav.is-visible {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--v3-bg-surface);
+    border-top: 1px solid var(--v3-border-base);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    z-index: var(--v3-z-sticky);
+  }
+  .v3-mobile-nav__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border-radius: var(--v3-radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--v3-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .v3-mobile-nav__btn.is-active {
+    background: var(--v3-brand-50);
+    color: var(--v3-brand-600);
+    border-color: var(--v3-brand-100);
+  }
+  .v3-mobile-nav__btn--primary {
+    background: var(--v3-brand-600) !important;
+    color: #FFFFFF !important;
+    border-radius: var(--v3-radius-pill);
+    box-shadow: 0 3px 10px rgba(21, 94, 239, 0.30);
+  }
+}

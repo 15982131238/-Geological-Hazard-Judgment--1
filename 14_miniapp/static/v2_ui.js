@@ -22,6 +22,21 @@
     try { location.hash = '#' + r; } catch (e) {}
   }
 
+  // Stage 3：移动端单手底栏 → 复用 go() 路由到当前/最近项目的三视图
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function' && !window.__ghzV3MobileNavWired) {
+    window.__ghzV3MobileNavWired = true;
+    window.addEventListener('v3:mobile-nav', function (e) {
+      var target = e.detail && e.detail.target;
+      var cur = String(location.hash || '').replace(/^#/, '');
+      var m = V2_RE.exec(cur);
+      var pid = m ? m[1] : (window.__ghzV3LastPid || null);
+      if (!pid) { go('projects'); return; }
+      if (target === 'map') go('p/' + pid + '/map');
+      else if (target === 'capture') go('p/' + pid + '/capture');
+      else if (target === 'export') go('p/' + pid + '/export');
+    });
+  }
+
   // ====== hash 路由注册表（定稿§三导航树全树，W1 起路由形态固定）======
   // 主界面级（与具体项目无关）：
   // #projects                    ① 主界面（我的项目/创建/红点）
@@ -245,6 +260,18 @@
     // 统一销毁旧 Leaflet 实例，防 detached 容器与 window/document 监听器滞留累积；
     // ②③④入口的 renderMapScreen 等首行本就 destroyMap 后重建，此处幂等无害
     if (window.__ghzV2Map) { try { window.__ghzV2Map.destroyMap(); } catch (e) {} }
+    // Stage 3：离开项目上下文（非 p/… 路由）时收起 KPI 驾驶舱与复核抽屉；
+    // 项目内路由记录最近项目 pid（供移动端底栏在主界面路由时回跳）
+    if (window.V3Workspace) {
+      var rp3 = (typeof routePath === 'function') ? routePath(route) : String(route || '');
+      var mPid3 = /^p\/(\d+)/.exec(rp3);
+      if (!mPid3) {
+        try { window.V3Workspace.hideKpiBar(); } catch (e) {}
+        try { window.V3Workspace.closeDrawer(); } catch (e) {}
+      } else {
+        window.__ghzV3LastPid = mPid3[1];
+      }
+    }
     if (route === 'projects') { renderProjects(main); return; }
     var name = '';
     if (route === 'invitations') {

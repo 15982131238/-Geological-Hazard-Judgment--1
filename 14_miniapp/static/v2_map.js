@@ -472,6 +472,11 @@
       var points = (r && r.points) || [];
       savePtsCache(pid, points);
       drawMarkers(points);
+      // Stage 3：地图数据就绪 → 驱动顶部 KPI 驾驶舱（点位兼判别面：高危数按
+      // last_urgency 归一化；记录级造价/复核态全量统计在查询中心页提供）
+      if (window.V3Workspace && window.V3Workspace.syncFromRecords) {
+        try { window.V3Workspace.syncFromRecords({ pid: pid }, points, points); } catch (e) {}
+      }
       if (s && s.textContent === '正在加载点位…') s.style.display = 'none';   // 不覆盖定位提示
     }).catch(function (e) {
       if (!MAP || MAP.pid !== pid || MAP.role !== 'view') return;
@@ -550,6 +555,26 @@
       var flip = (r.left + 46 + labelEl.getBoundingClientRect().width) > box.right - 2;
       if (flip !== badge.classList.contains('pt-marker--flip'))
         badge.classList.toggle('pt-marker--flip', flip);
+    });
+  }
+
+  // Stage 3：KPI 驾驶舱点击联动（high_risk → flyTo 首个高危点弹气泡；
+  // pending_review → 飞到首个待判别点位）。挂 window 一次，防地图重绘叠加。
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function' && !window.__ghzV3KpiFilterWired) {
+    window.__ghzV3KpiFilterWired = true;
+    window.addEventListener('v3:kpi-filter', function (e) {
+      var filter = e.detail && e.detail.filter;
+      if (!MAP || !MAP.markers) return;
+      if (filter === 'high_risk' || filter === 'pending_review') {
+        var first = null;
+        Object.keys(MAP.markers).forEach(function (id) {
+          var entry = MAP.markers[id];
+          var lv = String((entry.p && (entry.p.last_urgency || entry.p.urgency)) || '').toUpperCase();
+          var hit = (filter === 'high_risk') ? (lv === 'E3' || lv === 'E4') : true;
+          if (!first && hit) first = entry;
+        });
+        if (first) { try { focusPoint(first); } catch (err) {} }
+      }
     });
   }
 

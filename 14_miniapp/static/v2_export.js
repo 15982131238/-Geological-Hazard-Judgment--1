@@ -382,6 +382,7 @@
         + (frozen ? ' <span class="exp-frozen-badge">已定稿：可导出，不可删</span>' : '') + '</div>'
         + '<div class="exp-row__acts">'
         + '<button type="button" class="btn-mini ok exp-row__view">查看结果</button>'
+        + '<button type="button" class="btn-mini exp-row__review">快速核验</button>'
         + '<button type="button" class="btn-mini exp-row__go">在地图上查看</button>'
         + '<button type="button" class="btn-mini exp-row__del"'
         + (frozen ? ' disabled title="已定稿，不可删除"' : '') + '>删除</button>'
@@ -410,7 +411,7 @@
       + '<label class="exp-selall"><input type="checkbox" id="expSelAll"/>'
       + '<span id="expSelAllText">全选</span></label></div>'
       + '<div class="muted-note exp-selinfo" id="expSelInfo"></div>' + h;
-    box.querySelectorAll('.exp-row').forEach(function (row) {
+    box.querySelectorAll('.exp-row').forEach(function (row, rowIdx) {
       var pid = ST.pid, ptid = row.dataset.pointId, tid = row.dataset.taskId;
       // G4：行与主按钮直达⑥结果页（⑧「点行还要回地图点点位」的链路打通）；
       // 「在地图上查看」保留为次要动作（核对点位位置仍需要地图）
@@ -439,7 +440,44 @@
         ev.stopPropagation();
         confirmDeleteOne(row, tid);
       };
+      // Stage 3：右侧 460px 快速核验抽屉（不跳页、不丢筛选；完整详单入口保留）
+      var reviewBtn = row.querySelector('.exp-row__review');
+      if (reviewBtn) reviewBtn.onclick = function (ev) {
+        ev.stopPropagation();
+        if (!(window.V3Workspace && window.V3Workspace.openDrawer)) return;
+        var rec = (records && records[rowIdx]) || {};
+        var lifecycle = window.V3Workspace.normalizeLifecycleStatus(
+          rec.finalized ? { status: 'locked' } : rec);
+        var riskKey = window.V3Workspace.normalizeRiskLevel(rec);
+        window.V3Workspace.openDrawer({
+          title: (rec.point_code || '记录') + (rec.point_name ? ' ' + rec.point_name : ''),
+          subtitle: '判别人：' + (rec.owner_name || '—') + ' · ' + String(rec.created_at || '').replace('T', ' ').slice(0, 16),
+          lifecycleStatus: lifecycle,
+          bodyHtml:
+            '<div class="v3-stripe-card" data-risk="' + riskKey + '">' +
+            '<div style="font-weight:700;margin-bottom:6px">' + esc(rec.hazard || '未判别') +
+            ' · ' + esc(rec.urgency || '未定级') + '</div>' +
+            '<div style="font-size:13px;color:var(--v3-text-secondary)">点位：' + esc(rec.point_code || '—') +
+            (rec.point_name ? ' ' + esc(rec.point_name) : '') + '</div>' +
+            '<div style="font-size:13px;color:var(--v3-text-secondary);margin-top:4px">标签：' +
+            ((rec.tags && rec.tags.length) ? esc(rec.tags.join('、')) : '无') + '</div></div>',
+          footerHtml:
+            '<button type="button" class="btn btn--secondary" data-drawer-close>关闭</button>' +
+            '<button type="button" class="btn btn--primary" id="v3DrawerOpenFull">打开完整详单</button>'
+        });
+        var fullBtn = document.getElementById('v3DrawerOpenFull');
+        if (fullBtn) fullBtn.onclick = function () { window.V3Workspace.closeDrawer(); act(); };
+      };
     });
+    // Stage 3：查询中心记录就绪 → 刷新顶部 KPI 驾驶舱（列表为分页样本；点位数
+    // 取「点位」筛选下拉的真实候选数，第一项「全部点位」不计入）
+    if (window.V3Workspace && window.V3Workspace.syncFromRecords) {
+      try {
+        var ptSel = $('expPoint');
+        var ptCount = ptSel ? Math.max(0, ptSel.options.length - 1) : 0;
+        window.V3Workspace.syncFromRecords({ pid: pid }, new Array(ptCount), records);
+      } catch (e) {}
+    }
     bindSelection();
   }
 

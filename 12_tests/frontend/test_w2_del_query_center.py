@@ -17,7 +17,7 @@
 - A4 导出不回归：#expBtn 主按钮、doExport、Blob 下载面（fetchBlob/
   URL.createObjectURL）原样在位
 - A5 版本四处同步：index.html ?v= / SW ASSETS / CACHE 注释链 / 本文件钉死断言
-  （styles v42 / v2_map v27 / v2_export v11 / v2_ui v8 / geohazard-v53；双向逐字
+  （styles v42 / v2_map v27 / v2_export v11 / v2_ui v8 / geohazard-v54；双向逐字
   对账由 test_w6_version_closure.py 收口，此处锁 index 逐字挂载+注释链登记）
 
 静态断言（读文件即判定）+ Node 纯函数（isV2Route 带 query）+ Playwright 真实后端
@@ -161,14 +161,14 @@ def test_a5_version_pins_four_places():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    for ref in ("styles.css?v=46", "v2_map.js?v=29", "v2_export.js?v=14", "v2_ui.js?v=8"):
+    for ref in ("styles.css?v=46", "v2_map.js?v=30", "v2_export.js?v=15", "v2_ui.js?v=9"):
         assert ref in html, f"index.html 应挂载 {ref}（本票 bump）"
     # SW ASSETS 逐字同步（双向逐字对账由 test_w6_version_closure 收口）
-    for entry in ("'/static/styles.css?v=46'", "'/static/v2_map.js?v=29'",
-                  "'/static/v2_export.js?v=14'", "'/static/v2_ui.js?v=8'"):
+    for entry in ("'/static/styles.css?v=46'", "'/static/v2_map.js?v=30'",
+                  "'/static/v2_export.js?v=15'", "'/static/v2_ui.js?v=9'"):
         assert entry in sw, f"SW ASSETS 应同步 {entry}"
     # G1 RCA 修复 bump 到 v43（v42 的 G3/G1 历史保留；v41 等已发布记录保留）
-    assert "const CACHE = 'geohazard-v53';" in sw, "CACHE 应 bump 到 v49（20261118 分支C·UX：顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 42→44）"
+    assert "const CACHE = 'geohazard-v54';" in sw, "CACHE 应 bump 到 v49（20261118 分支C·UX：顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 42→44）"
     assert "v39：" in sw and "v38：" in sw and "v37：再次识别按钮+L0缺费明示" in sw
     assert "v35：⑧往返保留筛选+截断按total精判+结果列表失败重试+④加载失败中文映射" in sw
     # 双向对账复述（快速失败面；全量对账在 test_w6_version_closure）

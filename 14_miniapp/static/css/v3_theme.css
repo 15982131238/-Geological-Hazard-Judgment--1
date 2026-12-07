@@ -290,3 +290,88 @@ body[data-theme="v3-engineering"] .dialog-card {
     break-inside: avoid;
   }
 }
+
+/* ==========================================================================
+   Stage 3 补齐：index.html 实际使用的 BEM 类名蓝白精确覆盖
+   （auth_ui.js 内联样式以 !important 压制，彻底清除旧墨绿 #11544d 残留）
+   ========================================================================== */
+body[data-theme="v3-engineering"] .topbar__title {
+  color: var(--v3-text-inverse) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+body[data-theme="v3-engineering"] .topbar__sub {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+body[data-theme="v3-engineering"] .topbar__user .user-name {
+  color: #FFFFFF;
+}
+body[data-theme="v3-engineering"] .btn--primary {
+  background: var(--v3-brand-600) !important;
+  color: var(--v3-text-inverse) !important;
+  border: 1px solid var(--v3-brand-600) !important;
+  font-weight: 600;
+}
+body[data-theme="v3-engineering"] .btn--primary:hover:not(:disabled) {
+  background: var(--v3-brand-700) !important;
+  border-color: var(--v3-brand-700) !important;
+}
+body[data-theme="v3-engineering"] .btn--secondary {
+  background: var(--v3-bg-surface) !important;
+  color: var(--v3-text-primary) !important;
+  border: 1px solid var(--v3-border-strong) !important;
+}
+body[data-theme="v3-engineering"] .btn--secondary:hover:not(:disabled) {
+  background: var(--v3-brand-50) !important;
+  border-color: var(--v3-brand-500) !important;
+  color: var(--v3-brand-700) !important;
+}
+body[data-theme="v3-engineering"] .btn--danger {
+  background: var(--v3-risk-critical-bg) !important;
+  color: var(--v3-risk-critical-fg) !important;
+  border: 1px solid var(--v3-risk-critical-bd) !important;
+}
+body[data-theme="v3-engineering"] .auth-page {
+  background: var(--v3-bg-canvas) !important;
+  background-image: none !important;
+}
+body[data-theme="v3-engineering"] .auth-card {
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-base);
+  box-shadow: var(--v3-shadow-float);
+}
+body[data-theme="v3-engineering"] .auth-title {
+  color: var(--v3-brand-800);
+}
+body[data-theme="v3-engineering"] .auth-tabs button {
+  color: var(--v3-text-secondary);
+}
+body[data-theme="v3-engineering"] .sidenav {
+  background: var(--v3-brand-900) !important;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+body[data-theme="v3-engineering"] .sidenav button {
+  background: transparent !important;
+  color: #DCE6F2 !important;
+  border: 1px solid transparent !important;
+}
+body[data-theme="v3-engineering"] .sidenav button[style*="background:#e8f3f1"],
+body[data-theme="v3-engineering"] .sidenav button.on {
+  background: var(--v3-brand-600) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 2px 8px rgba(21, 94, 239, 0.32);
+}
+body[data-theme="v3-engineering"] .sidenav button:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #FFFFFF !important;
+}
+body[data-theme="v3-engineering"] .admin-card {
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-base);
+  box-shadow: var(--v3-shadow-card);
+}
+body[data-theme="v3-engineering"] .admin-head {
+  color: var(--v3-brand-800);
+  font-weight: 700;
+}
