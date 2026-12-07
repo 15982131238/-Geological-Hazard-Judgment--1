@@ -14,7 +14,7 @@ const ASSETS = [
   '/static/levels.js?v=1', '/static/wgs84.js?v=1', '/static/v2_map.js?v=29',
   '/static/v2_capture.js?v=4', '/static/v2_result.js?v=8', '/static/v2_edit.js?v=3',
   '/static/v2_export.js?v=14',
-  '/static/v2_members.js?v=4', '/static/v2_invite.js?v=5',,,,
+  '/static/v2_members.js?v=4', '/static/v2_invite.js?v=5',
   '/static/icons/icon-192.png', '/static/icons/icon-512.png'
 ];
 self.addEventListener('install', (e) => {
