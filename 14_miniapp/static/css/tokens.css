@@ -1,0 +1,108 @@
+/* ==========================================================================
+   地灾隐患智能判读系统 v3.0 — 蓝白精密工程设计令牌（Design Tokens）
+   设计原则：严肃工程蓝白基调 + 国标四级风险语义色 + 户外强光 AAA 可读性
+   ========================================================================== */
+
+:root,
+body[data-theme="v3-engineering"] {
+  /* 1. 品牌工程蓝阶（参考大型交通勘察设计院正式业务平台视觉规范） */
+  --v3-brand-950: #091B33;
+  --v3-brand-900: #0F294A;   /* 顶栏 / 深蓝侧栏底色 */
+  --v3-brand-800: #133A6B;
+  --v3-brand-700: #164E94;   /* 主按钮按压态 */
+  --v3-brand-600: #155EEF;   /* 主操作按钮 / 激活边框 / 重点图标 */
+  --v3-brand-500: #2E74F5;   /* 悬浮态 / 焦点环 */
+  --v3-brand-100: #DBEAFE;   /* 浅蓝描边 / 徽章底 */
+  --v3-brand-50:  #EFF6FF;   /* 选中行 / 轻提示底色 */
+
+  /* 2. 中性画布与表面层级（去背景图，依靠克制灰阶建立清晰景深） */
+  --v3-bg-canvas:    #F4F7FA; /* 全局画布浅灰白 */
+  --v3-bg-surface:   #FFFFFF; /* 主卡片 / 抽屉 / 弹窗纯白 */
+  --v3-bg-subtle:    #F8FAFC; /* 表头 / 次级分组容器 / 输入框禁用态 */
+  --v3-bg-elevated:  #FFFFFF;
+  --v3-bg-hover:     #F1F5F9;
+
+  /* 3. 边框层级 */
+  --v3-border-subtle: #E8EEF5;
+  --v3-border-base:   #DCE4EE;
+  --v3-border-strong: #B8C7DA;
+  --v3-border-focus:  #155EEF;
+
+  /* 4. 文本层级（确保户外强光屏对比度 >= 7:1） */
+  --v3-text-primary:   #0F172A; /* 正文与标题 */
+  --v3-text-secondary: #334155; /* 次级说明与标签 */
+  --v3-text-muted:     #64748B; /* 辅助时间/提示 */
+  --v3-text-inverse:   #FFFFFF;
+
+  /* 5. 国标地灾四级风险语义色（仅用于色带、徽章、告警条与地图标点） */
+  --v3-risk-critical-fg: #B91C1C;
+  --v3-risk-critical-bg: #FEF2F2;
+  --v3-risk-critical-bd: #FCA5A5;
+
+  --v3-risk-high-fg:     #C2410C;
+  --v3-risk-high-bg:     #FFF7ED;
+  --v3-risk-high-bd:     #FDBA74;
+
+  --v3-risk-medium-fg:   #A16207;
+  --v3-risk-medium-bg:   #FEFCE8;
+  --v3-risk-medium-bd:   #FDE047;
+
+  --v3-risk-low-fg:      #15803D;
+  --v3-risk-low-bg:      #F0FDF4;
+  --v3-risk-low-bd:      #86EFAC;
+
+  /* 6. 业务状态语义色（审核流转与系统提示） */
+  --v3-status-info-fg:    #1D4ED8;
+  --v3-status-info-bg:    #EFF6FF;
+  --v3-status-success-fg: #15803D;
+  --v3-status-success-bg: #F0FDF4;
+  --v3-status-warn-fg:    #B45309;
+  --v3-status-warn-bg:    #FFFBEB;
+  --v3-status-danger-fg:  #B91C1C;
+  --v3-status-danger-bg:  #FEF2F2;
+
+  /* 7. 字体与排版（工程桩号/坐标/造价强制等宽数字） */
+  --v3-font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --v3-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+
+  --v3-text-xs:   12px;
+  --v3-text-sm:   13px;
+  --v3-text-base: 14px;
+  --v3-text-md:   15px;
+  --v3-text-lg:   17px;
+  --v3-text-xl:   20px;
+  --v3-text-2xl:  24px;
+
+  /* 8. 8px 基准间距、圆角与克制投影 */
+  --v3-space-1: 4px;
+  --v3-space-2: 8px;
+  --v3-space-3: 12px;
+  --v3-space-4: 16px;
+  --v3-space-5: 20px;
+  --v3-space-6: 24px;
+
+  --v3-radius-xs:   4px;
+  --v3-radius-sm:   6px;
+  --v3-radius-md:   10px;
+  --v3-radius-lg:   14px;
+  --v3-radius-pill: 9999px;
+
+  --v3-shadow-xs:     0 1px 2px rgba(15, 23, 42, 0.05);
+  --v3-shadow-card:   0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --v3-shadow-float:  0 8px 24px rgba(15, 23, 42, 0.10);
+  --v3-shadow-drawer: -8px 0 28px rgba(15, 23, 42, 0.14);
+
+  /* 9. 层级规范 */
+  --v3-z-sticky: 20;
+  --v3-z-drawer: 40;
+  --v3-z-modal:  60;
+  --v3-z-toast:  80;
+
+  /* 兼容映射到常见旧 CSS 变量名，确保平滑过渡 */
+  --bg: var(--v3-bg-canvas);
+  --surface: var(--v3-bg-surface);
+  --primary: var(--v3-brand-600);
+  --text: var(--v3-text-primary);
+  --muted: var(--v3-text-muted);
+  --border: var(--v3-border-base);
+}

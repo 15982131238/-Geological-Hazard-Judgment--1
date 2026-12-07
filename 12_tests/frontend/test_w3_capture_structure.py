@@ -54,7 +54,7 @@ def test_index_mount_order_and_sw_v8():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    assert "styles.css?v=45" in html
+    assert "styles.css?v=46" in html
     # SW：CACHE 升 v8，三屏进预缓存（离线首访后可用）
     sw = _read("geohazard-sw.js")
     assert re.search(r"const CACHE = 'geohazard-v\d+'", sw)

@@ -54,7 +54,7 @@ def test_index_wiring_load_order_and_sw_sync():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    for ref in ("styles.css?v=45", "app.js?v=31", "v2_map.js?v=29", "v2_capture.js?v=4",
+    for ref in ("styles.css?v=46", "app.js?v=31", "v2_map.js?v=29", "v2_capture.js?v=4",
                 "v2_result.js?v=8", "v2_edit.js?v=3", "v2_ui.js?v=8", "auth_ui.js?v=26"):
         assert ref in html, f"index.html 缺版本化引用 {ref}"
     # 加载序：⑤⑥⑦三新屏依赖 app.js 导出（addImages/buildResultHtml/STAGES…）与

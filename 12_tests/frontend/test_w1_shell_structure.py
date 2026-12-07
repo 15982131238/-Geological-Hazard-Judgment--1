@@ -64,7 +64,7 @@ def test_index_html_mount_order_and_versions():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题 .topbar__sub 全视口 ≥12px + 手机档 .sidenav button
     # min-height 42→44），上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    assert 'styles.css?v=45' in html, "styles.css 应 bump 到 v=42（20261118 分支C·UX：顶栏副标题全视口 ≥12px（桌面 11→12、手机 10→12，F-font 清零）+ 手机档侧导航按钮 min-height 42→44（A-tap low 清零））"
+    assert 'styles.css?v=46' in html, "styles.css 应 bump 到 v=42（20261118 分支C·UX：顶栏副标题全视口 ≥12px（桌面 11→12、手机 10→12，F-font 清零）+ 手机档侧导航按钮 min-height 42→44（A-tap low 清零））"
     assert 'auth_ui.js?v=26' in html, "auth_ui.js 应 bump 到 v=20（W3：导出 __ghzCurrentUser 供⑥修改按钮可见性）"
     assert 'v2_ui.js?v=8' in html, "v2_ui.js 应 bump 到 v=8（W2删除/查询中心：项目卡删除入口+map?focus 路由）"
     assert 'app.js?v=31' in html, "app.js 应 bump 到 v=29（W3：导出面扩展——⑤⑥复用内部能力）"

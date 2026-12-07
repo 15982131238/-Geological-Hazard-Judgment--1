@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
   <title>地灾隐患智能判断</title>
   <link rel="stylesheet" href="/static/assets/leaflet/leaflet.css?v=1"/>
-  <link rel="stylesheet" href="/static/styles.css?v=45"/>
+  <link rel="stylesheet" href="/static/styles.css?v=46"/>
+  <link rel="stylesheet" href="/static/css/tokens.css?v=1"/>
+  <link rel="stylesheet" href="/static/css/v3_theme.css?v=1"/>
   <link rel="manifest" href="/static/manifest.json"/>
   <meta name="theme-color" content="#11544d"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -20,14 +22,13 @@
       window.addEventListener('load', () => navigator.serviceWorker.register('/static/geohazard-sw.js', { scope: '/' }).catch(() => {}));
     }
   </script>
-  <link rel="preload" as="image" href="/static/assets/bg-1.jpg"/>
   <script>
     window.GEOHAZARD_USE_MOCK = (function(){ try { return new URL(location.href).searchParams.get('mock') === '1'; } catch(e){ return false; } })();
     // API 同源相对路径：后端托管前端时 fetch('/analyze') 同源；8080独立服务可手动设 GEOHAZARD_API_BASE
     window.GEOHAZARD_API_BASE = window.GEOHAZARD_API_BASE || '';
   </script>
 </head>
-<body>
+<body data-theme="v3-engineering">
   <header class="topbar">
     <div class="topbar__inner">
       <div>

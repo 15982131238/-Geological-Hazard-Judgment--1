@@ -1,0 +1,292 @@
+/* ==========================================================================
+   地灾隐患智能判读系统 v3.0 — 蓝白精密工程视觉主题层
+   说明：仅做视觉换血、去背景图降噪与排版升级，不破坏既有 JS 绑定的 DOM 结构
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body[data-theme="v3-engineering"] {
+  background-color: var(--v3-bg-canvas) !important;
+  background-image: none !important;
+  color: var(--v3-text-primary);
+  font-family: var(--v3-font-sans);
+  font-size: var(--v3-text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 强制屏蔽任何残余背景图层，杜绝户外反光与对比度下降 */
+body[data-theme="v3-engineering"] .bg-layer,
+body[data-theme="v3-engineering"] .bg-slideshow,
+body[data-theme="v3-engineering"] .hero-bg,
+body[data-theme="v3-engineering"] .page-bg {
+  background-image: none !important;
+  background-color: var(--v3-bg-canvas) !important;
+}
+
+/* 等宽数字：桩号、坐标、金额、置信度、统计数字自动对齐 */
+.v3-tabular,
+.num-tabular,
+[data-numeric="true"],
+.cost-amount,
+.coord-value,
+.stake-value {
+  font-family: var(--v3-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   顶栏与导航：沉稳工程深蓝 / 清爽纯白分割
+   ========================================================================== */
+body[data-theme="v3-engineering"] header,
+body[data-theme="v3-engineering"] .topbar,
+body[data-theme="v3-engineering"] .app-header,
+body[data-theme="v3-engineering"] .v2-header {
+  background: linear-gradient(90deg, var(--v3-brand-900) 0%, var(--v3-brand-800) 100%) !important;
+  color: var(--v3-text-inverse) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--v3-shadow-xs);
+}
+
+body[data-theme="v3-engineering"] .topbar h1,
+body[data-theme="v3-engineering"] .app-header h1,
+body[data-theme="v3-engineering"] .v2-header h1,
+body[data-theme="v3-engineering"] .header-title {
+  color: var(--v3-text-inverse) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 顶部切换标签 / 子导航 */
+body[data-theme="v3-engineering"] .tab-bar,
+body[data-theme="v3-engineering"] .nav-tabs,
+body[data-theme="v3-engineering"] .v2-tabs {
+  background: var(--v3-bg-surface);
+  border-bottom: 1px solid var(--v3-border-base);
+  gap: var(--v3-space-2);
+}
+
+body[data-theme="v3-engineering"] .tab-btn,
+body[data-theme="v3-engineering"] .nav-tab,
+body[data-theme="v3-engineering"] .v2-tab {
+  color: var(--v3-text-secondary);
+  border-radius: var(--v3-radius-sm);
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-theme="v3-engineering"] .tab-btn:hover,
+body[data-theme="v3-engineering"] .nav-tab:hover,
+body[data-theme="v3-engineering"] .v2-tab:hover {
+  background: var(--v3-bg-hover);
+  color: var(--v3-brand-700);
+}
+
+body[data-theme="v3-engineering"] .tab-btn.active,
+body[data-theme="v3-engineering"] .nav-tab.active,
+body[data-theme="v3-engineering"] .v2-tab.active {
+  background: var(--v3-brand-50);
+  color: var(--v3-brand-600);
+  border-color: var(--v3-brand-100);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   卡片与工程色带容器（替代沉重玻璃拟态，保证强光清晰度）
+   ========================================================================== */
+body[data-theme="v3-engineering"] .card,
+body[data-theme="v3-engineering"] .panel,
+body[data-theme="v3-engineering"] .section-card,
+body[data-theme="v3-engineering"] .result-card,
+body[data-theme="v3-engineering"] .cost-card,
+body[data-theme="v3-engineering"] .v2-card {
+  background: var(--v3-bg-surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--v3-border-base) !important;
+  border-radius: var(--v3-radius-md);
+  box-shadow: var(--v3-shadow-card);
+  color: var(--v3-text-primary);
+}
+
+/* 左侧 4px 工程色带标准组件（供 Stage 2/3/6 卡片与结果分节复用） */
+.v3-stripe-card {
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-base);
+  border-left: 4px solid var(--v3-brand-600);
+  border-radius: var(--v3-radius-md);
+  padding: var(--v3-space-4);
+  box-shadow: var(--v3-shadow-card);
+}
+.v3-stripe-card[data-risk="critical"],
+.v3-stripe-card.risk-critical { border-left-color: var(--v3-risk-critical-fg); }
+.v3-stripe-card[data-risk="high"],
+.v3-stripe-card.risk-high     { border-left-color: var(--v3-risk-high-fg); }
+.v3-stripe-card[data-risk="medium"],
+.v3-stripe-card.risk-medium   { border-left-color: var(--v3-risk-medium-fg); }
+.v3-stripe-card[data-risk="low"],
+.v3-stripe-card.risk-low      { border-left-color: var(--v3-risk-low-fg); }
+
+/* ==========================================================================
+   国标四级风险徽章（高对比、一眼定级）
+   ========================================================================== */
+.v3-risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: var(--v3-radius-pill);
+  font-size: var(--v3-text-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.v3-risk-badge--critical {
+  color: var(--v3-risk-critical-fg);
+  background: var(--v3-risk-critical-bg);
+  border-color: var(--v3-risk-critical-bd);
+}
+.v3-risk-badge--high {
+  color: var(--v3-risk-high-fg);
+  background: var(--v3-risk-high-bg);
+  border-color: var(--v3-risk-high-bd);
+}
+.v3-risk-badge--medium {
+  color: var(--v3-risk-medium-fg);
+  background: var(--v3-risk-medium-bg);
+  border-color: var(--v3-risk-medium-bd);
+}
+.v3-risk-badge--low {
+  color: var(--v3-risk-low-fg);
+  background: var(--v3-risk-low-bg);
+  border-color: var(--v3-risk-low-bd);
+}
+
+/* ==========================================================================
+   按钮体系：主蓝 / 次白 / 危险红，清晰层级 + 44px 触控友好
+   ========================================================================== */
+body[data-theme="v3-engineering"] button,
+body[data-theme="v3-engineering"] .btn {
+  font-family: var(--v3-font-sans);
+  border-radius: var(--v3-radius-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+body[data-theme="v3-engineering"] .btn-primary,
+body[data-theme="v3-engineering"] button.primary {
+  background: var(--v3-brand-600) !important;
+  color: var(--v3-text-inverse) !important;
+  border: 1px solid var(--v3-brand-600) !important;
+  font-weight: 600;
+}
+
+body[data-theme="v3-engineering"] .btn-primary:hover:not(:disabled),
+body[data-theme="v3-engineering"] button.primary:hover:not(:disabled) {
+  background: var(--v3-brand-700) !important;
+  border-color: var(--v3-brand-700) !important;
+}
+
+body[data-theme="v3-engineering"] .btn-secondary,
+body[data-theme="v3-engineering"] button.secondary {
+  background: var(--v3-bg-surface) !important;
+  color: var(--v3-text-primary) !important;
+  border: 1px solid var(--v3-border-strong) !important;
+}
+
+body[data-theme="v3-engineering"] .btn-secondary:hover:not(:disabled),
+body[data-theme="v3-engineering"] button.secondary:hover:not(:disabled) {
+  background: var(--v3-brand-50) !important;
+  border-color: var(--v3-brand-500) !important;
+  color: var(--v3-brand-700) !important;
+}
+
+body[data-theme="v3-engineering"] .btn-danger,
+body[data-theme="v3-engineering"] button.danger {
+  background: var(--v3-risk-critical-bg) !important;
+  color: var(--v3-risk-critical-fg) !important;
+  border: 1px solid var(--v3-risk-critical-bd) !important;
+}
+
+body[data-theme="v3-engineering"] button:focus-visible,
+body[data-theme="v3-engineering"] input:focus-visible,
+body[data-theme="v3-engineering"] select:focus-visible,
+body[data-theme="v3-engineering"] textarea:focus-visible {
+  outline: 2px solid var(--v3-border-focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   表单输入、表格与弹窗：干净留白、易于扫读
+   ========================================================================== */
+body[data-theme="v3-engineering"] input[type="text"],
+body[data-theme="v3-engineering"] input[type="number"],
+body[data-theme="v3-engineering"] input[type="search"],
+body[data-theme="v3-engineering"] input[type="password"],
+body[data-theme="v3-engineering"] select,
+body[data-theme="v3-engineering"] textarea {
+  background: var(--v3-bg-surface);
+  color: var(--v3-text-primary);
+  border: 1px solid var(--v3-border-strong);
+  border-radius: var(--v3-radius-sm);
+  font-family: var(--v3-font-sans);
+}
+
+body[data-theme="v3-engineering"] input:focus,
+body[data-theme="v3-engineering"] select:focus,
+body[data-theme="v3-engineering"] textarea:focus {
+  border-color: var(--v3-border-focus);
+  box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.14);
+}
+
+body[data-theme="v3-engineering"] table {
+  border-collapse: collapse;
+  background: var(--v3-bg-surface);
+}
+
+body[data-theme="v3-engineering"] thead th {
+  background: var(--v3-bg-subtle);
+  color: var(--v3-text-secondary);
+  font-weight: 600;
+  font-size: var(--v3-text-xs);
+  border-bottom: 1px solid var(--v3-border-base);
+}
+
+body[data-theme="v3-engineering"] tbody tr {
+  border-bottom: 1px solid var(--v3-border-subtle);
+  transition: background-color 0.12s ease;
+}
+
+body[data-theme="v3-engineering"] tbody tr:hover {
+  background: var(--v3-brand-50);
+}
+
+body[data-theme="v3-engineering"] .modal-content,
+body[data-theme="v3-engineering"] .modal-card,
+body[data-theme="v3-engineering"] .dialog-card {
+  background: var(--v3-bg-surface) !important;
+  border: 1px solid var(--v3-border-base);
+  border-radius: var(--v3-radius-lg);
+  box-shadow: var(--v3-shadow-float);
+}
+
+/* ==========================================================================
+   打印 / 一页纸导出友好规范（去除阴影与无用背景）
+   ========================================================================== */
+@media print {
+  body[data-theme="v3-engineering"] {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .card, .panel, .v3-stripe-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
