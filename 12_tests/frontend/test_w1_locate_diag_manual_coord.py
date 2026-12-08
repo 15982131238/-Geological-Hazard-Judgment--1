@@ -26,7 +26,7 @@
 - A4 手动路径与 locate() 完全解耦（不走定位、不直接 POST），建点 POST {lat,lng}
   契约前后端双面结构锁定；HTTP 200 端到端属门禁 Playwright 面，本文件不判收
 - A5 版本三处同步钉死：index.html v2_map?v=27 / SW ASSETS '/static/v2_map.js?v=30' /
-  CACHE geohazard-v56（20261118 分支C 排版/触控地板，含注释链）。与 test_map_locate_toggle.py::test_b1_version_synced
+  CACHE geohazard-v57（20261118 分支C 排版/触控地板，含注释链）。与 test_map_locate_toggle.py::test_b1_version_synced
   同面互为登记——同一静态串两处锁定，任一 bump 须两处同步，收敛合并需门禁 owner 确认
 
 分工：与 test_w2_map_structure.py 的坐标系双向口径守卫（btnCreate.onclick 内无
@@ -392,7 +392,7 @@ def test_a4_create_point_post_contract_unchanged(pt):
 # ====== A5 版本三处同步钉死（v=25 / v39）======
 
 def test_a5_version_pins_three_places():
-    """index.html 挂载 v2_map?v=27、SW ASSETS 逐字同步、CACHE geohazard-v56 且
+    """index.html 挂载 v2_map?v=27、SW ASSETS 逐字同步、CACHE geohazard-v57 且
     注释链登记本次改动（与 test_map_locate_toggle.py::test_b1_version_synced
     同面登记，bump 须两处同步）。"""
     html = _read("index.html")
@@ -403,7 +403,7 @@ def test_a5_version_pins_three_places():
     assert '<script src="/static/v2_map.js?v=30"></script>' in html, \
         "index.html 应挂载 v2_map v25（G1：导出所选 docx→xlsx+照片列）"
     assert "'/static/v2_map.js?v=30'" in sw, "SW ASSETS 应逐字同步 v2_map v27（20261118 分支B bump）"
-    assert "const CACHE = 'geohazard-v56';" in sw, "CACHE 应为 v49（20261118 分支C·UX：顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 42→44）"
+    assert "const CACHE = 'geohazard-v57';" in sw, "CACHE 应为 v49（20261118 分支C·UX：顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 42→44）"
     assert "v35：⑧往返保留筛选+截断按total精判+结果列表失败重试+④加载失败中文映射" in sw, \
         "CACHE 注释链应登记 W2 删除/查询中心改动（注释链只前进不删旧）"
     assert "v39：" in sw and "xlsx 选择集" in sw, \

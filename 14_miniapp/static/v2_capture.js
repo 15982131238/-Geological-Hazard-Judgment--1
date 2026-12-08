@@ -224,13 +224,17 @@
         images: draftImages,
       };
       saveBtn.disabled = true;
-      fc.draftStore.save(draft).then(function () {
+      fc.draftStore.save(draft).then(function (saved) {
         saveBtn.disabled = false;
         stage4Tags = [];
         if (window.__ghz && window.__ghz.state) { window.__ghz.state.images = []; }
         G.renderThumbs();
         refreshStage4CaptureUi();
-        toast('已暂存离线草稿（断网不丢数据），联网后可一键同步');
+        if (saved && saved.quotaWarning) {
+          toast('已暂存；离线草稿已达 20 条，建议尽快「一键同步判读」释放空间');
+        } else {
+          toast('已暂存离线草稿（断网不丢数据），联网后可一键同步');
+        }
         refreshOfflineBar();
       }).catch(function (e) {
         saveBtn.disabled = false;
@@ -327,12 +331,16 @@
       exifGcj: CAP.exifGcj || null,
       images: draftImages,
     };
-    fc.draftStore.save(draft).then(function () {
+    fc.draftStore.save(draft).then(function (saved) {
       stage4Tags = [];
       if (window.__ghz && window.__ghz.state) { window.__ghz.state.images = []; }
       G.renderThumbs();
       refreshStage4CaptureUi();
-      toast(msg);
+      if (saved && saved.quotaWarning) {
+        toast(msg + '；离线草稿已达 20 条，建议尽快一键同步');
+      } else {
+        toast(msg);
+      }
       refreshOfflineBar();
     }).catch(function (e) {
       toast('暂存失败：' + esc(String(e && e.message || e)));
@@ -434,6 +442,8 @@
       // 遥测条明确标注 EXIF(WGS84) 坐标系，避免与高德 GCJ02 混淆；点位既有坐标
       // 与照片 EXIF 距离 >50m 时温和提示（不静默覆盖既有桩号坐标）
       var distanceHint = '';
+      // 坐标系同基准契约：EXIF(WGS84) 已转 GCJ02 存于 exifGcj，测点坐标（ptLatLng）
+      // 亦为 GCJ02（前端建点时 wgs84ToGcj02 后入库）——双方同系比对，严禁混算
       if (CAP.exifGcj && CAP.ptLatLng) {
         var dist = (fc.haversineMeters || Math.hypot) && fc.haversineMeters
           ? fc.haversineMeters(CAP.exifGcj.lat, CAP.exifGcj.lng, CAP.ptLatLng.lat, CAP.ptLatLng.lng)

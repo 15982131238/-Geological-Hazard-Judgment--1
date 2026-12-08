@@ -22,7 +22,7 @@
 5. 导出所选复用 doExport 的 fetchBlob/下载/错误分档（task_ids 选择集模式），
    不另造第二条 export.xlsx? 拼接（保持 buildQuery 单一来源的两处调用不变）。
 6. 版本联动：index.html styles v37 / v2_export v9、SW ASSETS 逐字同步、
-   CACHE geohazard-v56 且注释链登记本轮地图页 DOM 审计清零（保留 v42/v46 历史）
+   CACHE geohazard-v57 且注释链登记本轮地图页 DOM 审计清零（保留 v42/v46 历史）
    （v43/v44 为同批中间态，已收敛不单列；v41 等已发布记录保留）。
 """
 from __future__ import annotations
@@ -355,7 +355,7 @@ def test_a7_styles_and_version_pins():
     assert "v2_export.js?v=16" in html
     assert "'/static/styles.css?v=46'" in sw
     assert "'/static/v2_export.js?v=16'" in sw
-    assert "const CACHE = 'geohazard-v56';" in sw
+    assert "const CACHE = 'geohazard-v57';" in sw
     assert "v43：G1 ⑧批量操作 RCA 修复" in sw and "v2_export v9" in sw, \
         "v43 注释链应登记本轮 RCA 修复与 v9/styles v37"
     assert "v44：查询中心底部动作组改随文卡片" in sw
@@ -364,7 +364,7 @@ def test_a7_styles_and_version_pins():
     assert "查询中心批量勾选/全选/行与批量删除/导出所选" in sw
     assert "v46：" in sw and "UX 触控热区" in sw and "styles v39" in sw, \
         "注释链应前进到 v46（20261117 UX 触控热区：复选框 36px 热区，登记翻转）"
-    assert "v57：" not in sw, "不得残留更晚的中间态（20261127 用户反馈翻转登记：v50 为查询中心行信息层级 bump（标签去#前缀/人员右侧/删说明小字）合法 bump，哨兵顺延到 v51；上一轮 v49 为分支C 排版/触控地板 bump）"
+    assert "v58：" not in sw, "不得残留更晚的中间态（20261127 用户反馈翻转登记：v50 为查询中心行信息层级 bump（标签去#前缀/人员右侧/删说明小字）合法 bump，哨兵顺延到 v51；上一轮 v49 为分支C 排版/触控地板 bump）"
     assert "v41：G3 ⑥现场照片区块" in sw, "CACHE 注释链保留已发布 v41 记录"
 
     # 出口面保持逐字不变（既有测试钉死；新能力内部实现，不扩 __ghzV2Export）

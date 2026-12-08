@@ -301,6 +301,7 @@
     return {
       backend: "memory",
       async save(draft) {
+        if (map.size >= 20) draft.quotaWarning = true;   // 离线队列 ≥20 条：温和提醒尽快同步
         const id = draft.draftId || `draft_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
         const record = Object.assign({ retryCount: 0, lastError: "", savedAt: Date.now() }, draft, { draftId: id });
         map.set(id, record);
@@ -343,6 +344,8 @@
         const db = await openDb();
         const id = draft.draftId || `draft_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
         const record = Object.assign({ retryCount: 0, lastError: "", savedAt: Date.now() }, draft, { draftId: id });
+        const cnt = await this.count();
+        if (cnt >= 20) record.quotaWarning = true;   // 离线队列 ≥20 条：温和提醒尽快同步
         return new Promise((resolve, reject) => {
           const tx = db.transaction(IDB_STORE, "readwrite");
           tx.objectStore(IDB_STORE).put(record);
