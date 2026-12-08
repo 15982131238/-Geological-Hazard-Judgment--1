@@ -37,6 +37,12 @@
       window.__ghz.state.images = [];
       window.__ghz.state.description = '';
     }
+    // Stage 4.1：切换点位/重进采图页时强制重置 EXIF 坐标缓存——杜绝 1 号边坡的
+    // GPS 坐标串台污染到 2 号边坡（若 2 号图无 EXIF）
+    CAP.exifWgs84 = null;
+    CAP.exifGcj = null;
+    CAP.ptLatLng = null;
+    stage4Tags = [];
     // 跨项目串扰守卫（评审 W3#13）：pid 变化时丢弃旧项目的在跑任务态——
     // 否则 restoreOrIdle 会把项目 1 的轮询搬进项目 2 的屏（主按钮被旧任务禁用、
     // 完成跳转把两项目 id 拼进同一路由）
@@ -95,6 +101,7 @@
     bindTags(pid);
     bindStart();
     bindStage4();
+    watchThumbsForStage4();
     refreshOfflineBar();
 
     // 点位信息常显（定稿⑤：判别结果自动挂该点位）；无 ptid 时先选点位
@@ -111,6 +118,12 @@
       var p = (r && r.point) || {};
       CAP.ptid = ptid;   // URL 直进（建点后自动进入/继续判别）与手选点位共用：锁定归属
       CAP.ptCode = p.code || '';
+      // Stage 4.1：记录点位既有 GCJ02 坐标，作为「照片距当前测点约 X m」提示基准
+      if (Number(p.lat) && Number(p.lng)) {
+        CAP.ptLatLng = { lat: Number(p.lat), lng: Number(p.lng) };
+      } else {
+        CAP.ptLatLng = null;
+      }
       var el = $('capTitle');
       if (el) el.textContent = '判别 · ' + (p.code || '');
       var box = $('capPointBox');
@@ -197,17 +210,18 @@
       var G = window.__ghz;
       var ready = (G.state.images || []).filter(function (im) { return im.status === 'ready'; });
       if (!ready.length) { toast('当前没有已就绪图片可暂存'); return; }
-      var blobs = ready.map(function (im, i) {
-        var buf = atob(im.b64), arr = new Uint8Array(buf.length);
-        for (var k = 0; k < buf.length; k++) arr[k] = buf.charCodeAt(k);
-        return new Blob([arr], { type: 'image/jpeg' });
+      var draftImages = ready.map(function (im, i) {
+        return { name: 'draft-' + (i + 1) + '.jpg', b64: im.b64 };
       });
       var draft = {
         pid: CAP.pid, ptid: CAP.ptid || null, ptCode: CAP.ptCode || '',
+        description: ($('capDesc') && $('capDesc').value) || '',
         note: ($('capDesc') && $('capDesc').value) || '',
+        conditionTags: stage4Tags.slice(),
         tags: (CAP.tags || []).slice(),
+        exifWgs84: CAP.exifWgs84 || null,
         exifGcj: CAP.exifGcj || null,
-        images: blobs.map(function (blob, i) { return { name: 'draft-' + (i + 1) + '.jpg', blob: blob }; }),
+        images: draftImages,
       };
       saveBtn.disabled = true;
       fc.draftStore.save(draft).then(function () {
@@ -215,9 +229,7 @@
         stage4Tags = [];
         if (window.__ghz && window.__ghz.state) { window.__ghz.state.images = []; }
         G.renderThumbs();
-        paintSlots(0);
-        var desc = $('capDesc');
-        if (desc) { desc.value = ''; var cnt = $('capCnt'); if (cnt) cnt.textContent = '0'; }
+        refreshStage4CaptureUi();
         toast('已暂存离线草稿（断网不丢数据），联网后可一键同步');
         refreshOfflineBar();
       }).catch(function (e) {
@@ -234,7 +246,13 @@
         syncBtn.textContent = '同步中 ' + prog.index + '/' + prog.total + '…';
       }).then(function (res) {
         syncBtn.disabled = false; syncBtn.textContent = '📥 一键同步判读';
-        toast('同步完成：成功 ' + res.synced + ' 条' + (res.failed ? '，失败 ' + res.failed + ' 条（已保留待重试）' : ''));
+        if (res.authAborted) {
+          toast('登录态已过期，请重新登录后同步（' + res.total + ' 条草稿已全部保留）');
+        } else if (res.busy) {
+          toast('同步正在进行中，请勿重复点击');
+        } else {
+          toast('同步完成：成功 ' + res.synced + ' 条' + (res.failed ? '，失败 ' + res.failed + ' 条（已保留待重试）' : ''));
+        }
         refreshOfflineBar();
       }).catch(function (e) {
         syncBtn.disabled = false; syncBtn.textContent = '📥 一键同步判读';
@@ -287,11 +305,54 @@
     }).catch(function () {});
   }
 
+  // Stage 4.1：收集当前采图现场 → 离线草稿（含 EXIF 双坐标、工况胶囊、描述、图片 Blob）
+  function saveCurrentAsOfflineDraft(msg) {
+    var G = window.__ghz;
+    var ready = (G.state.images || []).filter(function (im) { return im.status === 'ready'; });
+    if (!ready.length) { toast(msg + '（无已就绪图片，未暂存）'); return; }
+    var fc = window.V3FieldCapture;
+    var desc = $('capDesc');
+    // Stage 4.1：草稿图片改存 b64 字符串（100% 结构化序列化安全）——实测 Blob 经
+    // IndexedDB 往返后在同步执行瞬间退化为普通 Object，FormData.append 报错
+    var draftImages = ready.map(function (im, i) {
+      return { name: 'draft-' + (i + 1) + '.jpg', b64: im.b64 };
+    });
+    var draft = {
+      pid: CAP.pid, ptid: CAP.ptid || null, ptCode: CAP.ptCode || '',
+      description: (desc && desc.value) || '',
+      note: (desc && desc.value) || '',
+      conditionTags: stage4Tags.slice(),
+      tags: (CAP.tags || []).slice(),
+      exifWgs84: CAP.exifWgs84 || null,
+      exifGcj: CAP.exifGcj || null,
+      images: draftImages,
+    };
+    fc.draftStore.save(draft).then(function () {
+      stage4Tags = [];
+      if (window.__ghz && window.__ghz.state) { window.__ghz.state.images = []; }
+      G.renderThumbs();
+      refreshStage4CaptureUi();
+      toast(msg);
+      refreshOfflineBar();
+    }).catch(function (e) {
+      toast('暂存失败：' + esc(String(e && e.message || e)));
+    });
+  }
+
   // 草稿同步上传：复用 start() 的「uploads → 建任务 → run」真实链路
   async function uploadDraft(draft) {
-    var uploads = (draft.images || []).map(function (blob, i) {
+    var uploads = (draft.images || []).map(function (img, i) {
       var form = new FormData();
-      form.append('files', blob, 'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6) + '-' + i + '.jpg');
+      if (img.blob instanceof Blob) {
+        form.append('files', img.blob, 'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6) + '-' + i + '.jpg');
+      } else if (img.b64) {
+        var buf = atob(img.b64), arr = new Uint8Array(buf.length);
+        for (var k = 0; k < buf.length; k++) arr[k] = buf.charCodeAt(k);
+        form.append('files', new Blob([arr], { type: 'image/jpeg' }),
+          'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6) + '-' + i + '.jpg');
+      } else {
+        throw new Error('draft_image_missing: images[' + i + ']');
+      }
       return callApi('/api/v2/uploads', { method: 'POST', body: form }, 120000);
     });
     var savedList = await Promise.all(uploads);
@@ -303,7 +364,8 @@
       body: JSON.stringify({
         image_hashes: hashes, project_id: Number(draft.pid), point_id: Number(draft.ptid),
         tags: draft.tags || [],
-        metadata: { user_question: draft.note || '请判断该边坡的地质灾害风险', description: draft.note }
+        metadata: { user_question: draft.note || '请判断该边坡的地质灾害风险', description: draft.note,
+          exif_wgs84: draft.exifWgs84 || null, exif_gcj02: draft.exifGcj || null }
       })
     }, 30000);
     if (!t || !t.task_id) throw new Error('建任务失败');
@@ -352,11 +414,16 @@
       chain = chain.then(function () {
         return fc.prepareFieldPhoto(f, {}).then(function (res) {
           results.push(res);
-          if (res.exif && res.exif.wgs84_lat != null && window.__ghzWgs84) {
-            try {
-              var gcj = window.__ghzWgs84.wgs84ToGcj02(res.exif.wgs84_lon, res.exif.wgs84_lat);
-              CAP.exifGcj = { lat: gcj.lat, lng: gcj.lng };   // 供核对拍摄位置（GCJ02，与图同系）
-            } catch (e) {}
+          if (res.exif && res.exif.wgs84_lat != null) {
+            // Stage 4.1：WGS84 与 GCJ02 双份缓存——前者进提交载荷/草稿（明确标注坐标系），
+            // 后者仅用于与既有测点（GCJ02）做距离比对
+            CAP.exifWgs84 = { lat: res.exif.wgs84_lat, lng: res.exif.wgs84_lon };
+            if (window.__ghzWgs84) {
+              try {
+                var gcj = window.__ghzWgs84.wgs84ToGcj02(res.exif.wgs84_lon, res.exif.wgs84_lat);
+                CAP.exifGcj = { lat: gcj.lat, lng: gcj.lng };
+              } catch (e) {}
+            }
           }
         });
       });
@@ -364,7 +431,15 @@
     chain.then(function () {
       var okFiles = results.map(function (r) { return r.file; });
       if (okFiles.length) G.addImages(okFiles);
-      paintSlots(results.length);
+      // 遥测条明确标注 EXIF(WGS84) 坐标系，避免与高德 GCJ02 混淆；点位既有坐标
+      // 与照片 EXIF 距离 >50m 时温和提示（不静默覆盖既有桩号坐标）
+      var distanceHint = '';
+      if (CAP.exifGcj && CAP.ptLatLng) {
+        var dist = (fc.haversineMeters || Math.hypot) && fc.haversineMeters
+          ? fc.haversineMeters(CAP.exifGcj.lat, CAP.exifGcj.lng, CAP.ptLatLng.lat, CAP.ptLatLng.lng)
+          : null;
+        if (dist != null && dist > 50) distanceHint = ' · 照片距当前测点约 ' + dist + ' m（如需更新坐标请人工核对）';
+      }
       if (telemetry) {
         telemetry.innerHTML = results.map(function (r) {
           var bits = [];
@@ -372,14 +447,58 @@
           else if (r.skipReason === 'already_compact') bits.push('已紧凑，免压直传');
           else if (r.skipReason === 'tiny_image_preserved' || r.skipReason === 'tiny_dimension_preserved') bits.push('极小图原样保留');
           else bits.push('原样直传');
-          if (r.exif && r.exif.wgs84_lat != null) bits.push('已识别 EXIF 坐标 ' + r.exif.wgs84_lat + ', ' + r.exif.wgs84_lon);
+          if (r.exif && r.exif.wgs84_lat != null) bits.push('已识别 EXIF(WGS84) 坐标 ' + r.exif.wgs84_lat + ', ' + r.exif.wgs84_lon);
           return '<span class="v3-photo-telemetry__tag">' + esc(bits.join(' · ')) + '</span>';
         }).join('');
         telemetry.hidden = false;
+        if (distanceHint) {
+          telemetry.innerHTML += '<span class="v3-photo-telemetry__tag">' + esc(distanceHint) + '</span>';
+        }
       }
+      // 注意：此处不调 refreshStage4CaptureUi——G.addImages 内部 FileReader 异步读图，
+      // 此刻 state.images 尚未入列，抢跑刷新会误清遥测（0 张判定）；#thumbs 的
+      // MutationObserver 会在缩略图渲染完成后触发正确的 refreshStage4CaptureUi。
     }).catch(function () {
       G.addImages(files);   // 引擎异常回退：绝不阻断上传
       if (telemetry) telemetry.hidden = true;
+    });
+  }
+
+  // Stage 4.1 单一真相源刷新：选图后 / 删缩略图后 / 暂存草稿后 / 提交成功后 /
+  // 重进采图页统一调用——严格按真实图片数点亮槽位；图片归零时彻底清零 EXIF
+  // 缓存、隐藏遥测条并重置工况胶囊，杜绝跨点位坐标与工况串台。
+  function refreshStage4CaptureUi() {
+    var G = window.__ghz;
+    var imgs = (G && G.state && G.state.images) || [];
+    paintSlots(imgs.length);
+    if (imgs.length === 0) {
+      CAP.exifWgs84 = null;
+      CAP.exifGcj = null;
+      stage4Tags = [];
+      var bar = $('v3PhotoTelemetry');
+      if (bar) { bar.innerHTML = ''; bar.hidden = true; }
+      var grid = $('v3CapsulesGrid');
+      if (grid) {
+        grid.querySelectorAll('.v3-capsule-btn.is-selected').forEach(function (b2) {
+          b2.classList.remove('is-selected');
+        });
+      }
+      var desc = $('capDesc');
+      if (desc && /^\[现场工况：[^\]]*\]\s*\n?/.test(desc.value)) {
+        desc.value = desc.value.replace(/^\[现场工况：[^\]]*\]\s*\n?/, '');
+        var cnt = $('capCnt');
+        if (cnt) cnt.textContent = desc.value.length;
+      }
+    }
+  }
+
+  // #thumbs 删缩略图（app.js renderThumbs 的 .thumb__rm）后反向联动：以
+  // MutationObserver 监听子树变化，避免侵入 app.js 既有删图逻辑
+  function watchThumbsForStage4() {
+    var thumbs = $('thumbs');
+    if (!thumbs || typeof MutationObserver !== 'function') return;
+    new MutationObserver(function () { refreshStage4CaptureUi(); }).observe(thumbs, {
+      childList: true, subtree: true,
     });
   }
 
@@ -486,6 +605,12 @@
     var ready = (G.state.images || []).filter(function (im) { return im.status === 'ready'; });
     if (!CAP.ptid) { toast('请先选择点位'); return; }
     if (!ready.length) { toast('请先上传至少 1 张有效（已就绪）图片'); return; }
+    // Stage 4.1 断网兜底：外业第一反应是点「开始识别」——断网时自动转存离线
+    // 草稿箱（照片 Blob + 文字 + 工况 + EXIF 坐标全量保留），绝不白跑一趟
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      saveCurrentAsOfflineDraft('当前无网络，已自动转存到离线草稿箱（联网后可一键同步）');
+      return;
+    }
     var btn = $('capStart');
     btn.disabled = true; btn.textContent = '提交中…';
     var desc = ($('capDesc').value || '').trim();
@@ -508,7 +633,8 @@
         body: JSON.stringify({
           image_hashes: hashes, project_id: Number(CAP.pid), point_id: Number(CAP.ptid),
           tags: CAP.tags || [],
-          metadata: { user_question: desc || '请判断该边坡的地质灾害风险', description: desc }
+          metadata: { user_question: desc || '请判断该边坡的地质灾害风险', description: desc,
+            exif_wgs84: CAP.exifWgs84 || null, exif_gcj02: CAP.exifGcj || null }
         })
       }, 30000);
     }).then(function (t) {
@@ -521,6 +647,12 @@
       renderPolling();
       startPoll();
     }).catch(function (e) {
+      // Stage 4.1 断网自动兜底：网络中断错误自动转存离线草稿（照片+文字+工况+EXIF 全量）
+      var fc = window.V3FieldCapture;
+      if (fc && fc.isNetworkOfflineError && fc.isNetworkOfflineError(e)) {
+        saveCurrentAsOfflineDraft('网络连接中断，已自动转存到离线草稿箱（联网后可一键同步）');
+        return;
+      }
       btn.disabled = false; btn.textContent = '开始识别 · 约1分钟';
       $('capResult').innerHTML = '<div class="card"><div class="err-box">'
         + esc(String(e.message || e)) + '</div>'

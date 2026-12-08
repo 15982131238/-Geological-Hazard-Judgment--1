@@ -378,40 +378,81 @@
     };
   }
 
+  /** 计算两组 WGS84 坐标球面距离（米），用于判断照片 EXIF 与既有测点偏差 */
+  function haversineMeters(lat1, lon1, lat2, lon2) {
+    const nums = [lat1, lon1, lat2, lon2].map(Number);
+    if (nums.some((n) => !Number.isFinite(n))) return null;
+    const R = 6371000;
+    const toRad = (d) => (d * Math.PI) / 180;
+    const dLat = toRad(nums[2] - nums[0]);
+    const dLon = toRad(nums[3] - nums[1]);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(nums[0])) * Math.cos(toRad(nums[2])) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  /** 判断是否为断网/网络中断错误，供主提交按钮自动转存离线草稿使用 */
+  function isNetworkOfflineError(err) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return true;
+    const msg = String((err && err.message) || err || "");
+    return /Failed to fetch|NetworkError|Load failed|ERR_INTERNET_DISCONNECTED|offline/i.test(msg);
+  }
+
+  let _syncLock = false;
+
   /**
-   * 逐条安全同步离线草稿：
-   *  - 仅在 uploadFn(draft) 成功 resolve 后才从草稿箱删除；
-   *  - 若某条上传失败，递增 retryCount、记录 lastError 并保留在本地，继续同步后续条目。
+   * 升级版安全同步队列（Stage 4.1）：
+   *  - 并发互斥锁（防弱网双击同一条草稿并发上传、建出重复任务）；
+   *  - 401/403 鉴权失效快速熔断：立即停止并保留全部草稿，后续条目不递增 retryCount。
    */
   async function syncAllDrafts(store, uploadFn, onProgress) {
-    const activeStore = store || defaultDraftStore;
-    const drafts = await activeStore.list();
-    let synced = 0;
-    let failed = 0;
-    const errors = [];
-
-    for (let i = 0; i < drafts.length; i++) {
-      const item = drafts[i];
-      if (typeof onProgress === "function") {
-        onProgress({ index: i + 1, total: drafts.length, draftId: item.draftId });
-      }
-      try {
-        await uploadFn(item);
-        await activeStore.remove(item.draftId);
-        synced += 1;
-      } catch (err) {
-        failed += 1;
-        const msg = (err && err.message) ? String(err.message) : String(err || "同步失败");
-        errors.push({ draftId: item.draftId, error: msg });
-        await activeStore.save(Object.assign({}, item, {
-          retryCount: (item.retryCount || 0) + 1,
-          lastError: msg,
-        }));
-      }
+    if (_syncLock) {
+      const cnt = await (store || defaultDraftStore).count();
+      return { total: cnt, synced: 0, failed: 0, remaining: cnt, busy: true, authAborted: false, errors: [] };
     }
+    _syncLock = true;
+    try {
+      const activeStore = store || defaultDraftStore;
+      let synced = 0;
+      let failed = 0;
+      let authAborted = false;
+      const errors = [];
+      let drafts = [];
 
-    const remaining = await activeStore.count();
-    return { total: drafts.length, synced, failed, remaining, errors };
+      drafts = await activeStore.list();
+      for (let i = 0; i < drafts.length; i++) {
+        const item = drafts[i];
+        if (typeof onProgress === "function") {
+          onProgress({ index: i + 1, total: drafts.length, draftId: item.draftId });
+        }
+        try {
+          await uploadFn(item);
+          await activeStore.remove(item.draftId);
+          synced += 1;
+        } catch (err) {
+          const status = err && (err.status || err.statusCode);
+          const msg = (err && err.message) ? String(err.message) : String(err || "同步失败");
+          if (status === 401 || status === 403 || /\b401\b|\b403\b|未登录|登录已过期/.test(msg)) {
+            authAborted = true;
+            errors.push({ draftId: item.draftId, error: "登录态已过期，请重新登录后继续同步" });
+            break;
+          }
+          failed += 1;
+          errors.push({ draftId: item.draftId, error: msg });
+          await activeStore.save(Object.assign({}, item, {
+            retryCount: (item.retryCount || 0) + 1,
+            lastError: msg,
+          }));
+        }
+      }
+
+      const remaining = await activeStore.count();
+      return { total: drafts.length, synced, failed, remaining, busy: false, authAborted, errors };
+    } finally {
+      _syncLock = false;
+    }
   }
 
   const defaultDraftStore = createIndexedDbDraftStore();
@@ -428,6 +469,8 @@
     createIndexedDbDraftStore,
     draftStore: defaultDraftStore,
     syncAllDrafts,
+    haversineMeters,
+    isNetworkOfflineError,
   };
 
   if (typeof module !== "undefined" && module.exports) {

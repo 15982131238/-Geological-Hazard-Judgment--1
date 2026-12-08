@@ -190,6 +190,41 @@ def test_field_capture_engine_via_node():
       if (left.length !== 1 || left[0].draftId !== 'd2' || left[0].retryCount !== 1) {{
         throw new Error('Remaining draft state wrong: ' + JSON.stringify(left));
       }}
+
+      // 5. Stage 4.1：haversineMeters 精度 + isNetworkOfflineError 判定
+      if (fc.haversineMeters(30.89125, 103.65245, 30.89125, 103.65245) !== 0) {{
+        throw new Error('haversine same-point must be 0');
+      }}
+      const d2 = fc.haversineMeters(30.89, 103.65, 30.90, 103.66);
+      if (d2 === null || d2 < 1000 || d2 > 3000) throw new Error('haversine range wrong: ' + d2);
+      if (fc.haversineMeters('nan', 0, 0, 0) !== null) throw new Error('haversine NaN must be null');
+      if (!fc.isNetworkOfflineError(new Error('Failed to fetch'))) throw new Error('offline err not detected');
+      if (!fc.isNetworkOfflineError(new TypeError('Failed to fetch'))) throw new Error('TypeError offline not detected');
+      if (fc.isNetworkOfflineError(new Error('409 conflict'))) throw new Error('non-offline misdetected');
+
+      // 6. Stage 4.1：syncAllDrafts 并发互斥锁
+      const store2 = fc.createMemoryDraftStore();
+      await store2.save({{ draftId: 'c1', note: 'slow' }});
+      const slow = async () => {{ await new Promise((r) => setTimeout(r, 120)); }};
+      const p1 = fc.syncAllDrafts(store2, slow);
+      const p2 = fc.syncAllDrafts(store2, slow);
+      const ra = await p1; const rb = await p2;
+      if (!rb.busy) throw new Error('concurrent sync must return busy: true');
+      if (ra.synced !== 1) throw new Error('first sync must complete: ' + JSON.stringify(ra));
+
+      // 7. Stage 4.1：401 鉴权失效快速熔断
+      const store3 = fc.createMemoryDraftStore();
+      await store3.save({{ draftId: 'a1' }});
+      await store3.save({{ draftId: 'a2' }});
+      const err401 = Object.assign(new Error('Unauthorized'), {{ status: 401 }});
+      const res3 = await fc.syncAllDrafts(store3, async (item) => {{
+        if (item.draftId === 'a1') throw err401;
+      }});
+      if (!res3.authAborted) throw new Error('401 must set authAborted');
+      if (res3.remaining !== 2) throw new Error('401 must keep all drafts: ' + res3.remaining);
+      const left3 = await store3.list();
+      const a2 = left3.find((x) => x.draftId === 'a2');
+      if (a2 && a2.retryCount !== 0) throw new Error('401 must not bump later retryCount');
       console.log('NODE_STAGE4_OK');
     }})().catch((e) => {{ console.error(e); process.exit(1); }});
     """

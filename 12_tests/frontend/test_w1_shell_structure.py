@@ -68,7 +68,7 @@ def test_index_html_mount_order_and_versions():
     assert 'auth_ui.js?v=26' in html, "auth_ui.js 应 bump 到 v=20（W3：导出 __ghzCurrentUser 供⑥修改按钮可见性）"
     assert 'v2_ui.js?v=9' in html, "v2_ui.js 应 bump 到 v=8（W2删除/查询中心：项目卡删除入口+map?focus 路由）"
     assert 'app.js?v=31' in html, "app.js 应 bump 到 v=29（W3：导出面扩展——⑤⑥复用内部能力）"
-    assert 'v2_capture.js?v=5' in html and 'v2_result.js?v=8' in html and 'v2_edit.js?v=3' in html,         "W3 三屏应以 v=1 挂载（v2_result v6：G3 收口删冗余返回按钮）"
+    assert 'v2_capture.js?v=6' in html and 'v2_result.js?v=8' in html and 'v2_edit.js?v=3' in html,         "W3 三屏应以 v=1 挂载（v2_result v6：G3 收口删冗余返回按钮）"
     assert 'v2_map.js?v=30' in html, "v2_map.js 应 bump 到 v=27（20261118 分支B：地图页 DOM 审计清零）"
     # 加载序：app.js → v2_ui.js → auth_ui.js（v2_ui 先加载、运行期动态取
     # window.__ghz.api，auth_ui.js 加载期覆写 api 才能对 v2_ui 生效）；
@@ -316,7 +316,7 @@ def test_hard_constraints_preserved(ui):
     # 评审 W1#5：SW 预缓存清单纳入 v2_ui.js（离线且本地无缓存首访不空白）
     sw = (STATIC / "geohazard-sw.js").read_text(encoding="utf-8")
     assert "'/static/v2_ui.js?v=" in sw  # W2 门禁改造：ASSETS 带版本化 URL
-    assert "'/static/v2_map.js?v=30'" in sw and "'/static/v2_capture.js?v=5'" in sw         and "'/static/v2_result.js?v=8'" in sw and "'/static/v2_edit.js?v=3'" in sw,         "W2/W3 新资产应随 bump 同步登记进 SW ASSETS（评审 W2 口径：bump 必同步）"
+    assert "'/static/v2_map.js?v=30'" in sw and "'/static/v2_capture.js?v=6'" in sw         and "'/static/v2_result.js?v=8'" in sw and "'/static/v2_edit.js?v=3'" in sw,         "W2/W3 新资产应随 bump 同步登记进 SW ASSETS（评审 W2 口径：bump 必同步）"
 
 
 def test_styles_css_new_classes():
