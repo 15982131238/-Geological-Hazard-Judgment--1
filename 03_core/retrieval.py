@@ -33,6 +33,10 @@ def _load_path_safety():
 
 
 _BM25 = _load_bm25()
+try:
+    from .kb_fts5 import FTS5KnowledgeStore as _FTS5KS
+except Exception:
+    _FTS5KS = None
 _PS = _load_path_safety()
 
 
@@ -172,3 +176,20 @@ class RetrievalService:
             return int(row[0]) if row else 0
         except Exception:
             return 0
+
+
+
+# Stage 5/6：默认 FTS5 库路径与条文溯源封装（供 v3_stage6_routes 与 Stage 6 前端抽屉）
+DEFAULT_FTS5_DB = _PS.resolve_relative("07_kb_index/kb_fts5.db")
+
+
+def get_standard_clause(chunk_id: str):
+    """按 chunk_id 精确溯源规范原文（模块级封装，路由直接调用）。"""
+    try:
+        return _FTS5KS(DEFAULT_FTS5_DB).get_chunk_by_id(chunk_id)
+    except Exception:
+        return None
+
+
+def get_default_fts5_db():
+    return DEFAULT_FTS5_DB

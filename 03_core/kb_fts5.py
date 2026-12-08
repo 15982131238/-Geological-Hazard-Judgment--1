@@ -251,6 +251,7 @@ class FTS5KnowledgeStore:
         top_k: int = 6,
         hazard_category: Optional[str] = None,
         exclude_stubs: bool = False,
+        max_per_doc: int = 2,
     ) -> List[Dict[str, Any]]:
         """毫秒级 BM25 + 公路地灾领域加权重排检索"""
         if not self.db_path.exists():
@@ -305,6 +306,24 @@ class FTS5KnowledgeStore:
             })
 
         results.sort(key=lambda r: r["score"], reverse=True)
+        # Stage 6 Step 0：跨规范多样性上限——同 doc_id 最多 max_per_doc 条，
+        # 不足 top_k 时再从剩余结果顺序补足（多规范并存优先，避免单文档扎堆）
+        if max_per_doc and max_per_doc > 0:
+            picked: List[Dict[str, Any]] = []
+            per_doc: Dict[str, int] = {}
+            overflow: List[Dict[str, Any]] = []
+            for r in results:
+                doc = r["doc_id"]
+                if per_doc.get(doc, 0) < max_per_doc:
+                    picked.append(r)
+                    per_doc[doc] = per_doc.get(doc, 0) + 1
+                else:
+                    overflow.append(r)
+            for r in overflow:
+                if len(picked) >= top_k:
+                    break
+                picked.append(r)
+            return picked[:top_k]
         return results[:top_k]
 
     def get_chunk_by_id(self, chunk_id: str) -> Optional[Dict[str, Any]]:

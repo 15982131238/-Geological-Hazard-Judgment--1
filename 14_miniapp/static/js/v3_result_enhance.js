@@ -1,0 +1,529 @@
+/**
+ * 地灾隐患智能判读系统 v3.0 — Stage 6 过程透明流与图文联动输出引擎（零依赖原生 JS）
+ * 暴露 window.V3ResultEnhance（同时支持 Node CommonJS 导出供自动化单测）
+ *
+ * 5 大核心能力：
+ *  1. 5 步专家分析透明进度条 + 支持 Bearer 鉴权的 fetch SSE 帧解析器；
+ *  2. 照片 SVG 病害标注叠加层（兼容数组/对象双坐标格式、防越界、开关标注、点击联动高亮证据）；
+ *  3. 规范标号胶囊 -> 调用 /api/v3/kb/clause 弹出右侧 V3Workspace 原文抽屉；
+ *  4. 动态追问现场参数卡 -> 50ms 调用 /api/v3/cost/recalculate 即时更新三档造价；
+ *  5. “AI 初判 vs 工程师复核”红蓝双轨留痕对比卡。
+ */
+(function (global) {
+  "use strict";
+
+  const PROGRESS_STEPS = [
+    { key: "vision",      label: "1. 视觉病害定位" },
+    { key: "rag",         label: "2. 公路规范检索" },
+    { key: "reasoning",   label: "3. 机理风险定级" },
+    { key: "cost_safety", label: "4. 方案造价校验" },
+    { key: "complete",    label: "5. 合规终检输出" },
+  ];
+
+  const SEVERITY_COLORS = {
+    critical: "#DC2626",
+    high:     "#EA580C",
+    medium:   "#CA8A04",
+    low:      "#16A34A",
+  };
+
+  function escapeHtml(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /** 将任意合法/半合法标注坐标安全归一化到 SVG 0..1000 坐标系，防止脏数据炸裂视图 */
+  function normalizeBboxTo1000(ann) {
+    if (!ann || typeof ann !== "object") return null;
+    let x1, y1, x2, y2;
+
+    const rawBox = ann.bbox || ann.box || ann.rect;
+    if (Array.isArray(rawBox) && rawBox.length >= 4) {
+      [x1, y1, x2, y2] = rawBox.map(Number);
+    } else if (rawBox && typeof rawBox === "object") {
+      if ("x1" in rawBox && "x2" in rawBox) {
+        x1 = Number(rawBox.x1); y1 = Number(rawBox.y1);
+        x2 = Number(rawBox.x2); y2 = Number(rawBox.y2);
+      } else if ("x" in rawBox && "w" in rawBox) {
+        x1 = Number(rawBox.x); y1 = Number(rawBox.y);
+        x2 = x1 + Number(rawBox.w); y2 = y1 + Number(rawBox.h || rawBox.height || 0);
+      } else if ("x" in rawBox && "width" in rawBox) {
+        x1 = Number(rawBox.x); y1 = Number(rawBox.y);
+        x2 = x1 + Number(rawBox.width); y2 = y1 + Number(rawBox.height || 0);
+      }
+    } else if ("x1" in ann && "x2" in ann) {
+      x1 = Number(ann.x1); y1 = Number(ann.y1);
+      x2 = Number(ann.x2); y2 = Number(ann.y2);
+    }
+
+    if ([x1, y1, x2, y2].some((v) => !Number.isFinite(v))) return null;
+
+    // 自动识别 0..1 归一化坐标与 0..1000 坐标
+    const maxCoord = Math.max(Math.abs(x1), Math.abs(y1), Math.abs(x2), Math.abs(y2));
+    const scale = maxCoord <= 1.05 ? 1000 : maxCoord <= 100.5 ? 10 : 1;
+
+    const clamp = (v) => Math.max(0, Math.min(1000, Math.round(v * scale)));
+    const nx1 = clamp(Math.min(x1, x2));
+    const ny1 = clamp(Math.min(y1, y2));
+    const nx2 = clamp(Math.max(x1, x2));
+    const ny2 = clamp(Math.max(y1, y2));
+    const rw = Math.max(24, nx2 - nx1);
+    const rh = Math.max(24, ny2 - ny1);
+
+    return {
+      x: Math.min(nx1, 1000 - rw),
+      y: Math.min(ny1, 1000 - rh),
+      w: rw,
+      h: rh,
+    };
+  }
+
+  function normalizeSeverity(ann) {
+    const raw = String((ann && (ann.severity || ann.level || ann.risk)) || "").toLowerCase();
+    if (/critical|e4|极高|严重|red/.test(raw)) return "critical";
+    if (/high|e3|高|较重|orange/.test(raw)) return "high";
+    if (/low|e1|e0|低|轻微|green/.test(raw)) return "low";
+    return "medium";
+  }
+
+  /** 解析单个 SSE 文本块（event + data），供 fetch 流式消费器与单元测试共用 */
+  function parseSseBlock(block) {
+    const lines = String(block || "").split(/\r?\n/);
+    let eventName = "message";
+    const dataLines = [];
+    for (const line of lines) {
+      if (!line || line.startsWith(":")) continue;
+      if (line.startsWith("event:")) {
+        eventName = line.slice(6).trim();
+      } else if (line.startsWith("data:")) {
+        dataLines.push(line.slice(5).trim());
+      }
+    }
+    if (!dataLines.length) return null;
+    const rawData = dataLines.join("\n");
+    try {
+      return { event: eventName, data: JSON.parse(rawData) };
+    } catch (_err) {
+      return { event: eventName, data: { raw: rawData } };
+    }
+  }
+
+  /** 渲染 5 步专家分析透明进度轨道 HTML */
+  function renderProgressTrackHtml(activeStage, percent, message) {
+    const pct = Math.max(0, Math.min(100, Number(percent) || 0));
+    const activeIdx = Math.max(0, PROGRESS_STEPS.findIndex((s) => s.key === activeStage));
+    const stepsHtml = PROGRESS_STEPS.map((s, idx) => {
+      const cls = idx < activeIdx ? "is-done" : idx === activeIdx ? "is-active" : "";
+      return `<div class="v3-sse-step ${cls}" data-step-key="${s.key}">${escapeHtml(s.label)}</div>`;
+    }).join("");
+
+    return `
+      <div class="v3-sse-panel" role="status" aria-live="polite">
+        <div class="v3-sse-head">
+          <span class="v3-sse-msg">${escapeHtml(message || "正在执行多阶段公路地灾判读...")}</span>
+          <span class="v3-sse-pct v3-tabular">${pct}%</span>
+        </div>
+        <div class="v3-sse-bar"><div class="v3-sse-bar__fill" style="width:${pct}%"></div></div>
+        <div class="v3-sse-steps">${stepsHtml}</div>
+      </div>
+    `;
+  }
+
+  /** 使用 fetch + ReadableStream 消费需 Bearer 鉴权的 SSE 进度流 */
+  async function consumeProgressStream(url, headers, callbacks) {
+    const cbs = callbacks || {};
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const resp = await fetch(url, {
+      method: "GET",
+      headers: Object.assign({ Accept: "text/event-stream" }, headers || {}),
+      signal: controller ? controller.signal : undefined,
+    });
+    if (!resp.ok || !resp.body) {
+      throw new Error(`SSE stream unavailable (HTTP ${resp.status})`);
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const blocks = buffer.split("\n\n");
+      buffer = blocks.pop() || "";
+
+      for (const blk of blocks) {
+        const parsed = parseSseBlock(blk);
+        if (!parsed) continue;
+        if (parsed.event === "progress" && cbs.onProgress) cbs.onProgress(parsed.data);
+        else if (parsed.event === "complete" && cbs.onComplete) cbs.onComplete(parsed.data);
+        else if (parsed.event === "error" && cbs.onError) cbs.onError(parsed.data);
+        else if (parsed.event === "timeout" && cbs.onTimeout) cbs.onTimeout(parsed.data);
+      }
+    }
+    return { aborted: false };
+  }
+
+  /**
+   * 渲染“照片 SVG 病害标注叠加层”，并绑定双向高亮联动：
+   * 返回 { highlightIndex(idx) } 供右侧证据卡点击反向闪烁照片对应框。
+   */
+  function mountPhotoAnnotator(containerEl, imageUrl, annotations, onSelect) {
+    if (!containerEl || typeof document === "undefined") return { highlightIndex: () => {} };
+    const list = Array.isArray(annotations) ? annotations : [];
+    const normalized = list
+      .map((ann, idx) => ({
+        idx,
+        box: normalizeBboxTo1000(ann),
+        severity: normalizeSeverity(ann),
+        label: String((ann && (ann.label || ann.feature || ann.title)) || `病害特征 #${idx + 1}`),
+        evidenceId: ann && (ann.evidence_id || ann.evidence_index),
+        raw: ann,
+      }))
+      .filter((item) => item.box !== null);
+
+    containerEl.innerHTML = `
+      <div class="v3-annotator-stage">
+        <img class="v3-annotator-img" src="${escapeHtml(imageUrl)}" alt="现场病害核验图"/>
+        <svg class="v3-annotator-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="AI病害标注层"></svg>
+        <div class="v3-annotator-toolbar">
+          <span class="v3-annotator-count">${normalized.length ? `已定位 ${normalized.length} 处病害特征` : "原图模式（无坐标框）"}</span>
+          ${normalized.length ? '<button type="button" class="v3-annotator-toggle" data-toggle-svg>隐藏标注</button>' : ""}
+        </div>
+      </div>
+    `;
+
+    const svg = containerEl.querySelector(".v3-annotator-svg");
+    const svgNs = "http://www.w3.org/2000/svg";
+    const groupMap = new Map();
+
+    normalized.forEach((item) => {
+      const color = SEVERITY_COLORS[item.severity] || SEVERITY_COLORS.medium;
+      const { x, y, w, h } = item.box;
+      const tagText = `#${item.idx + 1} ${item.label.slice(0, 12)}`;
+      const tagW = Math.min(420, Math.max(120, tagText.length * 24 + 28));
+      const tagY = y >= 40 ? y - 36 : y + 4;
+
+      const g = document.createElementNS(svgNs, "g");
+      g.setAttribute("class", "v3-ann-group");
+      g.setAttribute("data-ann-idx", String(item.idx));
+      g.innerHTML = `
+        <rect class="v3-ann-rect" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"
+              fill="${color}22" stroke="${color}" stroke-width="6"/>
+        <rect x="${x}" y="${tagY}" width="${tagW}" height="34" rx="6" fill="${color}"/>
+        <text x="${x + 10}" y="${tagY + 24}" fill="#FFFFFF" font-size="22" font-weight="700">${escapeHtml(tagText)}</text>
+      `;
+      g.addEventListener("click", () => {
+        highlightIndex(item.idx);
+        if (typeof onSelect === "function") onSelect(item);
+      });
+      svg.appendChild(g);
+      groupMap.set(item.idx, g);
+    });
+
+    const toggleBtn = containerEl.querySelector("[data-toggle-svg]");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        const hidden = svg.style.display === "none";
+        svg.style.display = hidden ? "block" : "none";
+        toggleBtn.textContent = hidden ? "隐藏标注" : "显示标注";
+      });
+    }
+
+    function highlightIndex(targetIdx) {
+      groupMap.forEach((g, idx) => {
+        g.classList.toggle("is-highlighted", idx === targetIdx);
+      });
+    }
+
+    return { highlightIndex, count: normalized.length };
+  }
+
+  /** 渲染可点击规范溯源胶囊 HTML */
+  function renderNormChipsHtml(citations) {
+    const list = Array.isArray(citations) ? citations : [];
+    if (!list.length) return "";
+    return (
+      '<div class="v3-norm-chips" aria-label="可点击溯源规范条款">' +
+      list.map((c, idx) => {
+        const code = typeof c === "string" ? c : (c.standard_code || c.code || c.title || `规范依据 #${idx + 1}`);
+        const clause = typeof c === "object" && c.clause_no ? ` §${c.clause_no}` : "";
+        const chunkId = typeof c === "object" && c.chunk_id ? c.chunk_id : "";
+        return `<button type="button" class="v3-norm-chip" data-norm-chunk="${escapeHtml(chunkId)}" data-norm-query="${escapeHtml(code + clause)}">${escapeHtml(code + clause)}</button>`;
+      }).join("") +
+      "</div>"
+    );
+  }
+
+  /** 渲染“AI初判 vs 工程师复核”红蓝双轨留痕对比 HTML */
+  function renderReviewDiffHtml(reviewAudit) {
+    if (!reviewAudit || !reviewAudit.diff || !reviewAudit.diff.has_changes) return "";
+    const changes = Array.isArray(reviewAudit.diff.changes) ? reviewAudit.diff.changes : [];
+    const reviewer = escapeHtml(reviewAudit.reviewer || "复核工程师");
+    const reviewedAt = escapeHtml(String(reviewAudit.reviewed_at || "").slice(0, 16).replace("T", " "));
+    const rows = changes.map((c) => `
+      <div class="v3-diff-row">
+        <div class="v3-diff-field">${escapeHtml(c.label || c.field)}</div>
+        <div class="v3-diff-pair">
+          <div class="v3-diff-ai"><span class="v3-diff-tag">AI初判</span><s>${escapeHtml(c.ai_value)}</s></div>
+          <div class="v3-diff-human"><span class="v3-diff-tag">人工复核</span><span>${escapeHtml(c.verified_value)}</span></div>
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <details class="v3-diff-card">
+        <summary class="v3-diff-summary">
+          <span>已由 <b>${reviewer}</b> 复核${reviewedAt ? `（${reviewedAt}）` : ""} · 对比 AI 原判</span>
+          <span class="v3-diff-badge">${changes.length} 处修订</span>
+        </summary>
+        <div class="v3-diff-body">${rows}</div>
+      </details>
+    `;
+  }
+
+  /** 渲染现场实测参数 50ms 确定性重算卡片 HTML */
+  function renderRecalcPanelHtml(currentParams, isLocked) {
+    const p = currentParams || {};
+    const height = Number(p.slope_height_m) || 12;
+    const length = Number(p.affected_length_m) || 30;
+    const rock = String(p.rock_soil_type || "破碎岩体/节理发育");
+    const road = String(p.road_grade || "高速公路/国省干线主通道");
+    const disabledAttr = isLocked ? "disabled" : "";
+
+    return `
+      <div class="v3-recalc-card" data-v3-recalc-card>
+        <div class="v3-recalc-head">
+          <div>
+            <div class="v3-recalc-title">现场参数复核与造价即时重算</div>
+            <div class="v3-recalc-sub">基于实测几何与岩土条件确定性更新三档估算（无需重跑大模型）</div>
+          </div>
+          ${isLocked ? '<span class="v3-risk-badge v3-risk-badge--medium">已锁定不可修改</span>' : ""}
+        </div>
+        <div class="v3-recalc-grid">
+          <label class="v3-recalc-field">
+            <span>边坡/隐患高度 (m)</span>
+            <input type="number" min="2" max="120" step="1" value="${height}" data-recalc-field="slope_height_m" ${disabledAttr}/>
+          </label>
+          <label class="v3-recalc-field">
+            <span>影响路段长度 (m)</span>
+            <input type="number" min="5" max="500" step="5" value="${length}" data-recalc-field="affected_length_m" ${disabledAttr}/>
+          </label>
+          <label class="v3-recalc-field">
+            <span>岩土体特征</span>
+            <select data-recalc-field="rock_soil_type" ${disabledAttr}>
+              ${["软弱土体/松散堆积", "破碎岩体/节理发育", "中风化较完整岩体", "硬质完整岩体"].map((opt) =>
+                `<option value="${opt}" ${opt === rock ? "selected" : ""}>${opt}</option>`
+              ).join("")}
+            </select>
+          </label>
+          <label class="v3-recalc-field">
+            <span>公路等级与保通要求</span>
+            <select data-recalc-field="road_grade" ${disabledAttr}>
+              ${["高速公路/国省干线主通道", "一般县乡公路", "低交通量支线"].map((opt) =>
+                `<option value="${opt}" ${opt === road ? "selected" : ""}>${opt}</option>`
+              ).join("")}
+            </select>
+          </label>
+        </div>
+        <div class="v3-recalc-actions">
+          <button type="button" class="btn btn--primary" data-recalc-submit ${disabledAttr}>50ms 即时重算三档造价</button>
+          <span class="v3-recalc-status" data-recalc-status></span>
+        </div>
+        <div class="v3-recalc-output" data-recalc-output hidden></div>
+      </div>
+    `;
+  }
+
+  // Stage 6 接线：四大结果页增强（红蓝留痕/规范胶囊/50ms重算/SVG标注联动）
+  function mountStage6Enhancements(pid, taskId, task, mine) {
+    var enh = window.V3ResultEnhance;
+    var box = document.getElementById('resBox');
+    if (!enh || !box) return;
+    var pr = (task && task.professional_report) || {};
+    var isLocked = !!(task && task.finalized);
+
+    // -- 红蓝留痕折叠卡（置顶，有修订才渲染）--
+    var ext6 = (task && task.stage_extensions) || {};
+    var reviewAudit = ext6.review_audit || (task && task.review_audit) || null;
+    if (reviewAudit && reviewAudit.diff && reviewAudit.diff.has_changes) {
+      var dh = renderReviewDiffHtml(reviewAudit);
+      if (dh) box.insertAdjacentHTML('afterbegin', dh);
+    }
+
+    // -- 规范胶囊 --
+    var normRefs = (pr && pr.normative_references) || [];
+    if (normRefs.length) {
+      var citations = normRefs.map(function (x) {
+        return { standard_code: x.standard_number || '', clause_no: x.clause_no || '',
+                 chunk_id: x.chunk_id || '', title: x.standard_name || '' };
+      }).filter(function (c) { return c.standard_code; });
+      var chipsHtml = renderNormChipsHtml(citations);
+      var firstCard = box.querySelector('.card');
+      if (firstCard) firstCard.insertAdjacentHTML('afterend', chipsHtml);
+      box.querySelectorAll('.v3-norm-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var cid = chip.dataset.normChunk;
+          var q = chip.dataset.normQuery || chip.textContent;
+          var token = window.__ghzToken || '';
+          var url = cid ? '/api/v3/kb/clause/' + encodeURIComponent(cid)
+            : '/api/v3/kb/clause-lookup?q=' + encodeURIComponent(q);
+          fetch(url, { headers: { Authorization: 'Bearer ' + token } })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+            .then(function (d) {
+              var cl = d.clause || {};
+              if (window.V3Workspace && window.V3Workspace.openDrawer) {
+                window.V3Workspace.openDrawer({
+                  title: cl.standard_code || chip.textContent,
+                  subtitle: cl.standard_title || '',
+                  bodyHtml: '<div class="v3-stripe-card"><div style="white-space:pre-wrap;font-size:13px;line-height:1.7">'
+                    + escapeHtml(cl.text || '') + '</div></div>',
+                  footerHtml: '<button type="button" class="btn btn--secondary" data-drawer-close>Close</button>',
+                });
+              }
+            })
+            .catch(function (e) {
+              if (window.toast) window.toast('\u89c4\u8303\u83b7\u53d6\u5931\u8d25: ' + e.message);
+            });
+        });
+      });
+    }
+
+    // -- 50ms 确定性重算面板 --
+    var fieldParams = ((ext6.verified_payload || {}).field_parameters) || {};
+    var recalcHost = document.createElement('div');
+    recalcHost.innerHTML = renderRecalcPanelHtml(fieldParams, isLocked);
+    var shell = box.querySelector('#resShell');
+    if (shell && shell.parentElement) {
+      shell.parentElement.insertBefore(recalcHost, shell.nextSibling);
+    } else {
+      box.appendChild(recalcHost);
+    }
+    var submitBtn = recalcHost.querySelector('[data-recalc-submit]');
+    if (submitBtn) submitBtn.addEventListener('click', function () {
+      var params = {};
+      recalcHost.querySelectorAll('[data-recalc-field]').forEach(function (inp) {
+        params[inp.dataset.recalcField] = inp.value;
+      });
+      var statusEl = recalcHost.querySelector('[data-recalc-status]');
+      var outEl = recalcHost.querySelector('[data-recalc-output]');
+      if (statusEl) statusEl.textContent = '...';
+      var t0 = Date.now();
+      fetch('/api/v3/cost/recalculate', {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' },
+          window.__ghzToken ? { Authorization: 'Bearer ' + window.__ghzToken } : {}),
+        body: JSON.stringify({
+          record_id: taskId,
+          hazard_type: String((task.record && task.record.hazard) || ''),
+          urgency_level: String((task.record && task.record.urgency) || ''),
+          field_parameters: params,
+          ai_initial_snapshot: ext6.ai_initial_snapshot || undefined,
+          persist: !!mine && !isLocked,
+          reason: 'field params review',
+        }),
+      }).then(function (r) {
+        if (!r.ok) return r.json().then(function (d) { throw new Error(d.detail || ('HTTP ' + r.status)); });
+        return r.json();
+      }).then(function (d) {
+        var elapsed = Date.now() - t0;
+        var est = d.cost_estimation || {};
+        var plans = est.plans || {};
+        if (statusEl) statusEl.textContent = 'OK (' + elapsed + 'ms)';
+        if (outEl) {
+          outEl.hidden = false;
+          outEl.innerHTML = Object.keys(plans).map(function (k) {
+            var pl = plans[k];
+            return '<div style="margin:4px 0"><b>' + escapeHtml(pl.label) + '</b>: '
+              + escapeHtml(pl.min_wan) + '~' + escapeHtml(pl.max_wan) + '</div>';
+          }).join('') + '<div style="margin-top:6px;font-size:12px;color:var(--v3-text-muted)">'
+            + escapeHtml(est.basis_note || '') + '</div>';
+        }
+        var audit = d.review_audit;
+        if (audit) {
+          var oldCard = box.querySelector('.v3-diff-card');
+          var dh2 = renderReviewDiffHtml(audit);
+          if (dh2) { if (oldCard) oldCard.remove(); box.insertAdjacentHTML('afterbegin', dh2); }
+        }
+      }).catch(function (e) {
+        if (statusEl) statusEl.textContent = '';
+        if (window.toast) window.toast('\u91cd\u7b97\u5931\u8d25: ' + e.message);
+      });
+    });
+
+    // -- 照片 SVG 标注 + 证据条联动 --
+    var callApiLocal = (window.__ghz && window.__ghz.api) || null;
+    if (callApiLocal) {
+      callApiLocal('/api/v2/analysis-tasks/' + taskId + '/annotations', {}, 15000).then(function (r) {
+        var anns = (r && (r.annotations || r.boxes)) || [];
+        if (!Array.isArray(anns) || !anns.length) return;
+        var waitImg = setInterval(function () {
+          var first = document.querySelector('#resPhotosBody img');
+          if (!first || !first.src) { return; }
+          clearInterval(waitImg);
+          var stageCard = document.createElement('div');
+          stageCard.className = 'card';
+          stageCard.innerHTML = '<div class="card__label">AI annotations (click to link)</div>'
+            + '<div id="v3AnnotatorHost"></div><div id="v3EvidenceList" style="margin-top:10px"></div>';
+          var photoCard = box.querySelector('.res-photos');
+          if (photoCard && photoCard.parentElement) photoCard.parentElement.insertBefore(stageCard, photoCard);
+          var host = stageCard.querySelector('#v3AnnotatorHost');
+          var mounted = mountPhotoAnnotator(host, first.src, anns, function (item) {
+            var ev = document.querySelector('.v3-evidence-item[data-evidence-idx="' + item.idx + '"]');
+            if (ev) {
+              document.querySelectorAll('.v3-evidence-item.is-linked-active').forEach(function (x) { x.classList.remove('is-linked-active'); });
+              ev.classList.add('is-linked-active');
+              ev.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+          var evList = stageCard.querySelector('#v3EvidenceList');
+          if (evList && mounted.count) {
+            evList.innerHTML = anns.map(function (a, i) {
+              var sev = normalizeSeverity(a);
+              var label = escapeHtml(String(a.label || a.feature || ('#' + (i + 1))).slice(0, 24));
+              return '<div class="v3-evidence-item" data-evidence-idx="' + i + '" style="padding:7px 10px;border:1px solid var(--v3-border-subtle);border-radius:8px;margin-bottom:6px;cursor:pointer;font-size:13px">'
+                + '<b style="color:var(--v3-brand-700)">#' + (i + 1) + '</b> ' + label
+                + ' <span style="float:right;font-size:11px;color:var(--v3-text-muted)">' + sev + '</span></div>';
+            }).join('');
+            evList.querySelectorAll('.v3-evidence-item').forEach(function (ev) {
+              ev.addEventListener('click', function () {
+                var idx = Number(ev.dataset.evidenceIdx);
+                mounted.highlightIndex(idx);
+                evList.querySelectorAll('.v3-evidence-item').forEach(function (x) { x.style.background = ''; });
+                ev.style.background = 'var(--v3-brand-50)';
+              });
+            });
+          }
+        }, 300);
+      }).catch(function () { /* annotations fetch failed silently */ });
+    }
+  }
+
+  const api = {
+    PROGRESS_STEPS,
+    SEVERITY_COLORS,
+    escapeHtml,
+    normalizeBboxTo1000,
+    normalizeSeverity,
+    parseSseBlock,
+    renderProgressTrackHtml,
+    consumeProgressStream,
+    mountPhotoAnnotator,
+    renderNormChipsHtml,
+    renderReviewDiffHtml,
+    renderRecalcPanelHtml,
+    mountStage6Enhancements: mountStage6Enhancements,
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+  if (global) {
+    global.V3ResultEnhance = api;
+  }
+})(typeof window !== "undefined" ? window : globalThis);

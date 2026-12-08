@@ -367,4 +367,4 @@ def test_versions_consistent_across_index_sw_and_pin_tests():
     assert "v42：G3 ⑥结果页删除冗余底部" in sw
     assert "v46：" in sw and "UX 触控热区" in sw and "styles v39" in sw, \
         "注释链应前进到 v46（20261117 UX 触控热区：复选框 36px 热区等 A-tap high 清零）"
-    assert "v58：" not in sw, "不得残留更晚的中间态（20261208 Stage 4 登记：v55 为外业极简采图 bump（v3_capture css/v3_field_capture js/v2_capture v5——EXIF自动坐标+智能压图+3槽引导+8工况胶囊+离线草稿箱）合法 bump，哨兵顺延到 v56；上一轮 v54 为 Stage 3 工作台骨架 bump）"
+    assert "v59：" not in sw, "不得残留更晚的中间态（20261208 Stage 4 登记：v55 为外业极简采图 bump（v3_capture css/v3_field_capture js/v2_capture v5——EXIF自动坐标+智能压图+3槽引导+8工况胶囊+离线草稿箱）合法 bump，哨兵顺延到 v56；上一轮 v54 为 Stage 3 工作台骨架 bump）"

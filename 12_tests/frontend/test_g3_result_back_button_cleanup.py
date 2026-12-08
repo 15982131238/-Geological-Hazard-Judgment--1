@@ -91,17 +91,17 @@ def test_edit_and_rerun_buttons_keep_full_width_layout():
 def test_version_pins_after_cleanup():
     html = _read("index.html")
     sw = _read("geohazard-sw.js")
-    assert 'v2_result.js?v=8' in html, "index.html 应 bump v2_result.js?v=8（删冗余返回按钮）"
-    assert "'/static/v2_result.js?v=8'" in sw, "SW ASSETS 应逐字同步 v2_result v6"
+    assert 'v2_result.js?v=9' in html, "index.html 应 bump v2_result.js?v=9（删冗余返回按钮）"
+    assert "'/static/v2_result.js?v=9'" in sw, "SW ASSETS 应逐字同步 v2_result v6"
     # 20261118 分支C·断言翻转登记：CACHE v48→v49（styles v41→42）为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    assert "const CACHE = 'geohazard-v57';" in sw, "CACHE 应 bump 到 v49（20261118 分支C·UX：顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 42→44）"
+    assert "const CACHE = 'geohazard-v58';" in sw, "CACHE 应 bump 到 v49（20261118 分支C·UX：顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 42→44）"
     # 注释链前进到 v43（G1 RCA）；v42 的 G3 收口与 G1 批量/打回修复历史保留；
     # v41 照片区块与 v2_result v5 等已发布历史原文保留
     assert "v43：G1 ⑧批量操作 RCA 修复" in sw
     assert "v44：查询中心底部动作组改随文卡片" in sw
     assert "v42：G3 ⑥结果页删除冗余底部" in sw
     assert "v46：" in sw and "UX 触控热区" in sw, "注释链应前进到 v46（20261117 UX 触控热区）"
-    assert "v58：" not in sw, "不得残留更晚的中间态（20261127 用户反馈翻转登记：v50 为查询中心行信息层级 bump（标签去#前缀/人员右侧/删说明小字）合法 bump，哨兵顺延到 v51；上一轮 v49 为分支C 排版/触控地板 bump）"
+    assert "v59：" not in sw, "不得残留更晚的中间态（20261127 用户反馈翻转登记：v50 为查询中心行信息层级 bump（标签去#前缀/人员右侧/删说明小字）合法 bump，哨兵顺延到 v51；上一轮 v49 为分支C 排版/触控地板 bump）"
     assert "v41：G3 ⑥现场照片区块" in sw and "v2_result v5" in sw

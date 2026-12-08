@@ -1,0 +1,249 @@
+/* ==========================================================================
+   地灾隐患智能判读系统 v3.0 — Stage 6 透明流与图文联动结果页样式
+   ========================================================================== */
+
+/* 1. SSE 5 步专家分析透明进度轨道 */
+.v3-sse-panel {
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-brand-100);
+  border-left: 4px solid var(--v3-brand-600);
+  border-radius: var(--v3-radius-md);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--v3-shadow-card);
+}
+.v3-sse-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.v3-sse-msg { font-size: 13px; font-weight: 600; color: var(--v3-brand-800); }
+.v3-sse-pct { font-size: 14px; font-weight: 700; color: var(--v3-brand-600); }
+.v3-sse-bar {
+  height: 7px;
+  background: var(--v3-brand-50);
+  border-radius: var(--v3-radius-pill);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.v3-sse-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--v3-brand-600), var(--v3-brand-500));
+  transition: width 0.25s ease;
+}
+.v3-sse-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.v3-sse-step {
+  font-size: 11px;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: var(--v3-radius-xs);
+  background: var(--v3-bg-subtle);
+  color: var(--v3-text-muted);
+  border: 1px solid var(--v3-border-subtle);
+}
+.v3-sse-step.is-done {
+  background: var(--v3-status-success-bg);
+  color: var(--v3-status-success-fg);
+  border-color: var(--v3-risk-low-bd);
+}
+.v3-sse-step.is-active {
+  background: var(--v3-brand-600);
+  color: #FFFFFF;
+  border-color: var(--v3-brand-600);
+  font-weight: 600;
+}
+
+/* 2. 照片 SVG 病害标注叠加舞台 */
+.v3-annotator-stage {
+  position: relative;
+  width: 100%;
+  border-radius: var(--v3-radius-md);
+  overflow: hidden;
+  background: #0F172A;
+  border: 1px solid var(--v3-border-base);
+}
+.v3-annotator-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.v3-annotator-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.v3-ann-group { cursor: pointer; transition: opacity 0.15s ease; }
+.v3-ann-group.is-highlighted .v3-ann-rect {
+  stroke-width: 10;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+}
+.v3-annotator-toolbar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.v3-annotator-count,
+.v3-annotator-toggle {
+  pointer-events: auto;
+  background: rgba(15, 41, 74, 0.84);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--v3-radius-pill);
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.v3-annotator-toggle { cursor: pointer; }
+.v3-annotator-toggle:hover { background: var(--v3-brand-600); }
+
+/* 证据卡被图框联动选中时的脉冲高亮 */
+.v3-evidence-item.is-linked-active {
+  background: var(--v3-brand-50) !important;
+  border-color: var(--v3-brand-600) !important;
+  box-shadow: 0 0 0 2px rgba(21, 94, 239, 0.22);
+}
+
+/* 3. 可点击规范原文溯源胶囊 */
+.v3-norm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.v3-norm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--v3-radius-pill) !important;
+  background: var(--v3-brand-50);
+  color: var(--v3-brand-700);
+  border: 1px solid var(--v3-brand-100);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v3-norm-chip:hover {
+  background: var(--v3-brand-600);
+  color: #FFFFFF;
+  border-color: var(--v3-brand-600);
+}
+
+/* 4. 动态追问 50ms 确定性重算卡片 */
+.v3-recalc-card {
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-base);
+  border-left: 4px solid var(--v3-brand-700);
+  border-radius: var(--v3-radius-md);
+  padding: 14px 16px;
+  margin: 12px 0;
+  box-shadow: var(--v3-shadow-card);
+}
+.v3-recalc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.v3-recalc-title { font-size: 15px; font-weight: 700; color: var(--v3-text-primary); }
+.v3-recalc-sub   { font-size: 12px; color: var(--v3-text-muted); margin-top: 2px; }
+.v3-recalc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.v3-recalc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v3-text-secondary);
+}
+.v3-recalc-field input,
+.v3-recalc-field select { padding: 7px 10px; font-size: 13px; }
+.v3-recalc-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.v3-recalc-status  { font-size: 12px; color: var(--v3-status-success-fg); font-weight: 600; }
+.v3-recalc-output {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--v3-bg-subtle);
+  border: 1px solid var(--v3-border-base);
+  border-radius: var(--v3-radius-sm);
+  font-size: 13px;
+}
+
+/* 5. AI 初判 vs 工程师复核红蓝双轨留痕卡 */
+.v3-diff-card {
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-border-base);
+  border-left: 4px solid var(--v3-brand-600);
+  border-radius: var(--v3-radius-md);
+  padding: 10px 14px;
+  margin: 10px 0 14px;
+}
+.v3-diff-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--v3-text-primary);
+}
+.v3-diff-badge {
+  padding: 2px 9px;
+  border-radius: var(--v3-radius-pill);
+  background: var(--v3-brand-50);
+  color: var(--v3-brand-700);
+  font-size: 12px;
+  font-weight: 600;
+}
+.v3-diff-body { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.v3-diff-row {
+  padding: 8px 10px;
+  background: var(--v3-bg-subtle);
+  border-radius: var(--v3-radius-sm);
+  border: 1px solid var(--v3-border-subtle);
+}
+.v3-diff-field { font-size: 12px; font-weight: 700; color: var(--v3-text-secondary); margin-bottom: 5px; }
+.v3-diff-pair  { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
+.v3-diff-ai {
+  padding: 6px 8px;
+  background: var(--v3-risk-critical-bg);
+  color: var(--v3-risk-critical-fg);
+  border-radius: var(--v3-radius-xs);
+}
+.v3-diff-human {
+  padding: 6px 8px;
+  background: var(--v3-brand-50);
+  color: var(--v3-brand-800);
+  border-radius: var(--v3-radius-xs);
+  font-weight: 600;
+}
+.v3-diff-tag {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+@media (max-width: 720px) {
+  .v3-sse-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v3-recalc-grid,
+  .v3-diff-pair { grid-template-columns: 1fr; }
+}

@@ -132,8 +132,12 @@
     // （point.id → 记录列表，缺失 → 项目地图），保留单一返回出口即可。
 
     var box = $('resBox');
-    if (!box) return;   // 悬挂回调守卫
-    box.innerHTML = h;
+    if (!box) return;
+    var ext6 = (task && task.stage_extensions) || {};
+    var reviewAudit = ext6.review_audit || (task && task.review_audit) || null;
+    var reviewHtml = (window.V3ResultEnhance && reviewAudit)
+      ? window.V3ResultEnhance.renderReviewDiffHtml(reviewAudit) : '';
+    box.innerHTML = reviewHtml + h;
     $('resBack').onclick = function () {
       // 20261127 实测反馈（落地效果专家 high #2）：从查询中心点行进结果页后，返回
       // 原本硬编码回点位记录页（要回列表得再点 3 次）。改为感知来源：URL 带
@@ -153,8 +157,11 @@
       go(point.id ? ('p/' + pid + '/capture/' + point.id) : ('p/' + pid + '/map'));
     };
 
-    loadPhotos(taskId);   // G3：refs 独立请求，失败只降级照片区块（各 catch）
+    loadPhotos(taskId);
     foldDetail();
+    if (window.V3ResultEnhance && window.V3ResultEnhance.mountStage6Enhancements) {
+      window.V3ResultEnhance.mountStage6Enhancements(pid, taskId, task, mine);
+    }
   }
 
   // ====== 现场照片（G3）：image-refs → uploads blob → 缩略图网格 ======

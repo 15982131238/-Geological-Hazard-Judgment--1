@@ -2030,3 +2030,106 @@ async def update_task_status(task_id: str, request: Request, payload: Dict[str, 
     out = _update_task(task_id, _mut)   # 锁内读-改-写（评审 #1）；404 在 _read_task 短路
     _audit("status_update", task_id, {"status": "CANCELLED"})
     return out
+
+
+# =====================================================================
+# Stage 6 双入口装配：/api/v3 交互式输出与人机协同路由
+# app.py（生产入口）动态加载本模块后调用 mount_stage6(app)；
+# 测试入口可直接 app.include_router 或复用本装配。
+# =====================================================================
+def mount_stage6(app: FastAPI) -> None:
+    """装配 /api/v3 路由：鉴权/任务/记录/重算回调全部桥接真实实现。"""
+    import importlib as _il
+
+    s6 = _il.import_module("13_backend.v3_stage6_routes")
+
+    def _v3_auth(request: Request) -> Dict[str, Any]:
+        return _requester(request)   # 复用 Bearer 身份解析唯一入口（401 前置）
+
+    def _v3_get_task(task_id: str, _user: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        try:
+            task = _read_task(task_id)
+        except Exception:
+            return None
+        if not task:
+            return None
+        data = dict(task)
+        data["status"] = task.get("status") or ""
+        try:
+            am = _auth_module()
+            data["is_locked"] = am.has_pass_review(task_id)
+        except Exception:
+            data["is_locked"] = bool(task.get("finalized"))
+        ext = task.get("stage_extensions")
+        data["ai_initial_snapshot"] = ext.get("ai_initial_snapshot") if isinstance(ext, dict) else None
+        data["stage_extensions"] = ext if isinstance(ext, dict) else {}
+        return data
+
+    def _v3_get_record(record_id: str, user: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        # 记录挂载于任务（record 即 task.record 覆盖层），record_id == task_id
+        return _v3_get_task(record_id, user)
+
+    def _v3_update_record(record_id: str, patch: Dict[str, Any], _user: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        # 安全落盘到任务扩展 JSON 字段 stage_extensions（不破坏既有表结构/字段契约）
+        state: Dict[str, Any] = {"ok": False}
+
+        def _mut(task: Dict[str, Any]) -> Dict[str, Any]:
+            ext = task.get("stage_extensions")
+            if not isinstance(ext, dict):
+                ext = {}
+                task["stage_extensions"] = ext
+            ext.update(patch)
+            state["ok"] = True
+            return {"task_id": record_id}
+
+        try:
+            _update_task(record_id, _mut)
+        except HTTPException:
+            raise
+        except Exception:
+            return None
+        return patch if state.get("ok") else None
+
+    def _v3_cost_recalc(hazard_type: str, urgency: str,
+                        field_params: Dict[str, Any],
+                        base_cost: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        # 优先桥接 cost_engine.parametric_estimate（现场 items 明细时零幻觉确定性估算）；
+        # items 缺失/异常时返回 None → 路由层回退内置确定性区间估算器（三档纪律不破）。
+        try:
+            ce = _cost_engine_module()
+            items = field_params.get("items")
+            if not items or not isinstance(items, list):
+                return None
+            totals = ce.parametric_estimate(items)
+            low = round(float(totals.get("low_total") or 0), 1)
+            base = round(float(totals.get("base_total") or 0), 1)
+            high = round(float(totals.get("high_total") or 0), 1)
+            return {
+                "mode": "parametric",
+                "cost_readiness_level": "parametric_items",
+                "plans": {
+                    "A": {"label": "A档 · 应急排险与临时防护", "min_wan": max(1.0, low), "max_wan": max(2.0, base)},
+                    "B": {"label": "B档 · 常规推荐工程治理", "min_wan": max(3.0, base), "max_wan": max(6.0, high)},
+                    "C": {"label": "C档 · 永久高标综合根治", "min_wan": max(8.0, high * 1.5), "max_wan": max(15.0, high * 2.5)},
+                },
+                "recommended_range_text": f"{base}~{high} 万元",
+            }
+        except Exception:
+            return None
+
+    app.include_router(s6.create_stage6_router(
+        auth_dep=_v3_auth,
+        get_task_fn=_v3_get_task,
+        get_record_fn=_v3_get_record,
+        update_record_fn=_v3_update_record,
+        cost_recalc_fn=_v3_cost_recalc,
+    ))
+
+
+def _cost_engine_module():
+    """延迟加载 cost_engine（与 analyze_pipeline 同一加载来源）。"""
+    import importlib.util as _iu
+    spec = _iu.spec_from_file_location("core_cost_engine", str(_ROOT / "03_core" / "cost_engine.py"))
+    mod = _iu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod

@@ -684,9 +684,46 @@
     box.innerHTML =
       '<div class="card"><div class="loading"><div class="spinner"></div>'
       + '<div>专业分析进行中' + tag + '</div>'
+      + '<div id="v3SsePanelBox" style="margin:10px 0"></div>'
       + '<ul class="stage-list" id="capStages">' + G.STAGES.map(function (s) { return '<li>' + esc(s) + '…</li>'; }).join('') + '</ul>'
       + '<div class="loading__hint" id="capHint">多图与详细分析约需 1–2 分钟，可先离开本页，识别不受影响</div></div></div>';
     paintStages();
+
+    // Stage 6：5 步专家思维透明流（SSE + Bearer；异常静默，既有轮询仍是权威状态机）
+    var enh = window.V3ResultEnhance;
+    var token = window.__ghzToken;
+    if (enh && typeof window.__ghzToken === 'string' && window.__ghzToken) {
+      var panelHost = $('v3SsePanelBox');
+      if (panelHost) {
+        panelHost.innerHTML = enh.renderProgressTrackHtml('vision', 10, '1/5 任务已受理，准备提取现场照片病害特征...');
+        enh.consumeProgressStream(
+          '/api/v3/tasks/' + CAP.taskId + '/stream',
+          { Authorization: 'Bearer ' + window.__ghzToken },
+          {
+            onProgress: function (d) {
+              var panel = panelHost.querySelector('.v3-sse-panel');
+              if (!panel) return;
+              var nm = panel.querySelector('.v3-sse-msg');
+              var pc = panel.querySelector('.v3-sse-pct');
+              var fill = panel.querySelector('.v3-sse-bar__fill');
+              if (nm && d.message) nm.textContent = d.message;
+              if (pc) pc.textContent = (d.percent || 0) + '%';
+              if (fill) fill.style.width = (d.percent || 0) + '%';
+              var order = ['vision', 'rag', 'reasoning', 'cost_safety', 'complete'];
+              var cur = order.indexOf(d.stage);
+              panel.querySelectorAll('.v3-sse-step').forEach(function (st, i) {
+                st.classList.toggle('is-done', i < cur);
+                st.classList.toggle('is-active', i === cur);
+              });
+            },
+            onComplete: function () {
+              var fill = panelHost.querySelector('.v3-sse-bar__fill');
+              if (fill) fill.style.width = '100%';
+            }
+          }
+        ).catch(function () { /* SSE 异常静默：轮询兜底 */ });
+      }
+    }
     var sb = $('capStart');
     if (sb) { sb.disabled = true; sb.textContent = '分析中…'; }
   }
