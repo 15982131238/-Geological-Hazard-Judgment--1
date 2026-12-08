@@ -323,10 +323,24 @@ def create_stage6_router(
         working["cost_readiness_level"] = recalc_result.get("cost_readiness_level") or "calibrated_with_field_params"
 
         diff_report = compute_review_diff(ai_snapshot, working)
-        reviewer_name = (
-            user.get("real_name") or user.get("username") if isinstance(user, dict)
-            else getattr(user, "real_name", None) or getattr(user, "username", "工程师")
-        )
+        # 复核人解析：current_user() 返回 {uid, role, name}（project_auth.current_user
+        # 契约）；兼容 real_name/username 历史形态。禁止出现 "None" 展示（实机抓出）。
+        if isinstance(user, dict):
+            reviewer_name = (
+                user.get("real_name")
+                or user.get("username")
+                or user.get("name")
+                or ""
+            )
+        else:
+            reviewer_name = (
+                getattr(user, "real_name", None)
+                or getattr(user, "username", None)
+                or getattr(user, "name", None)
+                or ""
+            )
+        if not str(reviewer_name).strip():
+            reviewer_name = f"用户#{user.get('uid', '?')}" if isinstance(user, dict) else "工程师"
         review_audit = {
             "reviewer": str(reviewer_name),
             "reviewed_at": datetime.now(timezone.utc).isoformat(),

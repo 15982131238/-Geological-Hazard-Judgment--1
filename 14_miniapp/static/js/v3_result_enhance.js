@@ -460,8 +460,21 @@
     var callApiLocal = (window.__ghz && window.__ghz.api) || null;
     if (callApiLocal) {
       callApiLocal('/api/v2/analysis-tasks/' + taskId + '/annotations', {}, 15000).then(function (r) {
-        var anns = (r && (r.annotations || r.boxes)) || [];
-        if (!Array.isArray(anns) || !anns.length) return;
+        // 契约兼容：后端 GET /annotations 返回 {task_id, version, items:[...]}
+        // （app_v2.py task_annotations 直接展开 ann）；同时兼容纯数组与 boxes 两种历史形态。
+        var anns = [];
+        if (Array.isArray(r)) {
+          anns = r;
+        } else if (r && Array.isArray(r.items)) {
+          anns = r.items;
+        } else if (r && Array.isArray(r.annotations)) {
+          anns = r.annotations;
+        } else if (r && r.annotations && Array.isArray(r.annotations.items)) {
+          anns = r.annotations.items;
+        } else if (r && Array.isArray(r.boxes)) {
+          anns = r.boxes;
+        }
+        if (!anns.length) return;
         var tries = 0;
         var waitImg = setInterval(function () {
           var first = document.querySelector('#resPhotosBody img');

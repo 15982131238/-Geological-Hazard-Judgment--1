@@ -110,6 +110,50 @@ def test_stage6_router_recalc_lock_guard_and_sse_stream():
     assert client.get("/api/v3/tasks/missing_id/stream").status_code == 404
 
 
+def test_stage6_reviewer_name_never_none_for_current_user_contract():
+    """实机回归（Stage 6 终审抓出）：project_auth.current_user() 返回
+    {uid, role, name}，不含 real_name/username。复核人必须落到 name，
+    绝不能渲染成字符串 "None"。"""
+    records = {
+        "rec_a": {"id": "rec_a", "status": "ai_initial", "is_locked": False,
+                  "ai_initial_snapshot": {"urgency_level": "E3"}},
+    }
+
+    def make_client(user_obj):
+        app = FastAPI()
+        app.include_router(stage6_routes.create_stage6_router(
+            auth_dep=lambda: user_obj,
+            get_task_fn=lambda tid, _u: None,
+            get_record_fn=lambda rid, _u: records.get(rid),
+            update_record_fn=lambda rid, patch, _u: patch,
+        ))
+        return TestClient(app)
+
+    payload = {"record_id": "rec_a", "field_parameters": {"slope_height_m": 20},
+               "persist": True}
+
+    # 真实契约形态：{uid, role, name}
+    r = make_client({"uid": 7, "role": "user", "name": "lizhangong"}).post(
+        "/api/v3/cost/recalculate", json=payload)
+    assert r.status_code == 200
+    reviewer = r.json()["review_audit"]["reviewer"]
+    assert reviewer == "lizhangong", reviewer
+    assert "None" not in reviewer
+
+    # 历史形态仍兼容
+    r2 = make_client({"username": "zhanggong", "real_name": "张工"}).post(
+        "/api/v3/cost/recalculate", json=payload)
+    assert r2.json()["review_audit"]["reviewer"] == "张工"
+
+    # 完全没有名字字段时退化为 uid 兜底，也不得出现 "None"
+    r3 = make_client({"uid": 42, "role": "user"}).post(
+        "/api/v3/cost/recalculate", json=payload)
+    reviewer3 = r3.json()["review_audit"]["reviewer"]
+    assert reviewer3 == "用户#42", reviewer3
+    assert "None" not in reviewer3
+
+
+
 def test_fts5_diversity_cap_avoids_single_doc_domination(tmp_path):
     store = kb_fts5.FTS5KnowledgeStore(tmp_path / "div.db")
     chunks = [
