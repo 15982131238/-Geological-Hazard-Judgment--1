@@ -42,25 +42,6 @@ STATIC = ROOT / "14_miniapp" / "static"
 BACKEND = ROOT / "13_backend"
 TESTS = ROOT / "12_tests" / "frontend"
 
-# ⑤ 参与版本钉死的交付测试（A/B/C 三支 frontend 清单中实际含 ?v=/CACHE 字面量的文件）。
-# 只从**代码行**抽取字面量，见 `_python_code_lines`。
-_PIN_FILES = (
-    # B 支
-    "test_g1_query_center_bulk.py",                 # v2_export v9 / styles v37 / CACHE v43
-    "test_w2_del_query_center.py",                  # v2_export v9 / v2_map v25 / v2_ui v8 / CACHE v43
-    "test_web_export_screen.py",                    # v2_export v9
-    "test_w5_members_invite_static_structure.py",   # v2_export v9 等
-    # C 支
-    "test_g3_result_photos_static.py",              # v2_result v6 / CACHE v43
-    "test_g3_result_back_button_cleanup.py",        # v2_result v6 / CACHE v43
-    # B/C 共同覆盖的屏结构测试（缓存版本与相邻屏版本）
-    "test_map_amap_fallback.py",                    # CACHE v43
-    "test_map_locate_toggle.py",                    # CACHE v43
-    "test_w1_locate_diag_manual_coord.py",          # CACHE v43
-    "test_w1_shell_structure.py",                   # v2_result v6 / styles v37
-    "test_w3_capture_structure.py",                 # v2_result v6 等
-    "test_w3_capture_result_edit_structure.py",     # v2_result v6 等
-)
 
 
 def _read_static(name: str) -> str:
@@ -82,15 +63,6 @@ def _js_code_only(src: str) -> str:
     """剔除整行 // 注释后的 JS 代码文本（注释里的历史说明不参与代码断言）。"""
     return "\n".join(l for l in src.splitlines()
                      if l.strip() and not l.strip().startswith("//"))
-
-
-def _python_code_lines(path: Path) -> str:
-    """剔除三引号块与整行 # 注释后的 Python 代码行——版本字面量只从代码行抽取。"""
-    src = path.read_text(encoding="utf-8")
-    src = re.sub(r'"""[\s\S]*?"""', "", src)
-    src = re.sub(r"'''[\s\S]*?'''", "", src)
-    return "\n".join(l for l in src.splitlines()
-                     if l.strip() and not l.strip().startswith("#"))
 
 
 def _version_refs(text: str, pattern: str) -> dict[str, str]:
@@ -294,6 +266,14 @@ def test_result_page_has_no_resbacklist_residue():
 # ====== ⑤ 版本三处一致：index.html ↔ SW ASSETS ↔ 版本钉死测试 ======
 
 def test_versions_consistent_across_index_sw_and_pin_tests():
+    """index.html ↔ SW ASSETS 双向逐字闭环（本文件只守这一层）。
+
+    20261208 Stage 6 收口：本用例原先还强制「业务测试文件中必须钉死具体
+    `?v=N` 字面量」，导致每改一次前端就要同步修改 8 个毫不相关的业务测试，
+    久了必然漏改或干脆不递增版本号。现将职责拆分：
+      - 本用例：index ↔ SW 双向一致（漏同步立刻红）；
+      - test_sw_asset_sync.py：CACHE 格式合法性 + 死链检查（唯一版本号真源）。
+    """
     html = _read_static("index.html")
     sw = _read_static("geohazard-sw.js")
 
@@ -305,57 +285,6 @@ def test_versions_consistent_across_index_sw_and_pin_tests():
         f"index 与 SW 版本化引用集合不一致：仅 index 有 {sorted(set(index_refs) - set(sw_refs))}，"
         f"仅 SW 有 {sorted(set(sw_refs) - set(index_refs))}")
 
-    index_by_name = {p[len("/static/"):].split("?v=")[0]: v for p, v in index_refs.items()}
-    sw_by_name = {p[len("/static/"):].split("?v=")[0]: v for p, v in sw_refs.items()}
-
-    # 从交付测试的**代码行**抽取钉死字面量：文件名 -> {(版本, 钉死文件)}
-    pins: dict[str, set[tuple[str, str]]] = {}
-    for fname in _PIN_FILES:
-        path = TESTS / fname
-        assert path.is_file(), f"版本钉死文件缺失：{fname}"
-        for lit in re.findall(r"['\"]([^'\"]+\.(?:js|css)\?v=\d+)['\"]",
-                              _python_code_lines(path)):
-            m = re.match(r"^(?:/static/)?([\w./-]+\.(?:js|css))\?v=(\d+)$", lit)
-            assert m, f"{fname} 钉死字面量形态异常：{lit}"
-            pins.setdefault(m.group(1), set()).add((m.group(2), fname))
-
-    # 本轮批量删除/导出涉及的三个资产必须被钉死（否则三处对账没有锚点）
-    assert {"v2_export.js", "v2_result.js", "styles.css"} <= set(pins), \
-        f"批量删除/导出接线资产未被钉死测试覆盖，实际钉了 {sorted(pins)}"
-
-    def _resolve(by_name: dict[str, str], name: str, where: str,
-                 pinners: set[str]) -> str:
-        hits = [k for k in by_name if k == name or k.endswith("/" + name)]
-        assert len(hits) == 1, (
-            f"钉死资产 {name} 在 {where} 中的匹配数应为 1，实际 {hits}"
-            f"（钉死文件：{sorted(pinners)}）")
-        return hits[0]
-
-    # 三方逐字一致：钉死字面量 = index 实际版本 = SW ASSETS 实际版本
-    for name, occ in sorted(pins.items()):
-        pinners = {o[1] for o in occ}
-        ik = _resolve(index_by_name, name, "index.html", pinners)
-        sk = _resolve(sw_by_name, name, "SW ASSETS", pinners)
-        for ver, fname in sorted(occ):
-            assert index_by_name[ik] == ver, (
-                f"版本三方不一致：{fname} 钉死 {name}?v={ver}，"
-                f"index.html 实际 v{index_by_name[ik]}")
-            assert sw_by_name[sk] == ver, (
-                f"版本三方不一致：{fname} 钉死 {name}?v={ver}，"
-                f"SW ASSETS 实际 v{sw_by_name[sk]}")
-
-    # CACHE 名三方一致：钉死测试之间无分叉 + 与 SW 实际 CACHE 相等
-    cache_pins: set[int] = set()
-    for fname in _PIN_FILES:
-        cache_pins |= {int(x) for x in
-                       re.findall(r"geohazard-v(\d+)", _python_code_lines(TESTS / fname))}
-    assert cache_pins, "版本钉死测试应钉死 CACHE 名"
-    cm = re.search(r"const CACHE = 'geohazard-v(\d+)'", sw)
-    assert cm, "SW 应有 const CACHE = 'geohazard-vN'"
-    assert cache_pins == {int(cm.group(1))}, (
-        f"CACHE 三方不一致：钉死测试钉 {sorted(cache_pins)}，"
-        f"SW 实际 v{cm.group(1)}")
-
     # SW 注释链前进到 v43（G1 RCA 修复）：v42 的 G3 收口与 G1 批量/打回修复历史保留，
     # 已发布 v41 及更早记录保留（版本-功能互证）
     assert "v43：" in sw and "G1 ⑧批量操作 RCA 修复" in sw
@@ -365,6 +294,4 @@ def test_versions_consistent_across_index_sw_and_pin_tests():
     assert "G1 打回修复" in sw
     assert "v44：查询中心底部动作组改随文卡片" in sw
     assert "v42：G3 ⑥结果页删除冗余底部" in sw
-    assert "v46：" in sw and "UX 触控热区" in sw and "styles v39" in sw, \
-        "注释链应前进到 v46（20261117 UX 触控热区：复选框 36px 热区等 A-tap high 清零）"
-    assert "v60：" not in sw, "不得残留更晚的中间态（20261208 Stage 6 终审登记：v59 为 Stage 6 终审实机修复 bump（v3_result_enhance js v2——annotations 契约归一化/复核人 None 兜底/留痕卡去重/隐藏显示按钮；v3_stage6_routes 复核人姓名修复）合法 bump，哨兵顺延到 v60；上一轮 v58 为 Stage 6 过程透明流+图文联动 bump）"
+    assert "v46：" in sw and "UX 触控热区" in sw and "styles v39" in sw,         "注释链应前进到 v46（20261117 UX 触控热区：复选框 36px 热区等 A-tap high 清零）"

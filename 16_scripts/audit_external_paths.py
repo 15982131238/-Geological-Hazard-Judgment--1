@@ -297,6 +297,12 @@ def main():
             continue
         if any(seg in p.parts for seg in ("__pycache__", ".git", "node_modules", "_rebuild_tools", ".zcode", ".pytest_cache", ".venv", "venv", ".claude")):  # .claude：AI 工具本地运行时配置（非项目资产）
             continue
+        # work/：个人临时脚手架目录（.gitignore 已排除，不入库、不属发布产物）。
+        # 其中一次性调试脚本常含本机绝对路径，纳入审计会持续产生噪声并掩盖真正的
+        # 发布代码违规。审计对象限定为「会进版本库/发布包的资产」。
+        _rel_parts = p.relative_to(root).parts
+        if _rel_parts and _rel_parts[0] == "work":
+            continue
         rel = p.relative_to(root).as_posix()
         if is_in_allow(rel):
             exempted.append(rel)

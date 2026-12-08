@@ -110,6 +110,53 @@ def test_stage6_router_recalc_lock_guard_and_sse_stream():
     assert client.get("/api/v3/tasks/missing_id/stream").status_code == 404
 
 
+def test_stage6_sse_anti_buffering_headers_and_heartbeat():
+    """生产边界②：Nginx 反向代理下 SSE 必须关缓冲 + 长任务心跳。
+
+    - 响应头三件套：X-Accel-Buffering: no（Nginx 原生识别，无需改全局
+      proxy_buffering）、Cache-Control 含 no-transform（防代理改写流）、
+      Connection: keep-alive；
+    - 状态长时间不变时必须周期性发 ": keep-alive" 注释行，否则企业代理/
+      防火墙会掐断空闲 TCP，前端进度条静止直到任务结束才一次性闪完。
+    """
+    app = FastAPI()
+    app.include_router(stage6_routes.create_stage6_router(
+        auth_dep=lambda: {"uid": 1, "name": "sse_probe"},
+        # 状态恒为 running → 只发一次 progress，其后走心跳分支
+        get_task_fn=lambda tid, _u: {"id": tid, "status": "running"},
+        get_record_fn=lambda rid, _u: None,
+        update_record_fn=lambda rid, patch, _u: patch,
+    ))
+    client = TestClient(app)
+
+    # 心跳周期缩到 1s + 等 6s（max_wait_sec 下限 5.0，取 6 保证能收到 ≥2 次心跳），
+    # 避免拖慢测试；期间状态恒为 running，只会推 1 帧 progress。
+    orig_hb = stage6_routes.SSE_HEARTBEAT_SEC
+    stage6_routes.SSE_HEARTBEAT_SEC = 1.0
+    try:
+        r = client.get("/api/v3/tasks/t_run/stream?poll_interval=0.5&max_wait_sec=6")
+    finally:
+        stage6_routes.SSE_HEARTBEAT_SEC = orig_hb
+
+    assert r.status_code == 200
+    h = {k.lower(): v for k, v in r.headers.items()}
+    assert h.get("x-accel-buffering") == "no", (
+        f"缺 X-Accel-Buffering: no —— Nginx 会缓冲 SSE，进度条全程不动。headers={h}")
+    assert "no-transform" in h.get("cache-control", ""), (
+        f"Cache-Control 应含 no-transform，实测 {h.get('cache-control')!r}")
+    assert h.get("connection") == "keep-alive", h.get("connection")
+    assert "charset=utf-8" in h.get("content-type", ""), h.get("content-type")
+
+    body = r.text
+    assert body.count("event: progress") == 1, "状态不变时不应重复推送 progress 帧"
+    assert body.count(": keep-alive") >= 2, (
+        f"状态静止期间应周期发心跳注释行，实测 {body.count(': keep-alive')} 次")
+    # 心跳是 SSE 注释行，EventSource 会忽略，不得被当成事件名
+    for line in body.splitlines():
+        if line.startswith(":"):
+            assert line.strip() == ": keep-alive"
+
+
 def test_stage6_reviewer_name_never_none_for_current_user_contract():
     """实机回归（Stage 6 终审抓出）：project_auth.current_user() 返回
     {uid, role, name}，不含 real_name/username。复核人必须落到 name，
@@ -168,6 +215,41 @@ def test_fts5_diversity_cap_avoids_single_doc_domination(tmp_path):
     hits = store.search("滑坡 勘查 裂缝 评估", top_k=3)
     unique_docs = {h["doc_id"] for h in hits}
     assert len(unique_docs) >= 2, f"Expected multi-standard diversity in Top-3, got: {[h['doc_id'] for h in hits]}"
+
+
+def test_fts5_single_standard_drilldown_bypasses_per_doc_cap(tmp_path):
+    """Stage 6 收口边界①：显式限定 standard_code 做单规范精查时，必须取消
+    max_per_doc=2 上限，否则同规范第 3~5 条会被白白裁掉（用户点进某本规范
+    继续查条款时只看到 2 条）。不限定时仍须保持跨规范多样性。"""
+    store = kb_fts5.FTS5KnowledgeStore(tmp_path / "drill.db")
+    chunks = [
+        {"chunk_id": f"docA::c{i}", "doc_id": "docA", "standard_code": "GB/T 40112-2021",
+         "standard_title": "地质灾害危险性评估规范", "clause_no": f"5.{i}",
+         "domain": "geohazard", "is_stub": False,
+         "raw_text": "滑坡危险性评估与勘查裂缝变形监测规范要求"}
+        for i in range(1, 6)
+    ] + [
+        {"chunk_id": "docB::c1", "doc_id": "docB", "standard_code": "GB/T 32864-2016",
+         "standard_title": "滑坡防治工程勘查规范", "clause_no": "4.2",
+         "domain": "geohazard", "is_stub": False,
+         "raw_text": "滑坡勘查滑带土抗剪强度与裂缝监测要求"}
+    ]
+    store.rebuild_from_chunks(chunks)
+
+    # 跨规范默认检索：仍受 max_per_doc=2 约束（docA 最多 2 条）。
+    # 取 top_k=3：picked 满额即返回，不触发「不足 top_k 时 overflow 顺序补足」
+    # 分支（该分支在真实 KB 的多文档场景下才会被撑满）。
+    cross = store.search("滑坡 勘查 裂缝 评估", top_k=3)
+    doc_a_count = sum(1 for h in cross if h["doc_id"] == "docA")
+    assert doc_a_count <= 2, f"跨规范检索应保持 per-doc 上限，实测 docA={doc_a_count}"
+    assert len({h["doc_id"] for h in cross}) >= 2, "跨规范检索应覆盖多本规范"
+
+    # 单规范精查：取消上限，返回超过 2 条且全部命中该规范
+    drill = store.search("滑坡 勘查 裂缝 评估", top_k=5, standard_code="GB/T 40112-2021")
+    assert len(drill) > 2, f"单规范精查被误截断，仅返回 {len(drill)} 条"
+    assert all(h["standard_code"] == "GB/T 40112-2021" for h in drill), (
+        f"单规范精查混入其他规范: {[h['standard_code'] for h in drill]}"
+    )
 
 
 def test_stage6_frontend_assets_and_node_logic():

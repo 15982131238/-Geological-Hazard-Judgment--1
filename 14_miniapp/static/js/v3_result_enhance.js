@@ -303,7 +303,7 @@
             <div class="v3-recalc-title">现场参数复核与造价即时重算</div>
             <div class="v3-recalc-sub">基于实测几何与岩土条件确定性更新三档估算（无需重跑大模型）</div>
           </div>
-          ${isLocked ? '<span class="v3-risk-badge v3-risk-badge--medium">已锁定不可修改</span>' : ""}
+          ${isLocked ? '<span class="v3-level-badge v3-level-badge--medium">已锁定不可修改</span>' : ""}
         </div>
         <div class="v3-recalc-grid">
           <label class="v3-recalc-field">

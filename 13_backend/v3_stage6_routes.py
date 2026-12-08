@@ -44,8 +44,11 @@ DIFF_WATCH_FIELDS: List[tuple[str, str]] = [
     ("cost_readiness_level", "造价就绪度"),
 ]
 
-SSE_STAGE_MAP: Dict[str, tuple[int, str, str]] = {
-    "queued":      (10, "vision",      "1/5 任务已受理，准备提取现场照片病害特征..."),
+# 长任务 SSE 心跳周期（秒）：状态未变化时每 N 秒发一行 ": keep-alive" 注释，
+# 防止 Nginx/企业防火墙把空闲 TCP 连接掐断（EventSource 规范忽略注释行）。
+SSE_HEARTBEAT_SEC: float = 15.0
+
+SSE_STAGE_MAP: Dict[str, tuple[int, str, str]] = {    "queued":      (10, "vision",      "1/5 任务已受理，准备提取现场照片病害特征..."),
     "pending":     (12, "vision",      "1/5 任务已受理，准备提取现场照片病害特征..."),
     "vision":      (28, "vision",      "1/5 正在识别照片病害特征与空间位置..."),
     "running":     (45, "rag",         "2/5 正在检索公路地灾与边坡防治规范条款..."),
@@ -229,6 +232,7 @@ def create_stage6_router(
         async def event_generator():
             elapsed = 0.0
             last_signature = None
+            last_emit = 0.0
             task_obj = first_task
 
             while elapsed <= max_wait_sec:
@@ -246,6 +250,7 @@ def create_stage6_router(
                 sig = (status, pct, msg, partial.get("annotations_count"), partial.get("kb_hits_count"))
                 if sig != last_signature:
                     last_signature = sig
+                    last_emit = elapsed
                     yield build_sse_frame("progress", {
                         "task_id": task_id,
                         "status": status,
@@ -254,6 +259,11 @@ def create_stage6_router(
                         "message": msg,
                         "partial": partial,
                     })
+                elif elapsed - last_emit >= SSE_HEARTBEAT_SEC:
+                    # 长任务心跳：企业代理/防火墙会掐断空闲 TCP，周期发 SSE 注释行
+                    # （": keep-alive\n\n" 被 EventSource 规范忽略，不影响前端解析）
+                    last_emit = elapsed
+                    yield ": keep-alive\n\n"
 
                 if status in {"done", "completed", "succeeded"}:
                     yield build_sse_frame("complete", {
@@ -283,8 +293,14 @@ def create_stage6_router(
 
         return StreamingResponse(
             event_generator(),
-            media_type="text/event-stream",
-            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+            media_type="text/event-stream; charset=utf-8",
+            headers={
+                "Cache-Control": "no-cache, no-transform",
+                "Connection": "keep-alive",
+                # Nginx 原生识别：无需改全局 proxy_buffering 即可对该接口关闭缓冲，
+                # 否则响应被攒满 4/8KB 才下发，前端进度条全程不动、结束时一次性闪完。
+                "X-Accel-Buffering": "no",
+            },
         )
 
     @router.post("/cost/recalculate")

@@ -46,6 +46,8 @@ from pathlib import Path
 
 import pytest
 
+from _asset_sync import assert_registered_both, cache_version
+
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "14_miniapp" / "static"
 NODE = shutil.which("node")
@@ -400,14 +402,11 @@ def test_a5_version_pins_three_places():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    assert '<script src="/static/v2_map.js?v=30"></script>' in html, \
-        "index.html 应挂载 v2_map v25（G1：导出所选 docx→xlsx+照片列）"
-    assert "'/static/v2_map.js?v=30'" in sw, "SW ASSETS 应逐字同步 v2_map v27（20261118 分支B bump）"
-    assert "const CACHE = 'geohazard-v59';" in sw, "CACHE 应为 v49（20261118 分支C·UX：顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 42→44）"
+    # 20261208 Stage 6 收口：资源注册 + index/SW 版本一致性由辅助函数判定，
+    # 具体版本号数字收敛到 test_sw_asset_sync.py 单一真源
+    assert_registered_both("v2_map.js", html, sw)
+    assert cache_version(sw) >= 49, "CACHE 版本号格式由 test_sw_asset_sync.py 守门"
     assert "v35：⑧往返保留筛选+截断按total精判+结果列表失败重试+④加载失败中文映射" in sw, \
         "CACHE 注释链应登记 W2 删除/查询中心改动（注释链只前进不删旧）"
     assert "v39：" in sw and "xlsx 选择集" in sw, \
         "CACHE 注释链应登记本次 G1 改动（只前进不删旧）"
-    iv = html.split("v2_map.js?")[1].split('"')[0]
-    sv = sw.split("v2_map.js?")[1].split("'")[0]
-    assert iv == sv == "v=30", "index 与 SW 的 v2_map 版本必须逐字一致且为 v=29（20261127 用户反馈：查询中心行信息层级 bump；断言翻转登记 v27→v28；防预缓存错位）"

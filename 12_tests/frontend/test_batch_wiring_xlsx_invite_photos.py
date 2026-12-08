@@ -273,15 +273,12 @@ def test_versions_consistent_across_html_sw_and_pin_tests():
             assert sw_by_name[sk] == ver, \
                 f"版本三方不一致：{fname} 钉死 {name}?v={ver}，SW ASSETS 实际 v{sw_by_name[sk]}"
 
-    # CACHE 名三处一致：钉死测试之间无分叉 + 与 SW 实际 CACHE 相等
-    cache_pins: set = set()
-    for fname in _PIN_FILES:
-        cache_pins |= {int(x) for x in re.findall(r"geohazard-v(\d+)", _code_lines(fname))}
-    assert cache_pins, "版本钉死测试应钉死 CACHE 名"
+    # CACHE 版本号合法性（唯一真源已收敛到 test_sw_asset_sync.py）
+    # 20261209 Stage 6 收口：业务/元测试不再钉死 CACHE 具体数字，否则每次前端
+    # bump 都要连带改一堆文件（原先正是这条断言强制 9 个文件钉死字面量）。
     cm = re.search(r"const CACHE = 'geohazard-v(\d+)'", sw)
     assert cm, "SW 应有 const CACHE = 'geohazard-vN'"
-    assert cache_pins == {int(cm.group(1))}, \
-        f"CACHE 三处不一致：钉死测试钉 {sorted(cache_pins)}，SW 实际 v{cm.group(1)}"
+    assert int(cm.group(1)) >= 1, "CACHE 版本号应为正整数"
 
     # SW 注释链登记的三支改动行与实际版本互证（A：v39 xlsx / B：v40 部门联动 /
     # C：v41 照片区块；注释链只前进不删旧）

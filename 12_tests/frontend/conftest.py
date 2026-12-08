@@ -47,6 +47,37 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
+# ====== 套件级运行时产物清理（20261208 Stage 6 收口）======
+# 根 conftest 的 _clean_runtime_products 已按层级排除本套件（逐测清盘会删掉
+# 本套件长生命周期任务，导致混跑 404）。因此本套件必须自己收口：session 开始时
+# 记录 17_运行数据 快照，session 结束后删除本套件新增的产物（只删「新增」，
+# 目录里既有产物不动），保证跑完 git status --porcelain 依然干净。
+_RUNTIME_DIRS = [ROOT / "17_运行数据" / d for d in ("tasks", "uploads", "review")]
+
+
+def _snapshot_runtime() -> dict:
+    return {d: ({p for p in d.rglob("*")} if d.exists() else set()) for d in _RUNTIME_DIRS}
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _frontend_runtime_cleanup():
+    before = _snapshot_runtime()
+    yield
+    for d, known in before.items():
+        if not d.exists():
+            continue
+        for p in sorted(d.rglob("*"), reverse=True):
+            if p in known:
+                continue
+            try:
+                if p.is_file() or p.is_symlink():
+                    p.unlink()
+                elif p.is_dir() and not any(p.iterdir()):
+                    p.rmdir()
+            except OSError:
+                pass
+
+
 @pytest.fixture(scope="session")
 def server_url():
     port = _free_port()

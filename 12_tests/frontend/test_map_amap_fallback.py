@@ -13,6 +13,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from _asset_sync import assert_registered_both, cache_version
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 STATIC = ROOT / "14_miniapp" / "static"
@@ -106,6 +108,6 @@ def test_g1_unconfigured_key_skip_and_no_message_leak():
 def test_e1_versions_synced():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     sw = (STATIC / "geohazard-sw.js").read_text(encoding="utf-8")
-    assert 'v2_map.js?v=30' in html, "index 应挂载 v2_map v27（20261118 分支B·返工：首访无缓存 fitBounds 修复 bump；断言翻转登记：v26→v27 为本轮有意契约变更，上一轮 v26 为 DOM 审计清零 bump（标记 44px/标签收敛/#mapProjName 夹断+title/zoom 44/attribution ≥32/电子卫星 36/#btnLocateMe 44/.map-op 44））"
-    assert "'/static/v2_map.js?v=30'" in sw, "SW ASSETS 应同步 v26（20261118 分支B bump）"
-    assert "geohazard-v59" in sw, "CACHE 应为 v49（20261118 分支C：排版/触控地板 bump（顶栏副标题 ≥12px+侧导航 44px）；断言翻转登记：v48→v49 为本轮有意契约变更，上一轮 v48 为分支B 首访 fitBounds+ghz-off 修复 bump）"
+    # 版本一致性统一由 test_sw_asset_sync.py 守门；此处只要求资源已注册且两处一致
+    assert_registered_both("v2_map.js", html, sw)
+    assert cache_version(sw) >= 49

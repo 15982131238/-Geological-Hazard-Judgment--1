@@ -137,7 +137,7 @@ body[data-theme="v3-engineering"] .v2-card {
 /* ==========================================================================
    国标四级风险徽章（高对比、一眼定级）
    ========================================================================== */
-.v3-risk-badge {
+.v3-level-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -149,22 +149,22 @@ body[data-theme="v3-engineering"] .v2-card {
   border: 1px solid transparent;
   white-space: nowrap;
 }
-.v3-risk-badge--critical {
+.v3-level-badge--critical {
   color: var(--v3-risk-critical-fg);
   background: var(--v3-risk-critical-bg);
   border-color: var(--v3-risk-critical-bd);
 }
-.v3-risk-badge--high {
+.v3-level-badge--high {
   color: var(--v3-risk-high-fg);
   background: var(--v3-risk-high-bg);
   border-color: var(--v3-risk-high-bd);
 }
-.v3-risk-badge--medium {
+.v3-level-badge--medium {
   color: var(--v3-risk-medium-fg);
   background: var(--v3-risk-medium-bg);
   border-color: var(--v3-risk-medium-bd);
 }
-.v3-risk-badge--low {
+.v3-level-badge--low {
   color: var(--v3-risk-low-fg);
   background: var(--v3-risk-low-bg);
   border-color: var(--v3-risk-low-bd);

@@ -15,6 +15,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from _asset_sync import assert_registered_both
+
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "14_miniapp" / "static"
 
@@ -32,9 +34,8 @@ def test_a1_map_js_has_satellite_layer_and_locate_control():
 def test_b1_index_and_sw_versions_synced():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     sw = (STATIC / "geohazard-sw.js").read_text(encoding="utf-8")
-    assert 'v2_map.js?v=30' in html, "index.html 应挂载 v2_map v27（20261118 分支B·返工：首访无缓存 fitBounds 修复 bump；断言翻转登记：v26→v27 为本轮有意契约变更，上一轮 v26 为 DOM 审计清零 bump（标记 44px/标签收敛/#mapProjName 夹断+title/zoom 44/attribution ≥32/电子卫星 36/#btnLocateMe 44/.map-op 44））"
-    assert "'/static/v2_map.js?v=30'" in sw, "SW ASSETS 应同步 v2_map v26（20261118 分支B bump）"
-    assert "geohazard-v59" in sw, "CACHE 应为 v49（20261118 分支C：排版/触控地板 bump（顶栏副标题 ≥12px+侧导航 44px）；断言翻转登记：v48→v49 为本轮有意契约变更，上一轮 v48 为分支B 首访 fitBounds+ghz-off 修复 bump）"
+    # 版本一致性统一由 test_sw_asset_sync.py 守门
+    assert_registered_both("v2_map.js", html, sw)
     # index 与 SW 的 v2_map 版本必须逐字一致（防预缓存错位）
     assert html.split("v2_map.js?")[1].split('"')[0] == sw.split("v2_map.js?")[1].split("'")[0]
 

@@ -252,13 +252,21 @@ class FTS5KnowledgeStore:
         hazard_category: Optional[str] = None,
         exclude_stubs: bool = False,
         max_per_doc: int = 2,
+        standard_code: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
-        """毫秒级 BM25 + 公路地灾领域加权重排检索"""
+        """毫秒级 BM25 + 公路地灾领域加权重排检索。
+
+        standard_code：限定单本规范内精查（如用户在规范抽屉里「在该规范中继续查」）。
+        显式限定时自动取消跨规范多样性上限——此时多样性已由 standard_code 过滤
+        条件本身保证，再套 max_per_doc=2 会把同规范第 3~5 条白白裁掉
+        （Stage 6 收口：单规范精查被 max_per_doc 误截断）。
+        """
         if not self.db_path.exists():
             return []
         match_expr = build_fts5_match_expr(query)
         if not match_expr:
             return []
+        standard_code = (standard_code or "").strip() or None
 
         category = hazard_category or infer_hazard_category(query)
         boosts = HAZARD_DOMAIN_BOOST.get(category, HAZARD_DOMAIN_BOOST["default"])
@@ -272,11 +280,18 @@ class FTS5KnowledgeStore:
             FROM kb_chunks_fts
             JOIN kb_chunks_meta m ON m.rowid = kb_chunks_fts.rowid
             WHERE kb_chunks_fts MATCH ?
-            ORDER BY fts_score ASC
-            LIMIT ?
         """
+        params: List[Any] = [match_expr]
+        if standard_code:
+            # 单规范精查：SQL 层先滤规范，候选池按该规范内部排名取
+            sql += " AND m.standard_code = ?"
+            params.append(standard_code)
+            candidate_limit = max(candidate_limit, top_k * 4)
+        sql += " ORDER BY fts_score ASC LIMIT ?"
+        params.append(candidate_limit)
+
         with self._connect(readonly=True) as conn:
-            rows = conn.execute(sql, (match_expr, candidate_limit)).fetchall()
+            rows = conn.execute(sql, tuple(params)).fetchall()
 
         results: List[Dict[str, Any]] = []
         for row in rows:
@@ -306,15 +321,17 @@ class FTS5KnowledgeStore:
             })
 
         results.sort(key=lambda r: r["score"], reverse=True)
+        # 单规范精查：调用方已限定规范，多样性由过滤条件保证，取消每文档上限
+        effective_max_per_doc = 0 if standard_code else max_per_doc
         # Stage 6 Step 0：跨规范多样性上限——同 doc_id 最多 max_per_doc 条，
         # 不足 top_k 时再从剩余结果顺序补足（多规范并存优先，避免单文档扎堆）
-        if max_per_doc and max_per_doc > 0:
+        if effective_max_per_doc and effective_max_per_doc > 0:
             picked: List[Dict[str, Any]] = []
             per_doc: Dict[str, int] = {}
             overflow: List[Dict[str, Any]] = []
             for r in results:
                 doc = r["doc_id"]
-                if per_doc.get(doc, 0) < max_per_doc:
+                if per_doc.get(doc, 0) < effective_max_per_doc:
                     picked.append(r)
                     per_doc[doc] = per_doc.get(doc, 0) + 1
                 else:

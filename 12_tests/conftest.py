@@ -204,7 +204,21 @@ def auth_headers(v2_user):
 # ====== W2 评审 #9：17_运行数据 产物逐测清理 ======
 # 用例新建的任务 JSON/上传图/复核产物结束后自动清理（只删「本用例新增」，
 # 目录里既有产物不动）；个别用例自带 _cleanup 的与此并存、互不冲突。
+#
+# 20261208 Stage 6 收口（e2e 混跑隔离缺陷）：本 fixture 只服务于「进程内直调
+# app」的 unit/integration/safety 等用例。以下套件走的是**真实子进程 uvicorn +
+# 长生命周期任务 JSON**，逐测清盘会在断言前后把其依赖的任务文件删掉：
+#   - 12_tests/e2e/       单跑全绿、与 unit 混跑时 7 条 404
+#                         （test_a9_concurrent_writes_no_tearing 等）
+#   - 12_tests/frontend/  同上（Playwright + session 级 server_url fixture）
+# 按层级收敛作用域，这两类套件自行管理其运行时产物。
 _RUNTIME_DIRS = [ROOT / "17_运行数据" / d for d in ("tasks", "uploads", "review")]
+
+# 自带真实服务与产物生命周期的套件前缀（相对 ROOT，posix 分隔）
+_REAL_SERVER_SUITE_PREFIXES = (
+    "/12_tests/e2e/",
+    "/12_tests/frontend/",
+)
 
 
 def _snapshot_runtime() -> dict:
@@ -212,7 +226,12 @@ def _snapshot_runtime() -> dict:
 
 
 @pytest.fixture(autouse=True)
-def _clean_runtime_products():
+def _clean_runtime_products(request):
+    # 真实服务套件自带长生命周期任务与独立清理，不参与逐测清盘（见上注释）
+    _node = str(request.path).replace("\\", "/")
+    if any(prefix in _node for prefix in _REAL_SERVER_SUITE_PREFIXES):
+        yield
+        return
     before = _snapshot_runtime()
     yield
     for d, known in before.items():
