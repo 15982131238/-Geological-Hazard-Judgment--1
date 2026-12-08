@@ -2039,16 +2039,24 @@ async def update_task_status(task_id: str, request: Request, payload: Dict[str, 
 # =====================================================================
 def mount_stage6(app: FastAPI) -> None:
     """装配 /api/v3 路由：鉴权/任务/记录/重算回调全部桥接真实实现。"""
-    import importlib as _il
+    import importlib.util as _iu
+    import sys as _sys
 
-    s6 = _il.import_module("13_backend.v3_stage6_routes")
+    _s6_path = str(_ROOT / "13_backend" / "v3_stage6_routes.py")
+    _s6_spec = _iu.spec_from_file_location("v3_stage6_routes", _s6_path)
+    s6 = _iu.module_from_spec(_s6_spec)
+    _sys.modules["v3_stage6_routes"] = s6
+    _s6_spec.loader.exec_module(s6)
 
     def _v3_auth(request: Request) -> Dict[str, Any]:
         return _requester(request)   # 复用 Bearer 身份解析唯一入口（401 前置）
 
-    def _v3_get_task(task_id: str, _user: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    def _v3_get_task(task_id: str, user: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         try:
+            _pa.require_task_access(task_id, user, "read")
             task = _read_task(task_id)
+        except HTTPException:
+            return None
         except Exception:
             return None
         if not task:
@@ -2057,9 +2065,14 @@ def mount_stage6(app: FastAPI) -> None:
         data["status"] = task.get("status") or ""
         try:
             am = _auth_module()
-            data["is_locked"] = am.has_pass_review(task_id)
+            has_pass = bool(am.has_pass_review(task_id))
         except Exception:
-            data["is_locked"] = bool(task.get("finalized"))
+            has_pass = False
+        data["is_locked"] = bool(
+            has_pass
+            or task.get("finalized")
+            or str(task.get("status") or "").lower() == "locked"
+        )
         ext = task.get("stage_extensions")
         data["ai_initial_snapshot"] = ext.get("ai_initial_snapshot") if isinstance(ext, dict) else None
         data["stage_extensions"] = ext if isinstance(ext, dict) else {}
@@ -2069,11 +2082,13 @@ def mount_stage6(app: FastAPI) -> None:
         # 记录挂载于任务（record 即 task.record 覆盖层），record_id == task_id
         return _v3_get_task(record_id, user)
 
-    def _v3_update_record(record_id: str, patch: Dict[str, Any], _user: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    def _v3_update_record(record_id: str, patch: Dict[str, Any], user: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         # 安全落盘到任务扩展 JSON 字段 stage_extensions（不破坏既有表结构/字段契约）
         state: Dict[str, Any] = {"ok": False}
 
         def _mut(task: Dict[str, Any]) -> Dict[str, Any]:
+            if not _write_ok(task, user):
+                raise HTTPException(status_code=403, detail="无权修改该任务的复核数据")
             ext = task.get("stage_extensions")
             if not isinstance(ext, dict):
                 ext = {}

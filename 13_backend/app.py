@@ -157,9 +157,13 @@ try:
         # lambda 延迟解析：mount 点早于 _pipeline_deps 定义处（模块执行序），
         # 直接传名会 NameError 并被上方 except 吞掉导致 v2 路由整体未挂载
         _app_v2.register_pipeline_deps(lambda: _pipeline_deps())   # W3：run 端点取模型单例的工厂
-    if hasattr(_app_v2, "mount_stage6"):
-        _app_v2.mount_stage6(app)   # Stage 6 双入口：/api/v3 交互式输出与人机协同路由
     _app_v2.mount_v2(app)
+    if hasattr(_app_v2, "mount_stage6"):
+        try:
+            _app_v2.mount_stage6(app)   # Stage 6 双入口：/api/v3 交互式输出与人机协同路由
+        except Exception as e:
+            import logging as _l6
+            _l6.getLogger("uvicorn.error").warning("Stage 6 routes mount failed: %s", e)
 except Exception as e:
     import logging as _l
     _l.getLogger("uvicorn.error").warning("v2 mount failed: %s", e)

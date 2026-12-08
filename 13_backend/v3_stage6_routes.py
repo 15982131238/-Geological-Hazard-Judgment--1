@@ -24,6 +24,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+import sys as _sys
+from pathlib import Path as _P
+_ROOT_S6 = _P(__file__).resolve().parent.parent
+if str(_ROOT_S6) not in _sys.path:
+    _sys.path.insert(0, str(_ROOT_S6))
+
 kb_fts5 = importlib.import_module("03_core.kb_fts5")
 retrieval_mod = importlib.import_module("03_core.retrieval")
 
@@ -308,6 +314,9 @@ def create_stage6_router(
         urgency = req.urgency_level or str(working.get("urgency_level") or working.get("risk_level") or "")
 
         recalc_result = recalc_impl(hazard_type, urgency, req.field_parameters, working.get("cost_estimation"))
+        # 桥接 fn 返回 None（入参不足）时回退内置确定性区间估算器
+        if recalc_result is None:
+            recalc_result = _default_deterministic_cost_recalc(hazard_type, urgency, req.field_parameters, None)
         working["field_parameters"] = dict(req.field_parameters)
         working["cost_estimation"] = recalc_result
         working["recommended_cost_range"] = recalc_result.get("recommended_range_text") or ""

@@ -346,12 +346,12 @@
     var box = document.getElementById('resBox');
     if (!enh || !box) return;
     var pr = (task && task.professional_report) || {};
-    var isLocked = !!(task && task.finalized);
+    var isLocked = !!(task && (task.finalized || task.status === 'locked'));
 
-    // -- 红蓝留痕折叠卡（置顶，有修订才渲染）--
+    // -- 红蓝留痕折叠卡（置顶，有修订才渲染且不重复插入）--
     var ext6 = (task && task.stage_extensions) || {};
     var reviewAudit = ext6.review_audit || (task && task.review_audit) || null;
-    if (reviewAudit && reviewAudit.diff && reviewAudit.diff.has_changes) {
+    if (reviewAudit && reviewAudit.diff && reviewAudit.diff.has_changes && !box.querySelector('.v3-diff-card')) {
       var dh = renderReviewDiffHtml(reviewAudit);
       if (dh) box.insertAdjacentHTML('afterbegin', dh);
     }
@@ -383,12 +383,12 @@
                   subtitle: cl.standard_title || '',
                   bodyHtml: '<div class="v3-stripe-card"><div style="white-space:pre-wrap;font-size:13px;line-height:1.7">'
                     + escapeHtml(cl.text || '') + '</div></div>',
-                  footerHtml: '<button type="button" class="btn btn--secondary" data-drawer-close>Close</button>',
+                  footerHtml: '<button type="button" class="btn btn--secondary" data-drawer-close>关闭</button>',
                 });
               }
             })
             .catch(function (e) {
-              if (window.toast) window.toast('\u89c4\u8303\u83b7\u53d6\u5931\u8d25: ' + e.message);
+              if (window.toast) window.toast('规范原文获取失败：' + e.message);
             });
         });
       });
@@ -412,7 +412,7 @@
       });
       var statusEl = recalcHost.querySelector('[data-recalc-status]');
       var outEl = recalcHost.querySelector('[data-recalc-output]');
-      if (statusEl) statusEl.textContent = '...';
+      if (statusEl) statusEl.textContent = '重算中…';
       var t0 = Date.now();
       fetch('/api/v3/cost/recalculate', {
         method: 'POST',
@@ -420,12 +420,12 @@
           window.__ghzToken ? { Authorization: 'Bearer ' + window.__ghzToken } : {}),
         body: JSON.stringify({
           record_id: taskId,
-          hazard_type: String((task.record && task.record.hazard) || ''),
+          hazard_type: String((task.record && task.record.hazard) || (pr.hazard_type && pr.hazard_type.primary) || ''),
           urgency_level: String((task.record && task.record.urgency) || ''),
           field_parameters: params,
           ai_initial_snapshot: ext6.ai_initial_snapshot || undefined,
           persist: !!mine && !isLocked,
-          reason: 'field params review',
+          reason: '现场参数复核（50ms 确定性重算）',
         }),
       }).then(function (r) {
         if (!r.ok) return r.json().then(function (d) { throw new Error(d.detail || ('HTTP ' + r.status)); });
@@ -434,13 +434,13 @@
         var elapsed = Date.now() - t0;
         var est = d.cost_estimation || {};
         var plans = est.plans || {};
-        if (statusEl) statusEl.textContent = 'OK (' + elapsed + 'ms)';
+        if (statusEl) statusEl.textContent = '重算完成（' + elapsed + 'ms）';
         if (outEl) {
           outEl.hidden = false;
           outEl.innerHTML = Object.keys(plans).map(function (k) {
             var pl = plans[k];
             return '<div style="margin:4px 0"><b>' + escapeHtml(pl.label) + '</b>: '
-              + escapeHtml(pl.min_wan) + '~' + escapeHtml(pl.max_wan) + '</div>';
+              + escapeHtml(pl.min_wan) + '~' + escapeHtml(pl.max_wan) + ' 万元</div>';
           }).join('') + '<div style="margin-top:6px;font-size:12px;color:var(--v3-text-muted)">'
             + escapeHtml(est.basis_note || '') + '</div>';
         }
@@ -452,7 +452,7 @@
         }
       }).catch(function (e) {
         if (statusEl) statusEl.textContent = '';
-        if (window.toast) window.toast('\u91cd\u7b97\u5931\u8d25: ' + e.message);
+        if (window.toast) window.toast('重算失败：' + e.message);
       });
     });
 
@@ -462,13 +462,17 @@
       callApiLocal('/api/v2/analysis-tasks/' + taskId + '/annotations', {}, 15000).then(function (r) {
         var anns = (r && (r.annotations || r.boxes)) || [];
         if (!Array.isArray(anns) || !anns.length) return;
+        var tries = 0;
         var waitImg = setInterval(function () {
           var first = document.querySelector('#resPhotosBody img');
-          if (!first || !first.src) { return; }
+          if (!first || !first.src) {
+            if (++tries > 40) clearInterval(waitImg);
+            return;
+          }
           clearInterval(waitImg);
           var stageCard = document.createElement('div');
           stageCard.className = 'card';
-          stageCard.innerHTML = '<div class="card__label">AI annotations (click to link)</div>'
+          stageCard.innerHTML = '<div class="card__label">AI 视觉病害标注（点击色框或下方证据双向联动）</div>'
             + '<div id="v3AnnotatorHost"></div><div id="v3EvidenceList" style="margin-top:10px"></div>';
           var photoCard = box.querySelector('.res-photos');
           if (photoCard && photoCard.parentElement) photoCard.parentElement.insertBefore(stageCard, photoCard);
