@@ -1,0 +1,370 @@
+{
+  "schema_version": "v3.stage5.kb_repair.1",
+  "generated_at_utc": "2026-12-08T03:54:05.505486+00:00",
+  "fts5_db_path": "07_kb_index/kb_fts5.db",
+  "fts5_db_size_mb": 23.39,
+  "total_md_files": 60,
+  "total_chunks": 6476,
+  "domain_doc_distribution": {
+    "building_general": 5,
+    "highway_bridge_road": 32,
+    "geohazard": 4,
+    "highway_tunnel": 5,
+    "highway_subgrade": 7,
+    "highway_cost": 7
+  },
+  "stub_threshold_kb": 15,
+  "stub_total": 38,
+  "p0_count": 17,
+  "p1_count": 6,
+  "p2_count": 15,
+  "missing_recommended_standards": [
+    "JTG/T 3334-2018 公路滑坡防治设计规范",
+    "DZ/T 0219-2006 滑坡防治工程设计与施工技术规范",
+    "DZ/T 0220-2006 泥石流灾害防治工程勘查规范"
+  ],
+  "repair_queue": [
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.md",
+      "standard_code": "JTG 3370.1-2018",
+      "domain": "highway_tunnel",
+      "size_kb": 6.01,
+      "chunk_count": 6,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.pdf\" --output \"06_kb_docs/JTG 3370.1-2018 公路隧道设计规范 第一册 土建工程.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG C10-2007 公路勘测规范.md",
+      "standard_code": "JTG C10-2007",
+      "domain": "geohazard",
+      "size_kb": 2.15,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG C10-2007 公路勘测规范.pdf\" --output \"06_kb_docs/JTG C10-2007 公路勘测规范.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG C20-2011 公路工程地质勘察规范.md",
+      "standard_code": "JTG C20-2011",
+      "domain": "geohazard",
+      "size_kb": 4.19,
+      "chunk_count": 4,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG C20-2011 公路工程地质勘察规范.pdf\" --output \"06_kb_docs/JTG C20-2011 公路工程地质勘察规范.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG D30-2015 公路路基设计规范.md",
+      "standard_code": "JTG D30-2015",
+      "domain": "highway_subgrade",
+      "size_kb": 4.69,
+      "chunk_count": 4,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG D30-2015 公路路基设计规范.pdf\" --output \"06_kb_docs/JTG D30-2015 公路路基设计规范.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG E40-2007 公路土工试验规程.md",
+      "standard_code": "JTG E40-2007",
+      "domain": "highway_subgrade",
+      "size_kb": 3.05,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG E40-2007 公路土工试验规程.pdf\" --output \"06_kb_docs/JTG E40-2007 公路土工试验规程.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG E60-2019 公路路基路面现场测试规程.md",
+      "standard_code": "JTG E60-2019",
+      "domain": "highway_subgrade",
+      "size_kb": 4.34,
+      "chunk_count": 4,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG E60-2019 公路路基路面现场测试规程.pdf\" --output \"06_kb_docs/JTG E60-2019 公路路基路面现场测试规程.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG F90-2015 公路工程施工安全技术规范.md",
+      "standard_code": "JTG F90-2015",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.66,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG F90-2015 公路工程施工安全技术规范.pdf\" --output \"06_kb_docs/JTG F90-2015 公路工程施工安全技术规范.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG3820-2018公路工程建设项目投资估算编制办法.md",
+      "standard_code": "JTG3820-2018",
+      "domain": "highway_cost",
+      "size_kb": 2.48,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG3820-2018公路工程建设项目投资估算编制办法.pdf\" --output \"06_kb_docs/JTG3820-2018公路工程建设项目投资估算编制办法.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG3830-2018公路工程建设项目概算预算编制办法.md",
+      "standard_code": "JTG3830-2018",
+      "domain": "highway_cost",
+      "size_kb": 2.65,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG3830-2018公路工程建设项目概算预算编制办法.pdf\" --output \"06_kb_docs/JTG3830-2018公路工程建设项目概算预算编制办法.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTGT 3832—2018公路工程预算定额（下）.md",
+      "standard_code": "JTGT 3832—2018",
+      "domain": "highway_cost",
+      "size_kb": 12.97,
+      "chunk_count": 12,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTGT 3832—2018公路工程预算定额（下）.pdf\" --output \"06_kb_docs/JTGT 3832—2018公路工程预算定额（下）.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTGT3821-2018公路工程估算指标.md",
+      "standard_code": "JTGT3821-2018",
+      "domain": "highway_cost",
+      "size_kb": 10.13,
+      "chunk_count": 9,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTGT3821-2018公路工程估算指标.pdf\" --output \"06_kb_docs/JTGT3821-2018公路工程估算指标.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTGT3831-2018公路工程概算定额（上）.md",
+      "standard_code": "JTGT3831-2018",
+      "domain": "highway_cost",
+      "size_kb": 9.11,
+      "chunk_count": 8,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTGT3831-2018公路工程概算定额（上）.pdf\" --output \"06_kb_docs/JTGT3831-2018公路工程概算定额（上）.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTGT3831-2018公路工程概算定额（下）.md",
+      "standard_code": "JTGT3831-2018",
+      "domain": "highway_cost",
+      "size_kb": 13.21,
+      "chunk_count": 12,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTGT3831-2018公路工程概算定额（下）.pdf\" --output \"06_kb_docs/JTGT3831-2018公路工程概算定额（下）.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG_T 3332-2026 公路土工合成材料应用技术规范.md",
+      "standard_code": "JTG/T 3332-2026",
+      "domain": "highway_subgrade",
+      "size_kb": 2.34,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG_T 3332-2026 公路土工合成材料应用技术规范.pdf\" --output \"06_kb_docs/JTG_T 3332-2026 公路土工合成材料应用技术规范.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG_T 3660-2020 公路隧道施工技术规范.md",
+      "standard_code": "JTG/T 3660-2020",
+      "domain": "highway_tunnel",
+      "size_kb": 5.15,
+      "chunk_count": 5,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG_T 3660-2020 公路隧道施工技术规范.pdf\" --output \"06_kb_docs/JTG_T 3660-2020 公路隧道施工技术规范.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.md",
+      "standard_code": "JTG/T D31-02-2013",
+      "domain": "highway_subgrade",
+      "size_kb": 2.1,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.pdf\" --output \"06_kb_docs/JTG_T D31-02-2013 公路软土地基路堤设计与施工技术细则.md\""
+    },
+    {
+      "priority": "P0_地灾与路基核心必补",
+      "file": "JTG_T D33-2012 公路排水设计规范.md",
+      "standard_code": "JTG/T D33-2012",
+      "domain": "highway_subgrade",
+      "size_kb": 1.49,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG_T D33-2012 公路排水设计规范.pdf\" --output \"06_kb_docs/JTG_T D33-2012 公路排水设计规范.md\""
+    },
+    {
+      "priority": "P1_公路勘测桥隧常用",
+      "file": "JTG 2232-2019 公路隧道抗震设计规范.md",
+      "standard_code": "JTG 2232-2019",
+      "domain": "highway_tunnel",
+      "size_kb": 5.81,
+      "chunk_count": 4,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG 2232-2019 公路隧道抗震设计规范.pdf\" --output \"06_kb_docs/JTG 2232-2019 公路隧道抗震设计规范.md\""
+    },
+    {
+      "priority": "P1_公路勘测桥隧常用",
+      "file": "JTG B01-2014 公路工程技术标准.md",
+      "standard_code": "JTG B01-2014",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.46,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG B01-2014 公路工程技术标准.pdf\" --output \"06_kb_docs/JTG B01-2014 公路工程技术标准.md\""
+    },
+    {
+      "priority": "P1_公路勘测桥隧常用",
+      "file": "JTG D60-2015 公路桥涵设计通用规范.md",
+      "standard_code": "JTG D60-2015",
+      "domain": "highway_bridge_road",
+      "size_kb": 1.61,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG D60-2015 公路桥涵设计通用规范.pdf\" --output \"06_kb_docs/JTG D60-2015 公路桥涵设计通用规范.md\""
+    },
+    {
+      "priority": "P1_公路勘测桥隧常用",
+      "file": "JTG D63-2019 公路桥涵地基与基础设计规范.md",
+      "standard_code": "JTG D63-2019",
+      "domain": "highway_bridge_road",
+      "size_kb": 4.42,
+      "chunk_count": 4,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG D63-2019 公路桥涵地基与基础设计规范.pdf\" --output \"06_kb_docs/JTG D63-2019 公路桥涵地基与基础设计规范.md\""
+    },
+    {
+      "priority": "P1_公路勘测桥隧常用",
+      "file": "JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.md",
+      "standard_code": "JTG D70-2-2014",
+      "domain": "highway_tunnel",
+      "size_kb": 2.01,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.pdf\" --output \"06_kb_docs/JTG D70-2-2014 公路隧道设计规范 第二册 交通工程与附属设施.md\""
+    },
+    {
+      "priority": "P1_公路勘测桥隧常用",
+      "file": "JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.md",
+      "standard_code": "JTG F80-1-2017",
+      "domain": "highway_bridge_road",
+      "size_kb": 5.39,
+      "chunk_count": 5,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.pdf\" --output \"06_kb_docs/JTG F80-1-2017 公路工程质量检验评定标准 第一册 土建工程.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG B04-2010 公路环境保护设计规范.md",
+      "standard_code": "JTG B04-2010",
+      "domain": "highway_bridge_road",
+      "size_kb": 1.57,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG B04-2010 公路环境保护设计规范.pdf\" --output \"06_kb_docs/JTG B04-2010 公路环境保护设计规范.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG B05-2015 公路项目安全性评价规范.md",
+      "standard_code": "JTG B05-2015",
+      "domain": "highway_bridge_road",
+      "size_kb": 1.67,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG B05-2015 公路项目安全性评价规范.pdf\" --output \"06_kb_docs/JTG B05-2015 公路项目安全性评价规范.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG D40-2011 公路水泥混凝土路面设计规范.md",
+      "standard_code": "JTG D40-2011",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.45,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG D40-2011 公路水泥混凝土路面设计规范.pdf\" --output \"06_kb_docs/JTG D40-2011 公路水泥混凝土路面设计规范.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG D50-2017 公路沥青路面设计规范.md",
+      "standard_code": "JTG D50-2017",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.22,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG D50-2017 公路沥青路面设计规范.pdf\" --output \"06_kb_docs/JTG D50-2017 公路沥青路面设计规范.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG D64-2015 公路钢结构桥梁设计规范.md",
+      "standard_code": "JTG D64-2015",
+      "domain": "highway_bridge_road",
+      "size_kb": 3.55,
+      "chunk_count": 4,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG D64-2015 公路钢结构桥梁设计规范.pdf\" --output \"06_kb_docs/JTG D64-2015 公路钢结构桥梁设计规范.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG D82-2009 公路交通标志和标线设置规范.md",
+      "standard_code": "JTG D82-2009",
+      "domain": "highway_bridge_road",
+      "size_kb": 5.18,
+      "chunk_count": 5,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG D82-2009 公路交通标志和标线设置规范.pdf\" --output \"06_kb_docs/JTG D82-2009 公路交通标志和标线设置规范.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG T 5431-2025 公路桥梁加固设计规范.md",
+      "standard_code": "JTG T 5431-2025",
+      "domain": "highway_bridge_road",
+      "size_kb": 4.11,
+      "chunk_count": 4,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG T 5431-2025 公路桥梁加固设计规范.pdf\" --output \"06_kb_docs/JTG T 5431-2025 公路桥梁加固设计规范.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG T 5531-2025 公路桥梁加固施工技术规范.md",
+      "standard_code": "JTG T 5531-2025",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.41,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG T 5531-2025 公路桥梁加固施工技术规范.pdf\" --output \"06_kb_docs/JTG T 5531-2025 公路桥梁加固施工技术规范.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG T D65-01-2007 公路斜拉桥设计细则.md",
+      "standard_code": "JTG T D65-01-2007",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.22,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG T D65-01-2007 公路斜拉桥设计细则.pdf\" --output \"06_kb_docs/JTG T D65-01-2007 公路斜拉桥设计细则.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG T F20-2015 公路路面基层施工技术细则.md",
+      "standard_code": "JTG T F20-2015",
+      "domain": "highway_bridge_road",
+      "size_kb": 1.87,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG T F20-2015 公路路面基层施工技术细则.pdf\" --output \"06_kb_docs/JTG T F20-2015 公路路面基层施工技术细则.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG T F30-2014 公路水泥混凝土路面施工技术细则.md",
+      "standard_code": "JTG T F30-2014",
+      "domain": "highway_bridge_road",
+      "size_kb": 3.24,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG T F30-2014 公路水泥混凝土路面施工技术细则.pdf\" --output \"06_kb_docs/JTG T F30-2014 公路水泥混凝土路面施工技术细则.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTGT 3365-02-2020 公路涵洞设计规范 .md",
+      "standard_code": "JTGT 3365-02-2020",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.53,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTGT 3365-02-2020 公路涵洞设计规范 .pdf\" --output \"06_kb_docs/JTGT 3365-02-2020 公路涵洞设计规范 .md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG_T D21-2014 公路立体交叉设计细则.md",
+      "standard_code": "JTG/T D21-2014",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.77,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG_T D21-2014 公路立体交叉设计细则.pdf\" --output \"06_kb_docs/JTG_T D21-2014 公路立体交叉设计细则.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "JTG_T H21-2011 公路桥梁技术状况评定标准.md",
+      "standard_code": "JTG/T H21-2011",
+      "domain": "highway_bridge_road",
+      "size_kb": 2.68,
+      "chunk_count": 3,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/JTG_T H21-2011 公路桥梁技术状况评定标准.pdf\" --output \"06_kb_docs/JTG_T H21-2011 公路桥梁技术状况评定标准.md\""
+    },
+    {
+      "priority": "P2_低频辅助规范",
+      "file": "《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.md",
+      "standard_code": "JTG D80-2006",
+      "domain": "highway_bridge_road",
+      "size_kb": 1.8,
+      "chunk_count": 2,
+      "suggested_command": "python 16_scripts/ocr_standard_pdf.py --input \"05_standards/《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.pdf\" --output \"06_kb_docs/《高速公路交通工程及沿线设施设计通用规范》（JTG D80-2006）.md\""
+    }
+  ]
+}
