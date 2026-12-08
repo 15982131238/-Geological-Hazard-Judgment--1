@@ -1,0 +1,140 @@
+/* ==========================================================================
+   地灾隐患智能判读系统 v3.0 — Stage 4 外业 15 秒极简采图样式层
+   ========================================================================== */
+
+/* 1. 3 槽位拍摄引导条（全景 / 病害特写 / 周边环境） */
+.v3-capture-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.v3-slot-pill {
+  background: var(--v3-bg-subtle);
+  border: 1px dashed var(--v3-border-strong);
+  border-radius: var(--v3-radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.v3-slot-pill.is-filled {
+  background: var(--v3-status-success-bg);
+  border-style: solid;
+  border-color: var(--v3-risk-low-bd);
+}
+.v3-slot-pill__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v3-text-primary);
+}
+.v3-slot-pill__hint {
+  font-size: 11px;
+  color: var(--v3-text-muted);
+  line-height: 1.35;
+}
+
+/* 2. 选图智能压缩 + EXIF GPS 自动识别回显条 */
+.v3-photo-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  background: var(--v3-brand-50);
+  border: 1px solid var(--v3-brand-100);
+  border-radius: var(--v3-radius-sm);
+  font-size: 12px;
+  color: var(--v3-brand-800);
+}
+.v3-photo-telemetry[hidden] {
+  display: none !important;
+}
+.v3-photo-telemetry__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--v3-radius-pill);
+  background: var(--v3-bg-surface);
+  border: 1px solid var(--v3-brand-100);
+  font-family: var(--v3-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* 3. 8 个单手可点公路工况快选胶囊 */
+.v3-capsules-wrap {
+  margin: 10px 0 12px;
+}
+.v3-capsules-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v3-text-secondary);
+  margin-bottom: 6px;
+}
+.v3-capsules-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.v3-capsule-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--v3-radius-pill) !important;
+  border: 1px solid var(--v3-border-strong);
+  background: var(--v3-bg-surface);
+  color: var(--v3-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.v3-capsule-btn:hover {
+  border-color: var(--v3-brand-500);
+  color: var(--v3-brand-700);
+}
+.v3-capsule-btn.is-selected {
+  background: var(--v3-brand-600) !important;
+  border-color: var(--v3-brand-600) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+/* 4. 山区断网离线草稿箱横幅 */
+.v3-offline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  background: var(--v3-status-warn-bg);
+  border: 1px solid var(--v3-risk-high-bd);
+  border-left: 4px solid var(--v3-risk-high-fg);
+  border-radius: var(--v3-radius-md);
+  color: var(--v3-status-warn-fg);
+  font-size: 13px;
+}
+.v3-offline-bar[hidden] {
+  display: none !important;
+}
+.v3-offline-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 680px) {
+  .v3-capture-slots {
+    grid-template-columns: 1fr;
+  }
+  .v3-capsule-btn {
+    min-height: 40px;
+    padding: 8px 13px;
+  }
+}

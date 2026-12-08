@@ -52,12 +52,19 @@
       + '<div id="capPointBox"></div>'
       + '<div class="card">'
       + '<div class="card__label">① 上传现场照片 <span class="card__hint">支持多张，自动去重</span></div>'
-      + '<div class="drop" id="drop" tabindex="0" role="button" aria-label="点击或拖拽上传图片"><b>+ 点击或拖拽上传图片</b><span class="drop__hint">jpg / png，单张 ≤ 20MB</span></div>'
+      + '<div class="v3-capture-slots" id="v3CaptureSlots">'
+      + '<div class="v3-slot-pill" data-slot="overview"><span class="v3-slot-pill__title">1. 全景必拍</span><span class="v3-slot-pill__hint">含坡顶、坡脚与道路相对位置</span></div>'
+      + '<div class="v3-slot-pill" data-slot="closeup"><span class="v3-slot-pill__title">2. 病害特写</span><span class="v3-slot-pill__hint">裂缝宽度、危岩节理或渗水点</span></div>'
+      + '<div class="v3-slot-pill" data-slot="context"><span class="v3-slot-pill__title">3. 周边环境</span><span class="v3-slot-pill__hint">排水沟、既有挡墙或承灾体</span></div>'
+      + '</div>'
+      + '<div class="drop" id="drop" tabindex="0" role="button" aria-label="点击或拖拽上传图片"><b>+ 点击或拖拽上传图片</b><span class="drop__hint">jpg / png，单张 ≤ 20MB · 选图自动压缩省流</span></div>'
       + '<input type="file" id="file" accept="image/jpeg,image/png,image/jpg" multiple style="display:none"/>'
       + '<div class="thumbs" id="thumbs"></div>'
+      + '<div class="v3-photo-telemetry" id="v3PhotoTelemetry" hidden></div>'
       + '</div>'
       + '<div class="card">'
       + '<div class="card__label">② 现场描述（可空，系统自动识别）</div>'
+      + '<div class="v3-capsules-wrap" id="v3CapsulesWrap"><div class="v3-capsules-label">⚡ 单手工况快选（点击拼入描述，再点取消，不覆盖手写内容）</div><div class="v3-capsules-grid" id="v3CapsulesGrid"></div></div>'
       + '<textarea id="capDesc" placeholder="例如：公路边坡，昨天雨后开始掉石头，坡脚有裂缝，下面有住户…"></textarea>'
       + '<div class="desc-foot">'
       + '<button type="button" class="btn--soft" id="capPolish">✨ 润色描述</button>'
@@ -72,7 +79,13 @@
       + '<button type="button" class="btn--soft" id="capTagAdd">＋ 加标签</button></div>'
       + '<div class="cap-suggest" id="capSuggest"></div>'
       + '</div>'
+      + '<div class="v3-offline-bar" id="v3OfflineBar" hidden><span id="v3OfflineMsg">离线草稿箱</span>'
+      + '<span class="v3-offline-bar__actions">'
+      + '<button type="button" class="btn--soft" id="capDraftSync">📥 一键同步判读</button>'
+      + '<button type="button" class="btn--soft" id="capDraftClear">清空草稿</button>'
+      + '</span></div>'
       + '<button type="button" class="btn btn--primary" id="capStart" disabled title="请先选择点位">开始识别 · 约1分钟</button>'
+      + '<button type="button" class="btn--soft" id="capDraftSave" style="width:100%;margin-top:8px">📥 暂存离线草稿（断网/提交失败时先存本地，联网一键同步）</button>'
       + '<div id="capResult"></div>';
 
     $('capBack').onclick = function () { go(ptid ? 'p/' + pid + '/records/' + ptid : 'p/' + pid + '/map'); };
@@ -81,6 +94,8 @@
     bindDesc();
     bindTags(pid);
     bindStart();
+    bindStage4();
+    refreshOfflineBar();
 
     // 点位信息常显（定稿⑤：判别结果自动挂该点位）；无 ptid 时先选点位
     if (ptid) {
@@ -147,6 +162,156 @@
     }).catch(function () {});
   }
 
+  // ====== Stage 4：8 工况胶囊 + 山区离线草稿箱（外业生死痛点③④）======
+  // 胶囊幂等拼接（composeConditionNote 不覆盖手写正文）；草稿箱 IndexedDB 持久
+  // （Blob 直存），同步成功才删除，失败保留并记 retryCount。
+  var stage4Tags = [];
+
+  function bindStage4() {
+    var fc = window.V3FieldCapture;
+    if (!fc) return;
+
+    // 8 工况胶囊渲染 + 点击（toggleConditionTag → composeConditionNote 幂等写回）
+    var grid = $('v3CapsulesGrid');
+    if (grid) {
+      grid.innerHTML = fc.CONDITION_CAPSULES.map(function (c) {
+        return '<button type="button" class="v3-capsule-btn" data-cond="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join('');
+      grid.querySelectorAll('.v3-capsule-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stage4Tags = fc.toggleConditionTag(stage4Tags, btn.dataset.cond);
+          btn.classList.toggle('is-selected', stage4Tags.indexOf(btn.dataset.cond) >= 0);
+          var desc = $('capDesc');
+          if (desc) {
+            desc.value = fc.composeConditionNote(stage4Tags, desc.value);
+            var cnt = $('capCnt');
+            if (cnt) cnt.textContent = desc.value.length;
+          }
+        });
+      });
+    }
+
+    // 暂存离线草稿：压缩后的图片 Blob + 坐标 + 桩号 + 工况一并落盘 IndexedDB
+    var saveBtn = $('capDraftSave');
+    if (saveBtn) saveBtn.onclick = function () {
+      var G = window.__ghz;
+      var ready = (G.state.images || []).filter(function (im) { return im.status === 'ready'; });
+      if (!ready.length) { toast('当前没有已就绪图片可暂存'); return; }
+      var blobs = ready.map(function (im, i) {
+        var buf = atob(im.b64), arr = new Uint8Array(buf.length);
+        for (var k = 0; k < buf.length; k++) arr[k] = buf.charCodeAt(k);
+        return new Blob([arr], { type: 'image/jpeg' });
+      });
+      var draft = {
+        pid: CAP.pid, ptid: CAP.ptid || null, ptCode: CAP.ptCode || '',
+        note: ($('capDesc') && $('capDesc').value) || '',
+        tags: (CAP.tags || []).slice(),
+        exifGcj: CAP.exifGcj || null,
+        images: blobs.map(function (blob, i) { return { name: 'draft-' + (i + 1) + '.jpg', blob: blob }; }),
+      };
+      saveBtn.disabled = true;
+      fc.draftStore.save(draft).then(function () {
+        saveBtn.disabled = false;
+        stage4Tags = [];
+        if (window.__ghz && window.__ghz.state) { window.__ghz.state.images = []; }
+        G.renderThumbs();
+        paintSlots(0);
+        var desc = $('capDesc');
+        if (desc) { desc.value = ''; var cnt = $('capCnt'); if (cnt) cnt.textContent = '0'; }
+        toast('已暂存离线草稿（断网不丢数据），联网后可一键同步');
+        refreshOfflineBar();
+      }).catch(function (e) {
+        saveBtn.disabled = false;
+        toast('暂存失败：' + esc(String(e && e.message || e)));
+      });
+    };
+
+    // 一键同步判读：逐条复用上传→建任务→run 链路；成功才删，失败保留并计重试
+    var syncBtn = $('capDraftSync');
+    if (syncBtn) syncBtn.onclick = function () {
+      syncBtn.disabled = true; syncBtn.textContent = '同步中…';
+      fc.syncAllDrafts(fc.draftStore, uploadDraft, function (prog) {
+        syncBtn.textContent = '同步中 ' + prog.index + '/' + prog.total + '…';
+      }).then(function (res) {
+        syncBtn.disabled = false; syncBtn.textContent = '📥 一键同步判读';
+        toast('同步完成：成功 ' + res.synced + ' 条' + (res.failed ? '，失败 ' + res.failed + ' 条（已保留待重试）' : ''));
+        refreshOfflineBar();
+      }).catch(function (e) {
+        syncBtn.disabled = false; syncBtn.textContent = '📥 一键同步判读';
+        toast('同步异常：' + esc(String(e && e.message || e)));
+      });
+    };
+
+    // 清空草稿
+    var clearBtn = $('capDraftClear');
+    if (clearBtn) clearBtn.onclick = function () {
+      var confirmFn = window.__ghz && window.__ghz.confirmBox;
+      var doClear = function () {
+        fc.draftStore.list().then(function (rows) {
+          return Promise.all(rows.map(function (r) { return fc.draftStore.remove(r.draftId); }));
+        }).then(function () {
+          toast('离线草稿已清空');
+          refreshOfflineBar();
+        });
+      };
+      if (confirmFn) confirmFn('确定清空全部离线草稿？未同步的判读数据将丢失。', '清空').then(function (ok) { if (ok) doClear(); });
+      else if (window.confirm) { if (window.confirm('确定清空全部离线草稿？未同步的判读数据将丢失。')) doClear(); }
+      else doClear();
+    };
+
+    // 联网状态变化 → 刷新横幅（node 沙箱 window 无 addEventListener 时防御）
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('online', refreshOfflineBar);
+      window.addEventListener('offline', refreshOfflineBar);
+    }
+  }
+
+  // 离线草稿横幅刷新：有草稿或浏览器离线时显示
+  function refreshOfflineBar() {
+    var fc = window.V3FieldCapture;
+    var bar = $('v3OfflineBar');
+    if (!fc || !bar) return;
+    fc.draftStore.count().then(function (n) {
+      var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+      var msg = $('v3OfflineMsg');
+      if (n > 0) {
+        bar.hidden = false;
+        if (msg) msg.textContent = '📥 离线草稿箱：暂存 ' + n + ' 条判读待同步'
+          + (offline ? '（当前设备离线，回驻地联网后一键同步）' : '');
+      } else if (offline) {
+        bar.hidden = false;
+        if (msg) msg.textContent = '当前设备离线：可正常暂存离线草稿，联网后一键同步判读';
+      } else {
+        bar.hidden = true;
+      }
+    }).catch(function () {});
+  }
+
+  // 草稿同步上传：复用 start() 的「uploads → 建任务 → run」真实链路
+  async function uploadDraft(draft) {
+    var uploads = (draft.images || []).map(function (blob, i) {
+      var form = new FormData();
+      form.append('files', blob, 'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6) + '-' + i + '.jpg');
+      return callApi('/api/v2/uploads', { method: 'POST', body: form }, 120000);
+    });
+    var savedList = await Promise.all(uploads);
+    var hashes = [];
+    savedList.forEach(function (r) { (r.saved || []).forEach(function (s2) { hashes.push(s2.image_hash); }); });
+    if (!hashes.length) throw new Error('图片上传失败');
+    var t = await callApi('/api/v2/analysis-tasks', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        image_hashes: hashes, project_id: Number(draft.pid), point_id: Number(draft.ptid),
+        tags: draft.tags || [],
+        metadata: { user_question: draft.note || '请判断该边坡的地质灾害风险', description: draft.note }
+      })
+    }, 30000);
+    if (!t || !t.task_id) throw new Error('建任务失败');
+    var run = await callApi('/api/v2/analysis-tasks/' + t.task_id + '/run', { method: 'POST' }, 30000);
+    if (!run || !run.task_id) throw new Error('识别触发失败');
+    return run;
+  }
+
   // ====== 上传（复用 app.js addImages/renderThumbs：共享 state.images）======
   function bindUpload() {
     var G = window.__ghz;
@@ -164,10 +329,68 @@
       if (e.dataTransfer && e.dataTransfer.files) G.addImages(e.dataTransfer.files);
     };
     file.onchange = function (e) {
-      if (e.target.files && e.target.files.length) G.addImages(e.target.files);
+      if (e.target.files && e.target.files.length) handleStage4Files(e.target.files);
       e.target.value = '';
     };
     G.renderThumbs();   // 初始空态（大拖拽区）
+  }
+
+  // ====== Stage 4：选图预处理管线（先 EXIF 后压图，异常回退原流程）======
+  // 外业生死痛点①②：手机原图自带 GPS 经纬度手抄易错 → EXIF 自动反读；
+  // 6-12MB 原图弱网卡死 → Canvas 智能压缩（长边 1600 / q0.82）+ 小图豁免保护。
+  function handleStage4Files(fileList) {
+    var G = window.__ghz;
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    var fc = window.V3FieldCapture;
+    if (!fc || !fc.prepareFieldPhoto) { G.addImages(files); return; }   // 引擎未加载回退原流程
+    var telemetry = $('v3PhotoTelemetry');
+    if (telemetry) { telemetry.hidden = false; telemetry.textContent = '正在读取 EXIF / 智能压缩…'; }
+    var results = [];
+    var chain = Promise.resolve();
+    files.forEach(function (f) {
+      chain = chain.then(function () {
+        return fc.prepareFieldPhoto(f, {}).then(function (res) {
+          results.push(res);
+          if (res.exif && res.exif.wgs84_lat != null && window.__ghzWgs84) {
+            try {
+              var gcj = window.__ghzWgs84.wgs84ToGcj02(res.exif.wgs84_lon, res.exif.wgs84_lat);
+              CAP.exifGcj = { lat: gcj.lat, lng: gcj.lng };   // 供核对拍摄位置（GCJ02，与图同系）
+            } catch (e) {}
+          }
+        });
+      });
+    });
+    chain.then(function () {
+      var okFiles = results.map(function (r) { return r.file; });
+      if (okFiles.length) G.addImages(okFiles);
+      paintSlots(results.length);
+      if (telemetry) {
+        telemetry.innerHTML = results.map(function (r) {
+          var bits = [];
+          if (r.compressed) bits.push('已压缩 ' + r.originalKB + 'KB→' + r.finalKB + 'KB（-' + r.savedPct + '%）');
+          else if (r.skipReason === 'already_compact') bits.push('已紧凑，免压直传');
+          else if (r.skipReason === 'tiny_image_preserved' || r.skipReason === 'tiny_dimension_preserved') bits.push('极小图原样保留');
+          else bits.push('原样直传');
+          if (r.exif && r.exif.wgs84_lat != null) bits.push('已识别 EXIF 坐标 ' + r.exif.wgs84_lat + ', ' + r.exif.wgs84_lon);
+          return '<span class="v3-photo-telemetry__tag">' + esc(bits.join(' · ')) + '</span>';
+        }).join('');
+        telemetry.hidden = false;
+      }
+    }).catch(function () {
+      G.addImages(files);   // 引擎异常回退：绝不阻断上传
+      if (telemetry) telemetry.hidden = true;
+    });
+  }
+
+  // Stage 4：3 槽引导条点亮（已选图片数 1/2/3 → 前 n 槽 is-filled）
+  function paintSlots(count) {
+    var box = $('v3CaptureSlots');
+    if (!box) return;
+    var pills = box.querySelectorAll('.v3-slot-pill');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('is-filled', i < count);
+    }
   }
 
   // ====== 描述 + 润色（POST /polish 多版本选择不覆盖原文；⑤独立实现避免耦合 judge 页）======
@@ -300,7 +523,8 @@
     }).catch(function (e) {
       btn.disabled = false; btn.textContent = '开始识别 · 约1分钟';
       $('capResult').innerHTML = '<div class="card"><div class="err-box">'
-        + esc(String(e.message || e)) + '</div></div>';
+        + esc(String(e.message || e)) + '</div>'
+        + '<div class="card__hint" style="margin-top:8px">弱网/断网？可点下方「📥 暂存离线草稿」先存本地，回驻地联网后一键同步判读。</div></div>';
     });
   }
 
