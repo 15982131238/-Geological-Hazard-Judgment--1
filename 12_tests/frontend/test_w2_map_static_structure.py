@@ -120,7 +120,8 @@ def test_d9_map_library_and_tile_retry_guards():
     assert "return null;" in build
     # 瓦片失败自动重载：上限防死循环 + timer 防重入 + 成功清零
     tile = _fn_body(v2m, "function amapTileLayer(kind) {")
-    assert "if (timer || fails > 60) return;" in tile, "重试须有上限且防重入"
+    assert "if (timer || fails > 24) return;" in tile, "重试须有上限且防重入"
+    assert "fails === 6" in tile, "连片失败应有可见的受阻提示（不再静默灰屏）"
     assert "layer.redraw()" in tile
     assert "layer.on('tileload', function () { fails = 0; });" in tile
     # 三屏入口统一销毁旧实例（SPA 换屏防 Leaflet 实例/定时器泄漏）

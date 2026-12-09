@@ -115,7 +115,13 @@ def test_service_worker_assets_sync_with_index_html():
 
 
 def test_zero_runtime_background_jpg_references():
+    """背景图使用契约（20261209 用户裁决翻转）：
+    登录/注册页恢复 bg-1.jpg 实景全屏背景（v3_theme.css .auth-page，柔暗遮罩+毛玻璃
+    白卡），其余页面仍保持纯色画布——因此允许出现且仅允许出现 bg-1.jpg 的引用，
+    bg-2/3/4/5/6 依旧禁用；SW 必须预缓存 bg-1.jpg（否则登录页首帧离线灰底）。
+    """
     bg_pat = re.compile(r"bg-[1-6]\.jpg", re.IGNORECASE)
+    allowed_pat = re.compile(r"bg-1\.jpg", re.IGNORECASE)
     checked_files = [
         INDEX_HTML,
         SW_JS,
@@ -123,16 +129,26 @@ def test_zero_runtime_background_jpg_references():
         TOKENS_CSS,
         THEME_CSS,
         *sorted(STATIC_DIR.glob("*.js")),
+        THEME_CSS.parent.glob("*.css") and THEME_CSS,  # keep signature stable
     ]
     offenders = []
+    bg1_refs = 0
     for path in checked_files:
-        if not path.exists():
+        if not path or not path.exists():
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         # 剔除单行与多行注释后再检查是否存在运行时引用
         no_block = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
         no_line = re.sub(r"//.*", "", no_block)
-        if bg_pat.search(no_line):
-            offenders.append(path.relative_to(ROOT).as_posix())
+        for m in bg_pat.finditer(no_line):
+            ref = m.group(0)
+            if allowed_pat.fullmatch(ref):
+                bg1_refs += 1
+            else:
+                offenders.append(
+                    f"{path.relative_to(ROOT).as_posix()}: {ref}（仅 bg-1.jpg 允许使用）")
 
-    assert not offenders, f"Background JPG still referenced at runtime in: {offenders}"
+    assert not offenders, f"非白名单背景 JPG 仍在运行时引用: {offenders}"
+    assert bg1_refs >= 1, "bg-1.jpg 应至少被引用一次（登录页实景背景，20261209 恢复）"
+    assert "bg-1.jpg" in SW_JS.read_text(encoding="utf-8"), \
+        "SW ASSETS 应预缓存 bg-1.jpg（登录页首帧离线兜底）"

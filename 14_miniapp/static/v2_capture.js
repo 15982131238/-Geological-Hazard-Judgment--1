@@ -53,45 +53,45 @@
     CAP.pid = pid; CAP.ptid = ptid; CAP.failedMsg = null; CAP.tries = 0;
     main.innerHTML =
       '<div class="map-topbar"><button type="button" class="map-back" id="capBack" aria-label="返回">←</button>'
-      + '<span class="map-topbar__name" id="capTitle">判别</span>'
+      + '<span class="map-topbar__name" id="capTitle">现场判别</span>'
       + '<span class="map-topbar__ops"></span></div>'
       + '<div id="capPointBox"></div>'
       + '<div class="card">'
-      + '<div class="card__label">① 上传现场照片 <span class="card__hint">支持多张，自动去重</span></div>'
-      + '<div class="v3-capture-slots" id="v3CaptureSlots">'
-      + '<div class="v3-slot-pill" data-slot="overview"><span class="v3-slot-pill__title">1. 全景必拍</span><span class="v3-slot-pill__hint">含坡顶、坡脚与道路相对位置</span></div>'
-      + '<div class="v3-slot-pill" data-slot="closeup"><span class="v3-slot-pill__title">2. 病害特写</span><span class="v3-slot-pill__hint">裂缝宽度、危岩节理或渗水点</span></div>'
-      + '<div class="v3-slot-pill" data-slot="context"><span class="v3-slot-pill__title">3. 周边环境</span><span class="v3-slot-pill__hint">排水沟、既有挡墙或承灾体</span></div>'
-      + '</div>'
-      + '<div class="drop" id="drop" tabindex="0" role="button" aria-label="点击或拖拽上传图片"><b>+ 点击或拖拽上传图片</b><span class="drop__hint">jpg / png，单张 ≤ 20MB · 选图自动压缩省流</span></div>'
+      + '<div class="card__label">上传现场照片</div>'
+      + '<div class="drop" id="drop" tabindex="0" role="button" aria-label="点击或拖拽上传图片">'
+      + '<b>+ 点击或拖拽上传照片</b>'
+      + '<span class="drop__hint">支持多张 JPG / PNG，建议包含全景与病害特写</span></div>'
       + '<input type="file" id="file" accept="image/jpeg,image/png,image/jpg" multiple style="display:none"/>'
       + '<div class="thumbs" id="thumbs"></div>'
       + '<div class="v3-photo-telemetry" id="v3PhotoTelemetry" hidden></div>'
       + '</div>'
       + '<div class="card">'
-      + '<div class="card__label">② 现场描述（可空，系统自动识别）</div>'
-      + '<div class="v3-capsules-wrap" id="v3CapsulesWrap"><div class="v3-capsules-label">⚡ 单手工况快选（点击拼入描述，再点取消，不覆盖手写内容）</div><div class="v3-capsules-grid" id="v3CapsulesGrid"></div></div>'
-      + '<textarea id="capDesc" placeholder="例如：公路边坡，昨天雨后开始掉石头，坡脚有裂缝，下面有住户…"></textarea>'
+      + '<div class="card__label">现场描述 <span class="card__hint">选填</span></div>'
+      + '<div class="v3-capsules-wrap" id="v3CapsulesWrap"><div class="v3-capsules-grid" id="v3CapsulesGrid"></div></div>'
+      + '<textarea id="capDesc" placeholder="可补充边坡形态、裂缝宽度、降雨情况或周边构筑物…"></textarea>'
       + '<div class="desc-foot">'
       + '<button type="button" class="btn--soft" id="capPolish">✨ 润色描述</button>'
       + '<span class="counter"><span id="capCnt">0</span> 字</span>'
       + '</div>'
       + '<div id="capPolishPick" class="polish-pick" style="display:none"></div>'
-      + '</div>'
-      + '<div class="card">'
-      + '<div class="card__label">③ 标签（自由输入，选填）</div>'
+      + '<details style="margin-top:12px;border-top:1px solid var(--v3-border-subtle,#e8eef5);padding-top:10px">'
+      + '<summary style="cursor:pointer;font-size:13.5px;color:var(--v3-text-secondary,#334155);font-weight:600">自定义标签（选填）</summary>'
+      + '<div style="margin-top:10px">'
       + '<div class="cap-tags" id="capTags"></div>'
       + '<div class="cap-tag-add"><input id="capTagInput" type="text" maxlength="20" placeholder="输入标签后回车，如：坡脚"/>'
-      + '<button type="button" class="btn--soft" id="capTagAdd">＋ 加标签</button></div>'
+      + '<button type="button" class="btn--soft" id="capTagAdd">＋ 添加</button></div>'
       + '<div class="cap-suggest" id="capSuggest"></div>'
+      + '</div></details>'
       + '</div>'
       + '<div class="v3-offline-bar" id="v3OfflineBar" hidden><span id="v3OfflineMsg">离线草稿箱</span>'
       + '<span class="v3-offline-bar__actions">'
-      + '<button type="button" class="btn--soft" id="capDraftSync">📥 一键同步判读</button>'
-      + '<button type="button" class="btn--soft" id="capDraftClear">清空草稿</button>'
+      + '<button type="button" class="btn--soft" id="capDraftSync">一键同步</button>'
+      + '<button type="button" class="btn--soft" id="capDraftClear">清空</button>'
       + '</span></div>'
-      + '<button type="button" class="btn btn--primary" id="capStart" disabled title="请先选择点位">开始识别 · 约1分钟</button>'
-      + '<button type="button" class="btn--soft" id="capDraftSave" style="width:100%;margin-top:8px">📥 暂存离线草稿（断网/提交失败时先存本地，联网一键同步）</button>'
+      + '<div style="display:flex;gap:10px;align-items:center">'
+      + '<button type="button" class="btn btn--primary" id="capStart" disabled title="请先选择点位" style="flex:1">开始识别</button>'
+      + '<button type="button" class="btn btn--secondary" id="capDraftSave" style="width:auto;padding:14px 18px">暂存草稿</button>'
+      + '</div>'
       + '<div id="capResult"></div>';
 
     $('capBack').onclick = function () { go(ptid ? 'p/' + pid + '/records/' + ptid : 'p/' + pid + '/map'); };
@@ -127,9 +127,8 @@
       var el = $('capTitle');
       if (el) el.textContent = '判别 · ' + (p.code || '');
       var box = $('capPointBox');
-      if (box) box.innerHTML = '<div class="card cap-point"><b>' + esc(p.code || '') + '</b>'
-        + (p.note_name ? ' ' + esc(p.note_name) : '')
-        + '<span class="card__hint" style="margin-left:8px">判别结果将自动挂到该点位</span></div>';
+      if (box) box.innerHTML = '<div class="card cap-point" style="padding:10px 16px">当前点位：<b>' + esc(p.code || '') + '</b>'
+        + (p.note_name ? ' · ' + esc(p.note_name) : '') + '</div>';
       var sb = $('capStart');
       if (sb) sb.disabled = false;   // 点位就绪即恢复主按钮（与 pickPoint 手选口径一致）
     }).catch(function (e) {
@@ -538,7 +537,13 @@
       body: JSON.stringify({ description: text })
     }, 60000).then(function (r) {
       var opts = (r && r.options || []).filter(Boolean);
-      if (!opts.length) { toast('润色未成功：' + (r && r.note || '模型暂无有效输出') + '。原文已保留'); return; }
+      var norm = function (s) { return String(s || '').replace(/\s+/g, ''); };
+      var onlyOriginal = opts.length === 1 && r && r.original && norm(opts[0]) === norm(r.original);
+      if (!opts.length || onlyOriginal) {
+        toast('润色未成功：' + ((r && r.note) || '模型暂无有效输出，请检查模型 API Key 配置') + '。原文已保留');
+        return;
+      }
+      if (r && r.note) toast(r.note);
       var box = $('capPolishPick');
       box.innerHTML = '<div class="card__label" style="margin:0 0 8px">选择一个润色版本（不会覆盖原文）：</div>'
         + opts.map(function (o, i) {

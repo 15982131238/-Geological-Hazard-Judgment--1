@@ -332,16 +332,50 @@ body[data-theme="v3-engineering"] .btn--danger {
   border: 1px solid var(--v3-risk-critical-bd) !important;
 }
 body[data-theme="v3-engineering"] .auth-page {
-  background: var(--v3-bg-canvas) !important;
-  background-image: none !important;
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(8, 43, 39, 0.52) 0%, rgba(17, 84, 77, 0.34) 100%),
+    url("/static/assets/bg-1.jpg") center / cover no-repeat fixed !important;
 }
 body[data-theme="v3-engineering"] .auth-card {
-  background: var(--v3-bg-surface);
-  border: 1px solid var(--v3-border-base);
-  box-shadow: var(--v3-shadow-float);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(8, 30, 26, 0.28);
+  padding: 28px 26px;
 }
 body[data-theme="v3-engineering"] .auth-title {
-  color: var(--v3-brand-800);
+  color: var(--v3-brand-900);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+/* 修复 styles.css 负边距与 v3_layout.css 叠加导致的双层白框/边距错位 */
+body[data-theme="v3-engineering"] .content {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  padding: 20px 24px 32px !important;
+}
+body[data-theme="v3-engineering"] #mainWrap,
+body[data-theme="v3-engineering"] .admin-page,
+body[data-theme="v3-engineering"] #histPage,
+body[data-theme="v3-engineering"] #historyPage {
+  margin: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  min-height: auto !important;
+}
+body[data-theme="v3-engineering"] .main {
+  padding: 0 !important;
+}
+body[data-theme="v3-engineering"] .card {
+  padding: 18px 20px;
+  margin-bottom: 14px;
 }
 body[data-theme="v3-engineering"] .auth-tabs button {
   color: var(--v3-text-secondary);
@@ -357,10 +391,10 @@ body[data-theme="v3-engineering"] .sidenav button {
 }
 body[data-theme="v3-engineering"] .sidenav button[style*="background:#e8f3f1"],
 body[data-theme="v3-engineering"] .sidenav button.on {
-  background: var(--v3-brand-600) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
   color: #FFFFFF !important;
-  border-color: rgba(255, 255, 255, 0.18) !important;
-  box-shadow: 0 2px 8px rgba(21, 94, 239, 0.32);
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 3px 0 0 #57d9c6 !important;
 }
 body[data-theme="v3-engineering"] .sidenav button:hover {
   background: rgba(255, 255, 255, 0.09) !important;

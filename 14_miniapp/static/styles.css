@@ -812,9 +812,7 @@ body {
 
 /* 顶栏：罩纱减到 45%→25%，原图日落色彩可见，标题加阴影保可读 */
 .topbar {
-  background:
-    linear-gradient(90deg, rgba(8,46,41,.48), rgba(13,74,66,.28));
-    var(--primary);
+  background: linear-gradient(90deg, rgba(8,46,41,.48), rgba(13,74,66,.28));
 }
 .topbar__title, .topbar__sub { text-shadow: 0 1px 6px rgba(0,0,0,.55); }
 

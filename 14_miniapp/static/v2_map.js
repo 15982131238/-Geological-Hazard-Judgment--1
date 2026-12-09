@@ -50,8 +50,15 @@
     var fails = 0, timer = null;
     layer.on('tileerror', function () {
       fails++;
-      if (timer || fails > 60) return;   // 上限防死循环；连片失败才整层重载
-      timer = setTimeout(function () { timer = null; try { layer.redraw(); } catch (e) {} }, 2000);
+      if (fails === 6) {
+        var s = $('mapStatus') || $('ptStatus');
+        if (s) {
+          s.innerHTML = '底图瓦片加载受阻，请检查网络或点击 <button type="button" class="btn-mini ok" onclick="location.reload()">刷新重试</button>';
+          s.style.display = 'block';
+        }
+      }
+      if (timer || fails > 24) return;
+      timer = setTimeout(function () { timer = null; try { layer.redraw(); } catch (e) {} }, 2500);
     });
     layer.on('tileload', function () { fails = 0; });
     return layer;
@@ -130,7 +137,15 @@
       state.base = kind;
     };
     buildMapExtras(map, state);
-    setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 60);
+    setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 80);
+    if (typeof ResizeObserver === 'function') {
+      var boxEl = (typeof container === 'string') ? document.getElementById(container) : container;
+      if (boxEl) {
+        var ro = new ResizeObserver(function () { try { map.invalidateSize(); } catch (e) {} });
+        ro.observe(boxEl);
+        map.on('unload', function () { try { ro.disconnect(); } catch (e) {} });
+      }
+    }
     return map;
   }
 

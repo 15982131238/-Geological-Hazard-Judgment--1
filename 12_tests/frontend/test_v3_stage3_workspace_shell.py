@@ -73,13 +73,13 @@ def test_stage2_residual_teal_cleaned_and_bem_selectors_covered():
     inspector = _DOMInspector()
     inspector.feed(INDEX_HTML.read_text(encoding="utf-8"))
 
-    assert inspector.theme_color.lower() == "#0f294a", (
-        f'index.html meta[name="theme-color"] must be #0F294A, got: {inspector.theme_color!r}'
+    assert inspector.theme_color.lower() == "#0d3f39", (
+        f'index.html meta[name="theme-color"] must be #0D3F39, got: {inspector.theme_color!r}'
     )
 
     manifest = json.loads(MANIFEST_JSON.read_text(encoding="utf-8"))
-    assert str(manifest.get("theme_color", "")).lower() == "#0f294a", (
-        f"manifest.json theme_color must be #0F294A, got: {manifest.get('theme_color')!r}"
+    assert str(manifest.get("theme_color", "")).lower() == "#0d3f39", (
+        f"manifest.json theme_color must be #0D3F39, got: {manifest.get('theme_color')!r}"
     )
 
     theme_text = THEME_CSS.read_text(encoding="utf-8")

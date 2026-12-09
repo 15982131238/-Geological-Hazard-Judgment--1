@@ -5,18 +5,18 @@
 
 :root,
 body[data-theme="v3-engineering"] {
-  /* 1. 品牌工程蓝阶（参考大型交通勘察设计院正式业务平台视觉规范） */
-  --v3-brand-950: #091B33;
-  --v3-brand-900: #0F294A;   /* 顶栏 / 深蓝侧栏底色 */
-  --v3-brand-800: #133A6B;
-  --v3-brand-700: #164E94;   /* 主按钮按压态 */
-  --v3-brand-600: #155EEF;   /* 主操作按钮 / 激活边框 / 重点图标 */
-  --v3-brand-500: #2E74F5;   /* 悬浮态 / 焦点环 */
-  --v3-brand-100: #DBEAFE;   /* 浅蓝描边 / 徽章底 */
-  --v3-brand-50:  #EFF6FF;   /* 选中行 / 轻提示底色 */
+  /* 1. 统一地质工程深青绿阶（与既有业务控件/地图色系彻底一致，消除蓝绿割裂） */
+  --v3-brand-950: #082B27;
+  --v3-brand-900: #0D3F39;   /* 顶栏 / 侧栏底色 */
+  --v3-brand-800: #11544D;
+  --v3-brand-700: #145F57;   /* 主按钮按压态 */
+  --v3-brand-600: #176B63;   /* 主操作按钮 / 激活边框 / 重点图标 */
+  --v3-brand-500: #1F857B;   /* 悬浮态 / 焦点环 */
+  --v3-brand-100: #D1EAE6;   /* 浅青描边 / 徽章底 */
+  --v3-brand-50:  #EEF7F5;   /* 选中行 / 轻提示底色 */
 
-  /* 2. 中性画布与表面层级（去背景图，依靠克制灰阶建立清晰景深） */
-  --v3-bg-canvas:    #F4F7FA; /* 全局画布浅灰白 */
+  /* 2. 中性画布与表面层级 */
+  --v3-bg-canvas:    #F2F6F5; /* 柔和浅青灰画布 */
   --v3-bg-surface:   #FFFFFF; /* 主卡片 / 抽屉 / 弹窗纯白 */
   --v3-bg-subtle:    #F8FAFC; /* 表头 / 次级分组容器 / 输入框禁用态 */
   --v3-bg-elevated:  #FFFFFF;
@@ -26,7 +26,7 @@ body[data-theme="v3-engineering"] {
   --v3-border-subtle: #E8EEF5;
   --v3-border-base:   #DCE4EE;
   --v3-border-strong: #B8C7DA;
-  --v3-border-focus:  #155EEF;
+  --v3-border-focus:  #176B63;
 
   /* 4. 文本层级（确保户外强光屏对比度 >= 7:1） */
   --v3-text-primary:   #0F172A; /* 正文与标题 */
@@ -65,9 +65,9 @@ body[data-theme="v3-engineering"] {
   --v3-font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --v3-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
 
-  --v3-text-xs:   12px;
-  --v3-text-sm:   13px;
-  --v3-text-base: 14px;
+  --v3-text-xs:   13px;
+  --v3-text-sm:   13.5px;
+  --v3-text-base: 14.5px;
   --v3-text-md:   15px;
   --v3-text-lg:   17px;
   --v3-text-xl:   20px;

@@ -126,8 +126,8 @@ def test_d9_tile_retry_throttle_and_cap():
     layer = _fn_body(v2m, "function amapTileLayer(kind) {")
     # tileerror → 节流（2s 一次整层 redraw）+ 上限（60 次）防死循环；tileload 归零
     assert "layer.on('tileerror'" in layer and "layer.on('tileload'" in layer
-    assert "fails++" in layer and "fails > 60" in layer, "重试须有上限防死循环（60 次）"
-    assert "setTimeout" in layer and "2000" in layer, "tileerror 应 2s 节流整层重试"
+    assert "fails++" in layer and "fails > 24" in layer, "重试须有上限防死循环（24 次）"
+    assert "setTimeout" in layer and "2500" in layer, "tileerror 应 2.5s 节流整层重试"
     assert "layer.redraw()" in layer
     assert "fails = 0;" in layer, "任一瓦片成功即归零计数（连片失败才整层重载）"
     # 瓦片源为高德在线 GCJ02（数据源，非库 CDN）；本地 Leaflet vendor 零 CDN

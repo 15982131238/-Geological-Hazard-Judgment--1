@@ -64,23 +64,23 @@ def test_index_html_mount_order_and_versions():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题 .topbar__sub 全视口 ≥12px + 手机档 .sidenav button
     # min-height 42→44），上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    assert 'styles.css?v=46' in html, "styles.css 应 bump 到 v=42（20261118 分支C·UX：顶栏副标题全视口 ≥12px（桌面 11→12、手机 10→12，F-font 清零）+ 手机档侧导航按钮 min-height 42→44（A-tap low 清零））"
+    assert 'styles.css?v=47' in html, "styles.css 应 bump 到 v=42（20261118 分支C·UX：顶栏副标题全视口 ≥12px（桌面 11→12、手机 10→12，F-font 清零）+ 手机档侧导航按钮 min-height 42→44（A-tap low 清零））"
     assert 'auth_ui.js?v=26' in html, "auth_ui.js 应 bump 到 v=20（W3：导出 __ghzCurrentUser 供⑥修改按钮可见性）"
-    assert 'v2_ui.js?v=9' in html, "v2_ui.js 应 bump 到 v=8（W2删除/查询中心：项目卡删除入口+map?focus 路由）"
+    assert 'v2_ui.js?v=10' in html, "v2_ui.js 应 bump 到 v=8（W2删除/查询中心：项目卡删除入口+map?focus 路由）"
     assert 'app.js?v=31' in html, "app.js 应 bump 到 v=29（W3：导出面扩展——⑤⑥复用内部能力）"
-    assert 'v2_capture.js?v=7' in html and 'v2_result.js?v=9' in html and 'v2_edit.js?v=3' in html,         "W3 三屏应以 v=1 挂载（v2_result v6：G3 收口删冗余返回按钮）"
-    assert 'v2_map.js?v=30' in html, "v2_map.js 应 bump 到 v=27（20261118 分支B：地图页 DOM 审计清零）"
+    assert 'v2_capture.js?v=8' in html and 'v2_result.js?v=9' in html and 'v2_edit.js?v=3' in html,         "W3 三屏应以 v=1 挂载（v2_result v6：G3 收口删冗余返回按钮）"
+    assert 'v2_map.js?v=31' in html, "v2_map.js 应 bump 到 v=27（20261118 分支B：地图页 DOM 审计清零）"
     # 加载序：app.js → v2_ui.js → auth_ui.js（v2_ui 先加载、运行期动态取
     # window.__ghz.api，auth_ui.js 加载期覆写 api 才能对 v2_ui 生效）；
     # W2 新增 leaflet/levels/wgs84/v2_map 介于 app.js 与 v2_ui.js 之间（运行时
     # 三屏渲染依赖 L/levels/wgs 全局，v2_ui.renderRoute 运行期解引用 __ghzV2Map）
     i_app = html.index('app.js?v=31')
-    i_v2 = html.index('v2_ui.js?v=9')
+    i_v2 = html.index('v2_ui.js?v=10')
     i_auth = html.index('auth_ui.js?v=26')
     i_leaf = html.index('leaflet.js?v=1')
     i_lvl = html.index('levels.js?v=1')
     i_wgs = html.index('wgs84.js?v=1')
-    i_map = html.index('v2_map.js?v=30')
+    i_map = html.index('v2_map.js?v=31')
     assert i_app < i_leaf < i_lvl < i_wgs < i_map < i_v2 < i_auth, \
         "挂载序必须为 app.js → leaflet → levels → wgs84 → v2_map → v2_ui → auth_ui"
 
@@ -316,7 +316,7 @@ def test_hard_constraints_preserved(ui):
     # 评审 W1#5：SW 预缓存清单纳入 v2_ui.js（离线且本地无缓存首访不空白）
     sw = (STATIC / "geohazard-sw.js").read_text(encoding="utf-8")
     assert "'/static/v2_ui.js?v=" in sw  # W2 门禁改造：ASSETS 带版本化 URL
-    assert "'/static/v2_map.js?v=30'" in sw and "'/static/v2_capture.js?v=7'" in sw         and "'/static/v2_result.js?v=9'" in sw and "'/static/v2_edit.js?v=3'" in sw,         "W2/W3 新资产应随 bump 同步登记进 SW ASSETS（评审 W2 口径：bump 必同步）"
+    assert "'/static/v2_map.js?v=31'" in sw and "'/static/v2_capture.js?v=8'" in sw         and "'/static/v2_result.js?v=9'" in sw and "'/static/v2_edit.js?v=3'" in sw,         "W2/W3 新资产应随 bump 同步登记进 SW ASSETS（评审 W2 口径：bump 必同步）"
 
 
 def test_styles_css_new_classes():
@@ -327,21 +327,21 @@ def test_styles_css_new_classes():
 
 
 def test_styles_css_readability_and_tap_floor():
-    """20261118 分支C·UX 契约：可读性/触控地板（DOM 审计 F-font 与手机档 A-tap
-    low 清零的持久化守卫）。
-    - .topbar__sub（顶栏副标题「智能初判 · 以专业核查为准」）font-size 全视口 ≥12px
-      （桌面基准 :35 11→12、手机 ≤768px 档 10→12；曾 11 条 F-font 全由该类产生）
+    """可读性/触控地板（DOM 审计 F-font 与手机档 A-tap low 清零的持久化守卫）。
+    - 20261209 用户裁决：顶栏副标题 .topbar__sub 已整体删除（顶栏做减法），
+      styles.css 中其历史字号声明保留不再强断——改守卫顶栏标题与侧栏字号地板。
     - .sidenav button min-height 各声明档 ≥44px（手机 ≤768px 档 42→44，触控高度
       达建议值；桌面档 44 与 ≥1600px 档 48 只增不减）
     解析口径：收集 styles.css 中该选择器的全部对应声明逐条验地板——未声明字号/
     高度的档位继承前一档，任何一处声明低于地板即回归（静态等价于全视口达标）。
     """
     css = (STATIC / "styles.css").read_text(encoding="utf-8")
-    font_sizes = [int(m) for m in re.findall(
-        r"\.topbar__sub\s*\{[^}]*?font-size:\s*(\d+)px", css)]
-    assert font_sizes, "styles.css 应存在 .topbar__sub 的 font-size 声明"
-    assert all(fs >= 12 for fs in font_sizes), \
-        f".topbar__sub 字号须全视口 ≥12px（当前声明 {font_sizes}，DOM 审计 F-font 回归）"
+    # 顶栏标题（.topbar__title / .topbar h1）桌面档字号仍在位，防顶栏排版塌陷
+    title_sizes = [int(m) for m in re.findall(
+        r"\.topbar__title\s*\{[^}]*?font-size:\s*(\d+)px", css)]
+    assert title_sizes, "styles.css 应存在 .topbar__title 的 font-size 声明"
+    assert all(fs >= 16 for fs in title_sizes), \
+        f".topbar__title 字号须 ≥16px（当前声明 {title_sizes}）"
     min_heights = [int(m) for m in re.findall(
         r"\.sidenav button\s*\{[^}]*?min-height:\s*(\d+)px", css)]
     assert min_heights, "styles.css 应存在 .sidenav button 的 min-height 声明"

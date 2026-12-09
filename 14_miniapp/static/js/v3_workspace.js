@@ -159,24 +159,20 @@
     bar.hidden = false;
     bar.innerHTML = `
       <button type="button" class="v3-kpi-card ${state.activeFilter === "all" ? "is-active" : ""}" data-kpi-filter="all">
-        <span class="v3-kpi-card__label">排查点位 / 记录</span>
+        <span class="v3-kpi-card__label">点位 / 记录</span>
         <span class="v3-kpi-card__value">${escapeHtml(s.pointCount)} / ${escapeHtml(s.recordCount)}</span>
-        <span class="v3-kpi-card__sub">${escapeHtml(projectName || "当前项目全部数据")}</span>
       </button>
       <button type="button" class="v3-kpi-card v3-kpi-card--danger ${state.activeFilter === "high_risk" ? "is-active" : ""}" data-kpi-filter="high_risk">
-        <span class="v3-kpi-card__label">高危隐患（极高 / E3-E4）</span>
+        <span class="v3-kpi-card__label">高危隐患 (E3-E4)</span>
         <span class="v3-kpi-card__value">${escapeHtml(s.highRiskCount)}</span>
-        <span class="v3-kpi-card__sub">点击联动筛查高危点</span>
       </button>
       <button type="button" class="v3-kpi-card v3-kpi-card--warn ${state.activeFilter === "pending_review" ? "is-active" : ""}" data-kpi-filter="pending_review">
-        <span class="v3-kpi-card__label">待工程师核验</span>
+        <span class="v3-kpi-card__label">待核验</span>
         <span class="v3-kpi-card__value">${escapeHtml(s.pendingReviewCount)}</span>
-        <span class="v3-kpi-card__sub">点击定位未复核记录</span>
       </button>
       <button type="button" class="v3-kpi-card v3-kpi-card--cost ${state.activeFilter === "cost_view" ? "is-active" : ""}" data-kpi-filter="cost_view">
-        <span class="v3-kpi-card__label">累计估算治理投资</span>
+        <span class="v3-kpi-card__label">估算治理投资</span>
         <span class="v3-kpi-card__value">${escapeHtml(formatCostWan(s.totalCostWan))}</span>
-        <span class="v3-kpi-card__sub">推荐方案估算汇总</span>
       </button>
     `;
 

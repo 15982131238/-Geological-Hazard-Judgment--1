@@ -264,12 +264,12 @@
     // 项目内路由记录最近项目 pid（供移动端底栏在主界面路由时回跳）
     if (window.V3Workspace) {
       var rp3 = (typeof routePath === 'function') ? routePath(route) : String(route || '');
-      var mPid3 = /^p\/(\d+)/.exec(rp3);
-      if (!mPid3) {
+      var mAnyPid3 = /^p\/(\d+)/.exec(rp3);
+      if (mAnyPid3) window.__ghzV3LastPid = mAnyPid3[1];
+      var keepKpi = /^p\/(\d+)\/(map|export)$/.test(rp3);
+      if (!keepKpi) {
         try { window.V3Workspace.hideKpiBar(); } catch (e) {}
         try { window.V3Workspace.closeDrawer(); } catch (e) {}
-      } else {
-        window.__ghzV3LastPid = mPid3[1];
       }
     }
     if (route === 'projects') { renderProjects(main); return; }

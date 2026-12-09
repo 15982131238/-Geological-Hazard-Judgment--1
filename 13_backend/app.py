@@ -1943,13 +1943,13 @@ def _is_broken_fragment(s: str) -> bool:
     if not s or not isinstance(s, str):
         return True
     t = s.strip()
-    if len(t) < 30:  # 正常专业版本不可能这么短
+    if len(t) < 8:  # 放宽短句门槛，避免简短现场描述润色被误杀
         return True
     # JSON 数组分隔符/转义残留（模型截断文本里常见 ","  \"  \n 字面量）
     if '","' in t or '"],["' in t or '\\"' in t or '\\n' in t:
         return True
-    # 以 JSON 结构符开头（正常版本以中文/【版本X 开头）
-    if t[0] in '["{':
+    # 仅拦截 JSON 结构符开头，放行 [现场工况：...] 等中文方括号标签
+    if t[0] in '"{' or (t[0] == '[' and not t.startswith('[现场工况')):
         return True
     # 中段出现 '【版本X｜' 且不是开头（说明是拼接碎片而非完整版本）
     if t.find('【版本') > 20:
