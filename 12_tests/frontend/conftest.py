@@ -113,10 +113,20 @@ def browser():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome", headless=True)
-        # 前端测试统一游客模式：页面加载前注入标记，auth_ui.js 检测后直接进主界面
+        # 前端测试统一游客模式：页面加载前注入标记，auth_ui.js 检测后直接进主界面。
+        #
+        # serviceWorkers="block"（20261209 Stage 6 收口）：SW activate 已带
+        # clients.claim()（生产上修「旧页面+新缓存」混搭）。一旦 SW 接管页面，
+        # 请求改由 SW 上下文发出，Playwright 的 page.route 拦截对全部请求失效
+        # （实测 ux5b 审批计数路由不再触发、g1/w2 批量模拟失败路由也被旁路），
+        # 而 frontend 套件几十处 page.route 是行为断言的根基。SW 的缓存行为
+        # 不在本套件断言面内（版本一致性走静态检查 test_sw_asset_sync.py），
+        # 因此测试上下文一律禁用 SW，套件确定性更强。
         _orig_new_page = b.new_page
         def new_page(*a, **kw):
-            pg = _orig_new_page(*a, **kw)
+            kw["service_workers"] = "block"
+            ctx = b.new_context(**kw)
+            pg = ctx.new_page()
             pg.add_init_script("try{localStorage.setItem('ghz_guest','1')}catch(e){}")
             return pg
         b.new_page = new_page

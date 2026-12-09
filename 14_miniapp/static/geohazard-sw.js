@@ -34,5 +34,13 @@ self.addEventListener('fetch', (e) => {
   }).catch(() => caches.match('/'))));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
+  e.waitUntil((async () => {
+    // 清理旧版本缓存
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    // 立即接管已打开页面：没有这一句，skipWaiting 激活的新 SW 要等下一次刷新
+    // 才控制页面，用户会停在「旧页面 + 新缓存」的混搭态（20261209 实测反馈
+    // 「界面乱糟糟」根因——版本连跳 v58→v60 时中间态持续一整轮刷新周期）
+    await self.clients.claim();
+  })());
 });

@@ -100,9 +100,22 @@ def s6_server():
 def s6_browser():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
+        # serviceWorkers="block"：生产 SW 带 clients.claim（修真实用户混搭缓存），
+        # 接管后请求走 SW 上下文，Playwright 的 response 监听/page.route 会失效。
+        # 本文件断言的是页面 DOM 与接口契约，与 SW 缓存行为无关，统一禁用。
         browser = p.chromium.launch(channel="chrome", headless=True)
         yield browser
         browser.close()
+
+
+@pytest.fixture()
+def s6_page(s6_browser):
+    ctx = s6_browser.new_context(viewport={"width": 1440, "height": 900},
+                                 service_workers="block")
+    page = ctx.new_page()
+    yield page
+    page.close()
+    ctx.close()
 
 
 # ============================ HTTP helpers ============================
@@ -288,7 +301,7 @@ def _open_result_page(page, server_url: str, pid: int, tid: str) -> None:
 
 # ============================ ① SVG 标注双向联动 ============================
 
-def test_a1_svg_annotation_two_way_link(s6_server, s6_browser, seeded):
+def test_a1_svg_annotation_two_way_link(s6_server, s6_page, seeded):
     """真实契约驱动：GET /annotations → 前端 SVG 组数必须等于后端 items 长度。
 
     禁止手工注入 —— 断言的是「后端返回几条，页面就画出几个 <g>」。
@@ -301,7 +314,7 @@ def test_a1_svg_annotation_two_way_link(s6_server, s6_browser, seeded):
     expected = len(ann["items"])
     assert expected >= 2, f"种子标注过少：{expected}"
 
-    page = s6_browser.new_page(viewport={"width": 1440, "height": 900})
+    page = s6_page   # fixture：SW 已禁用，退出时随 context 一并关闭
     try:
         _login_ui(page, s6_server, seeded["name"], seeded["password"])
         _open_result_page(page, s6_server, pid, tid)
@@ -350,9 +363,9 @@ def test_a1_svg_annotation_two_way_link(s6_server, s6_browser, seeded):
 
 # ============================ ② 规范胶囊 → 抽屉真实原文 ============================
 
-def test_a2_norm_chip_opens_drawer_with_real_clause(s6_server, s6_browser, seeded):
+def test_a2_norm_chip_opens_drawer_with_real_clause(s6_server, s6_page, seeded):
     pid, tid = seeded["pid"], seeded["open"]
-    page = s6_browser.new_page(viewport={"width": 1440, "height": 900})
+    page = s6_page   # fixture：SW 已禁用，退出时随 context 一并关闭
     try:
         _login_ui(page, s6_server, seeded["name"], seeded["password"])
         _open_result_page(page, s6_server, pid, tid)
@@ -395,9 +408,9 @@ def test_a2_norm_chip_opens_drawer_with_real_clause(s6_server, s6_browser, seede
 
 # ============================ ③ 重算交互闭环 ============================
 
-def test_a3_recalc_ui_returns_three_plans_and_no_console_error(s6_server, s6_browser, seeded):
+def test_a3_recalc_ui_returns_three_plans_and_no_console_error(s6_server, s6_page, seeded):
     pid, tid = seeded["pid"], seeded["open"]
-    page = s6_browser.new_page(viewport={"width": 1440, "height": 900})
+    page = s6_page   # fixture：SW 已禁用，退出时随 context 一并关闭
     errors: list[str] = []
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     recalc_status: list[int] = []
@@ -432,9 +445,9 @@ def test_a3_recalc_ui_returns_three_plans_and_no_console_error(s6_server, s6_bro
 
 # ============================ ④ 锁定态红线 ============================
 
-def test_a4_locked_record_disables_recalc_and_returns_409(s6_server, s6_browser, seeded):
+def test_a4_locked_record_disables_recalc_and_returns_409(s6_server, s6_page, seeded):
     pid, tid = seeded["pid"], seeded["locked"]
-    page = s6_browser.new_page(viewport={"width": 1440, "height": 900})
+    page = s6_page   # fixture：SW 已禁用，退出时随 context 一并关闭
     try:
         _login_ui(page, s6_server, seeded["name"], seeded["password"])
         _open_result_page(page, s6_server, pid, tid)
@@ -463,7 +476,7 @@ def test_a4_locked_record_disables_recalc_and_returns_409(s6_server, s6_browser,
 
 # ============================ ⑤ 红蓝留痕唯一性 + 复核人契约 ============================
 
-def test_a5_review_diff_single_card_and_reviewer_name(s6_server, s6_browser, seeded):
+def test_a5_review_diff_single_card_and_reviewer_name(s6_server, s6_page, seeded):
     pid = seeded["pid"]
     open_tid, token = seeded["open"], seeded["token"]
 
@@ -477,7 +490,7 @@ def test_a5_review_diff_single_card_and_reviewer_name(s6_server, s6_browser, see
                             "reason": "现场参数复核（Stage 6 实机门禁）"})
     assert code == 200, f"复核重算应 200，实测 {code}"
 
-    page = s6_browser.new_page(viewport={"width": 1440, "height": 900})
+    page = s6_page   # fixture：SW 已禁用，退出时随 context 一并关闭
     try:
         _login_ui(page, s6_server, seeded["name"], seeded["password"])
         _open_result_page(page, s6_server, pid, open_tid)
