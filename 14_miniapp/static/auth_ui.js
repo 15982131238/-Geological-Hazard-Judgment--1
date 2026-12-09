@@ -91,6 +91,13 @@
     var mainWrap = $('mainWrap'), adminPage = $('adminPage'), histPage = $('historyPage'), main = $('main');
     var v2 = window.__ghzV2;
     var isV2 = !!(v2 && v2.isV2Route && v2.isV2Route(ROUTE));
+    // 按页面分组切换背景图（admin=云海远山 / profile=静谧翠湖 / workspace=晨雾高山公路）
+    try {
+      var rg = 'workspace';
+      if (ROUTE === 'users' || ROUTE === 'stats' || ROUTE === 'approval') rg = 'admin';
+      else if (ROUTE === 'profile' || ROUTE === 'invitations' || ROUTE === 'history') rg = 'profile';
+      document.body.dataset.routeGroup = rg;
+    } catch (e) {}
     if (mainWrap) mainWrap.style.display = (ROUTE === 'judge' || ROUTE === 'profile' || isV2) ? 'block' : 'none';
     if (adminPage) adminPage.style.display = (['users', 'stats'].indexOf(ROUTE) >= 0) ? 'block' : 'none';
     if (histPage) histPage.style.display = (ROUTE === 'history') ? 'block' : 'none';
@@ -190,7 +197,7 @@
     if (!PF_EDIT) {
       h += '<div style="max-width:480px">' + pfRow('用户名', CURRENT.username) + pfRow('真实姓名', CURRENT.real_name || CURRENT.display_name)
         + pfRow('单位', CURRENT.department || CURRENT.org) + pfRow('电话', CURRENT.phone) + pfRow('邮箱', CURRENT.email)
-        + pfRow('角色', roleTxt) + '<div style="font-size:12px;color:#999;margin-top:8px">点击右上角“修改”进入编辑状态；角色由管理员在“用户管理”中分配。</div></div>';
+        + pfRow('角色', roleTxt) + '</div>';
     } else {
       h += '<div style="display:grid;gap:10px;max-width:420px;margin-top:8px">'
         + pfInput('pfUser', '用户名', CURRENT.username) + pfInput('pfName', '真实姓名', CURRENT.real_name || CURRENT.display_name)
@@ -207,7 +214,7 @@
         + '<input id="pwNew" type="password" placeholder="新密码（至少6位）" style="padding:9px 10px;border:1px solid #ddd;border-radius:8px"/>'
         + '<div><button class="btn btn--primary" id="pwSave" style="padding:10px 22px">保存新密码</button> <span id="pwMsg" style="font-size:13px;color:#888;margin-left:8px"></span></div></div>';
     } else {
-      h += '<div style="font-size:13px;color:#999">点击右上角“修改密码”后输入原密码+新密码进行修改。</div>';
+      h += '<div style="font-size:13.5px;color:#64748b">已设置登录密码</div>';
     }
     h += '</div>';
     main.innerHTML = h;
@@ -242,7 +249,7 @@
     var box = $('adminBody'), head = $('adminHead'); if (!box) return;
     var ap = $('adminPage');
     if (ap) { ap.classList.remove('is-users', 'is-stats'); ap.classList.add(tab === 'stats' ? 'is-stats' : 'is-users'); }
-    if (head) head.textContent = tab === 'users' ? '用户管理（含注册审批）' : '使用情况统计';
+    if (head) head.textContent = tab === 'users' ? '用户管理' : '使用情况统计';
     box.innerHTML = '<div class="loading">正在加载管理数据…</div>';
     Promise.all([api('/admin/stats', {}, 15000), api('/admin/users', {}, 15000)])
       .then(function (res) {
@@ -266,7 +273,7 @@
         };
         box.innerHTML = '<div class="admin-stats"><div class="stat-card"><b>' + (st.total_users || 0) + '</b>总用户</div><div class="stat-card warn"><b>' + (st.pending || 0) + '</b>待审核</div></div>'
           + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0" id="fltChips">' + chip('all', '全部') + chip('pending', '待审核') + chip('approved', '已通过') + chip('disabled', '已禁用') + chip('rejected', '已驳回') + '</div>'
-          + '<div class="admin-toolbar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="adminQ" placeholder="搜索 用户名/姓名/单位/电话…" value="' + esc(ADMIN_CACHE.q) + '"/><span style="font-size:12px;color:#888" id="adminCnt"></span></div>'
+          + '<div class="admin-toolbar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="adminQ" placeholder="搜索用户名、姓名或单位…" value="' + esc(ADMIN_CACHE.q) + '"/><span style="font-size:13.5px;color:#64748b" id="adminCnt"></span></div>'
           + '<div id="batchBar" style="display:none;gap:8px;align-items:center;margin:8px 0;padding:8px 10px;background:#eef6f4;border:1px solid #cfe3df;border-radius:8px"><span id="selCnt" style="font-size:13px"></span><button class="btn-mini ok" id="bApprove">批量同意</button><button class="btn-mini no" id="bReject">批量拒绝</button><button class="btn-mini" id="bClear">清空选择</button></div>'
           + '<div class="table-wrap"><table class="admin-table"><thead><tr><th><input type="checkbox" id="selAll"/></th><th>用户名</th><th>姓名</th><th>单位</th><th>电话</th><th>邮箱</th><th>角色</th><th>状态</th><th>判定次数</th><th>最近使用</th><th>操作</th></tr></thead><tbody id="adminRows"></tbody></table></div>'
           + '<div class="pager"><button class="btn--soft" id="pgPrev">上一页</button><span id="pgInfo"></span><button class="btn--soft" id="pgNext">下一页</button></div>'
@@ -305,7 +312,7 @@
           var per = ADMIN_CACHE.per, pages = Math.max(1, Math.ceil(flt.length / per));
           if (ADMIN_CACHE.page > pages) ADMIN_CACHE.page = pages;
           var s = (ADMIN_CACHE.page - 1) * per, rows = flt.slice(s, s + per);
-          var cEl = $('adminCnt'); if (cEl) cEl.textContent = '共 ' + flt.length + ' 人' + (cntPend ? ' · 待审核 ' + cntPend + ' 人请及时处理' : '');
+          var cEl = $('adminCnt'); if (cEl) cEl.textContent = '共 ' + flt.length + ' 人';
           var pi = $('pgInfo'); if (pi) pi.textContent = ADMIN_CACHE.page + ' / ' + pages;
           var tb = $('adminRows');
           if (tb) tb.innerHTML = rows.map(function (u) {

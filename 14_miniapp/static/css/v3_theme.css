@@ -334,8 +334,88 @@ body[data-theme="v3-engineering"] .btn--danger {
 body[data-theme="v3-engineering"] .auth-page {
   position: relative;
   background:
-    linear-gradient(135deg, rgba(8, 43, 39, 0.52) 0%, rgba(17, 84, 77, 0.34) 100%),
-    url("/static/assets/bg-1.jpg") center / cover no-repeat fixed !important;
+    linear-gradient(135deg, rgba(8, 43, 39, 0.46) 0%, rgba(13, 63, 57, 0.28) 100%),
+    url("/static/assets/bg-login.jpg") center / cover no-repeat fixed !important;
+}
+/* 登录后工作区：按当前菜单/路由自动平滑切换专属实景背景 */
+body[data-theme="v3-engineering"] .layout {
+  background:
+    linear-gradient(180deg, rgba(242, 247, 245, 0.36) 0%, rgba(236, 245, 242, 0.22) 100%),
+    url("/static/assets/bg-workspace.jpg") center / cover no-repeat fixed !important;
+  transition: background-image 0.4s ease-in-out;
+}
+/* 用户管理 & 使用情况统计：高空云海远山（bg-admin.jpg） */
+body[data-theme="v3-engineering"][data-route-group="admin"] .layout {
+  background:
+    linear-gradient(180deg, rgba(246, 250, 249, 0.32) 0%, rgba(238, 246, 244, 0.18) 100%),
+    url("/static/assets/bg-admin.jpg") center / cover no-repeat fixed !important;
+}
+/* 个人信息 & 邀请通知 & 历史记录：静谧高山翠湖（bg-profile.jpg） */
+body[data-theme="v3-engineering"][data-route-group="profile"] .layout {
+  background:
+    linear-gradient(180deg, rgba(242, 248, 246, 0.34) 0%, rgba(234, 244, 241, 0.20) 100%),
+    url("/static/assets/bg-profile.jpg") center / cover no-repeat fixed !important;
+}
+/* 侧栏与顶栏无缝贴合，去掉左侧突兀大圆角与白缝 */
+body[data-theme="v3-engineering"] .sidenav {
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, rgba(13, 63, 57, 0.94) 0%, rgba(8, 43, 39, 0.96) 100%) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 2px 0 18px rgba(8, 30, 26, 0.16) !important;
+}
+body[data-theme="v3-engineering"] .sidenav::before {
+  display: none !important;
+}
+/* 工作区卡片：高透毛玻璃白卡，既透出背景山水又保证正文与表格高对比清晰 */
+body[data-theme="v3-engineering"] .card,
+body[data-theme="v3-engineering"] .admin-card,
+body[data-theme="v3-engineering"] .map-topbar,
+body[data-theme="v3-engineering"] .proj-card,
+body[data-theme="v3-engineering"] .v3-kpi-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 8px 28px rgba(13, 50, 44, 0.08) !important;
+}
+/* 管理页统计卡：收紧为紧凑精致卡片，不再横向拉成两块大白板 */
+body[data-theme="v3-engineering"] .admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 210px));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+body[data-theme="v3-engineering"] .stat-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(23, 107, 99, 0.14) !important;
+  border-radius: 12px;
+  padding: 14px 18px;
+  text-align: left;
+}
+body[data-theme="v3-engineering"] .stat-card b {
+  font-size: 26px;
+  color: var(--v3-brand-600) !important;
+  -webkit-text-fill-color: var(--v3-brand-600) !important;
+  background: none !important;
+}
+/* 表格与按钮字号抬升，消除密麻小字 */
+body[data-theme="v3-engineering"] .admin-table {
+  font-size: 14px;
+}
+body[data-theme="v3-engineering"] .admin-table thead th {
+  font-size: 13.5px !important;
+  padding: 12px 10px;
+  background: rgba(238, 247, 245, 0.92) !important;
+  color: var(--v3-brand-900);
+}
+body[data-theme="v3-engineering"] .admin-table tbody td {
+  padding: 12px 10px;
+}
+body[data-theme="v3-engineering"] .btn-mini {
+  font-size: 13px !important;
+  padding: 6px 12px !important;
+  border-radius: 7px !important;
 }
 body[data-theme="v3-engineering"] .auth-card {
   background: rgba(255, 255, 255, 0.94);

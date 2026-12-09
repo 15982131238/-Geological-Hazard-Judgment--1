@@ -6,7 +6,7 @@
 全部断言读 14_miniapp/static 静态文件即可判定，补足纯 grep 之外的**行为级**结构面：
 - index.html 挂载序与资源版本（W1 评审修复后：app.js?v=28（api 层抛错携带
   err.status/detail）/ v2_ui.js?v=2 夹在 app.js 与 auth_ui.js 之间 /
-  styles.css?v=29、auth_ui.js?v=26）
+  styles.css?v=29、auth_ui.js?v=28）
 - v2_ui.js V2_RE 路由树行为级验证：合法 hash 形态逐条命中、非法形态拒绝
   （比 grep 子串强：子串断言抓不住「路由形态写错但仍含关键词」的回归；
   评审 W1#7 修正：邀请通知为主界面级 #invitations，非 #p/{pid}/invitations）
@@ -65,7 +65,7 @@ def test_index_html_mount_order_and_versions():
     # 变更 bump（顶栏副标题 .topbar__sub 全视口 ≥12px + 手机档 .sidenav button
     # min-height 42→44），上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
     assert 'styles.css?v=47' in html, "styles.css 应 bump 到 v=42（20261118 分支C·UX：顶栏副标题全视口 ≥12px（桌面 11→12、手机 10→12，F-font 清零）+ 手机档侧导航按钮 min-height 42→44（A-tap low 清零））"
-    assert 'auth_ui.js?v=26' in html, "auth_ui.js 应 bump 到 v=20（W3：导出 __ghzCurrentUser 供⑥修改按钮可见性）"
+    assert 'auth_ui.js?v=28' in html, "auth_ui.js 应 bump 到 v=20（W3：导出 __ghzCurrentUser 供⑥修改按钮可见性）"
     assert 'v2_ui.js?v=10' in html, "v2_ui.js 应 bump 到 v=8（W2删除/查询中心：项目卡删除入口+map?focus 路由）"
     assert 'app.js?v=31' in html, "app.js 应 bump 到 v=29（W3：导出面扩展——⑤⑥复用内部能力）"
     assert 'v2_capture.js?v=8' in html and 'v2_result.js?v=9' in html and 'v2_edit.js?v=3' in html,         "W3 三屏应以 v=1 挂载（v2_result v6：G3 收口删冗余返回按钮）"
@@ -76,7 +76,7 @@ def test_index_html_mount_order_and_versions():
     # 三屏渲染依赖 L/levels/wgs 全局，v2_ui.renderRoute 运行期解引用 __ghzV2Map）
     i_app = html.index('app.js?v=31')
     i_v2 = html.index('v2_ui.js?v=10')
-    i_auth = html.index('auth_ui.js?v=26')
+    i_auth = html.index('auth_ui.js?v=28')
     i_leaf = html.index('leaflet.js?v=1')
     i_lvl = html.index('levels.js?v=1')
     i_wgs = html.index('wgs84.js?v=1')

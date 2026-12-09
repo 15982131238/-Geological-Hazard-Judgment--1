@@ -115,13 +115,15 @@ def test_service_worker_assets_sync_with_index_html():
 
 
 def test_zero_runtime_background_jpg_references():
-    """背景图使用契约（20261209 用户裁决翻转）：
-    登录/注册页恢复 bg-1.jpg 实景全屏背景（v3_theme.css .auth-page，柔暗遮罩+毛玻璃
-    白卡），其余页面仍保持纯色画布——因此允许出现且仅允许出现 bg-1.jpg 的引用，
-    bg-2/3/4/5/6 依旧禁用；SW 必须预缓存 bg-1.jpg（否则登录页首帧离线灰底）。
+    """四景背景契约（20261209 用户裁决 v2）：
+      bg-login.jpg     登录/注册（.auth-page）
+      bg-workspace.jpg 项目业务工作区（.layout 默认兜底，未归类页面绝无裸背景）
+      bg-admin.jpg     用户管理/使用统计/注册审批（data-route-group="admin"）
+      bg-profile.jpg   个人信息/邀请通知/历史记录（data-route-group="profile"）
+    旧 bg-1/2/4/5/6.jpg 一律退役禁用；SW 必须预缓存全部 4 张（离线首帧兜底）。
     """
-    bg_pat = re.compile(r"bg-[1-6]\.jpg", re.IGNORECASE)
-    allowed_pat = re.compile(r"bg-1\.jpg", re.IGNORECASE)
+    bg_pat = re.compile(r"bg-([a-z]+\d*)\.jpg", re.IGNORECASE)
+    ALLOWED = {"bg-login", "bg-workspace", "bg-admin", "bg-profile"}
     checked_files = [
         INDEX_HTML,
         SW_JS,
@@ -129,10 +131,9 @@ def test_zero_runtime_background_jpg_references():
         TOKENS_CSS,
         THEME_CSS,
         *sorted(STATIC_DIR.glob("*.js")),
-        THEME_CSS.parent.glob("*.css") and THEME_CSS,  # keep signature stable
     ]
     offenders = []
-    bg1_refs = 0
+    seen = set()
     for path in checked_files:
         if not path or not path.exists():
             continue
@@ -141,14 +142,16 @@ def test_zero_runtime_background_jpg_references():
         no_block = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
         no_line = re.sub(r"//.*", "", no_block)
         for m in bg_pat.finditer(no_line):
-            ref = m.group(0)
-            if allowed_pat.fullmatch(ref):
-                bg1_refs += 1
+            stem = "bg-" + m.group(1)
+            if stem in ALLOWED:
+                seen.add(stem)
             else:
                 offenders.append(
-                    f"{path.relative_to(ROOT).as_posix()}: {ref}（仅 bg-1.jpg 允许使用）")
+                    f"{path.relative_to(ROOT).as_posix()}: {stem}.jpg（退役旧图，四景白名单外）")
 
-    assert not offenders, f"非白名单背景 JPG 仍在运行时引用: {offenders}"
-    assert bg1_refs >= 1, "bg-1.jpg 应至少被引用一次（登录页实景背景，20261209 恢复）"
-    assert "bg-1.jpg" in SW_JS.read_text(encoding="utf-8"), \
-        "SW ASSETS 应预缓存 bg-1.jpg（登录页首帧离线兜底）"
+    assert not offenders, f"退役背景 JPG 仍在运行时引用: {offenders}"
+    missing_refs = ALLOWED - seen
+    assert not missing_refs, f"四景背景有图未被 CSS 引用: {sorted(missing_refs)}"
+    sw_text = SW_JS.read_text(encoding="utf-8")
+    not_cached = [f"{x}.jpg" for x in sorted(ALLOWED) if f"{x}.jpg" not in sw_text]
+    assert not not_cached, f"SW ASSETS 应预缓存全部四景背景，缺: {not_cached}"

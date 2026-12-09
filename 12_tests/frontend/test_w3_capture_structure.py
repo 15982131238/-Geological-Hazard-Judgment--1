@@ -48,7 +48,7 @@ def test_index_mount_order_and_sw_v8():
     # 解引用 __ghzV2Capture/__ghzV2Result/__ghzV2Edit，须先就位）
     order = ["app.js?v=31", "leaflet.js?v=1", "levels.js?v=1", "wgs84.js?v=1",
              "v2_map.js?v=31", "v2_capture.js?v=8", "v2_result.js?v=9",
-             "v2_edit.js?v=3", "v2_ui.js?v=10", "auth_ui.js?v=26"]
+             "v2_edit.js?v=3", "v2_ui.js?v=10", "auth_ui.js?v=28"]
     idx = [html.index(s) for s in order]
     assert idx == sorted(idx), f"脚本挂载序错误：{list(zip(order, idx))}"
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
