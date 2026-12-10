@@ -126,7 +126,7 @@ body[data-theme="v3-engineering"] .content {
   color: var(--v3-text-secondary);
 }
 
-/* 3. 五态工程闭环流转进度条（草稿 -> AI初判 -> 工程师复核 -> 已锁定 -> 已销号） */
+/* 3. 五态工程闭环流转进度条（草稿 -> 初始智能判断 -> 工程师复核 -> 已锁定 -> 已销号） */
 .v3-lifecycle {
   display: flex;
   align-items: center;

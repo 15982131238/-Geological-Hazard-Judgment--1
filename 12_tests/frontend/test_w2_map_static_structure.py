@@ -86,7 +86,7 @@ def test_v2_ui_delegates_map_screens_with_placeholder_fallback():
     body = _fn_body(v2, "function renderRoute(route, main) {")
     # 运行时解引用（v2_map.js 未加载 → 落 W1 占位屏，不白屏不报错）
     assert "var vm = window.__ghzV2Map;" in body
-    assert "if (kind === 'map' && vm) { vm.renderMapScreen(main, pid, focus); return; }" in body
+    assert "if (kind === 'map' && vm) { vm.renderMapScreen(main, pid, focus, fromWhere); return; }" in body
     assert "if (kind === 'point' && vm) { vm.renderPointScreen(main, pid); return; }" in body
     assert "if (kind === 'records' && vm) { vm.renderRecordsScreen(main, pid, m[3]); return; }" in body
     # invitations 主界面级特判（不带 pid；定稿 L217 入口在①红点，W5 实现）
@@ -105,7 +105,9 @@ def test_v2_ui_delegates_map_screens_with_placeholder_fallback():
     assert "window.__ghzV2Map) { try { window.__ghzV2Map.destroyMap(); } catch (e) {} }" in body, \
         "renderRoute 应在非②③④分支统一销毁旧地图实例（防 detached 容器泄漏）"
     # 锚点用委托调用行（注释文字里也含 renderMapScreen，不可作位置锚点）
-    assert body.index("window.__ghzV2Map.destroyMap()") < body.index("vm.renderMapScreen(main, pid, focus)"), \
+    # 20261210：委托调用扩为 4 参（focus + fromWhere，来源感知返回）
+    assert body.index("window.__ghzV2Map.destroyMap()") < body.index(
+        "vm.renderMapScreen(main, pid, focus, fromWhere)"), \
         "出口侧销毁应先于三屏委托执行"
 
 
@@ -125,7 +127,7 @@ def test_d9_map_library_and_tile_retry_guards():
     assert "layer.redraw()" in tile
     assert "layer.on('tileload', function () { fails = 0; });" in tile
     # 三屏入口统一销毁旧实例（SPA 换屏防 Leaflet 实例/定时器泄漏）
-    for header in ("function renderMapScreen(main, pid, focus) {",
+    for header in ("function renderMapScreen(main, pid, focus, from) {",
                    "function renderPointScreen(main, pid) {",
                    "function renderRecordsScreen(main, pid, ptid) {"):
         assert _fn_body(v2m, header).index("destroyMap();") < 200, f"{header} 入口应先 destroyMap"

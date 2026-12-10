@@ -4,7 +4,7 @@
  *
  * 核心能力：
  *  1. 项目级 4 格 KPI 聚合统计与点击筛选联动（v3:kpi-filter 自定义事件）；
- *  2. 五态工程闭环流转进度条渲染（草稿 -> AI初判 -> 工程师复核 -> 已锁定 -> 已销号）；
+ *  2. 五态工程闭环流转进度条渲染（草稿 -> 初始智能判断 -> 工程师复核 -> 已锁定 -> 已销号）；
  *  3. 右侧 460px 滑出式复核抽屉（ESC/遮罩关闭、焦点管理、XSS 转义）；
  *  4. 移动端单手 3 入口底栏状态联动。
  */
@@ -13,7 +13,7 @@
 
   const LIFECYCLE_STAGES = [
     { key: "draft",      label: "外业草稿" },
-    { key: "ai_initial", label: "AI初判" },
+    { key: "ai_initial", label: "初始智能判断" },
     { key: "reviewed",   label: "工程师复核" },
     { key: "locked",     label: "已锁定上报" },
     { key: "closed",     label: "治理销号" },

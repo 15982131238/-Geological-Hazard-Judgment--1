@@ -136,7 +136,7 @@ def test_d9_tile_retry_throttle_and_cap():
 
 def test_d9_geolocation_denied_guided_not_degraded():
     v2m = _read("v2_map.js")
-    for fn in ("function renderMapScreen(main, pid, focus) {", "function renderPointScreen(main, pid) {"):
+    for fn in ("function renderMapScreen(main, pid, focus, from) {", "function renderPointScreen(main, pid) {"):
         body = _fn_body(v2m, fn)
         # 授权被拒 → 引导开启 + 重试按钮（不降级、不静默）；失败/超时 → 重试入口
         assert "定位授权被拒绝" in body, f"{fn} 缺授权被拒引导文案"
@@ -160,7 +160,7 @@ def test_d9_offline_caches_and_no_degraded_map():
         "Leaflet 未加载应给刷新重试入口（不提供降级地图，D9 不降级口径）"
     # SPA 换屏销毁重建：三屏入口首行 destroyMap（防 Leaflet 实例/定时器泄漏）
     # （_fn_body 的 group(0) 含函数头行，首条语句在第 1 行）
-    for fn in ("function renderMapScreen(main, pid, focus) {", "function renderPointScreen(main, pid) {",
+    for fn in ("function renderMapScreen(main, pid, focus, from) {", "function renderPointScreen(main, pid) {",
                "function renderRecordsScreen(main, pid, ptid) {"):
         lines = _fn_body(v2m, fn).strip().splitlines()
         assert len(lines) > 1 and lines[1].strip() == "destroyMap();", \

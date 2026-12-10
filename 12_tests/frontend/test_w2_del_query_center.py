@@ -114,7 +114,7 @@ def test_a3_query_center_and_focus_static():
     # 等级带色经 levels.js 唯一映射源（禁硬编码色值/等级 class）
     assert "lv.badgeHtml(rec.urgency || '')" in dr
     # focus 跳转（工单 A3 路由形态逐字）
-    assert "go('p/' + pid + '/map?focus=' + encodeURIComponent(ptid))" in dr
+    assert "go('p/' + pid + '/map?focus=' + encodeURIComponent(ptid) + '&from=export')" in dr
     # 列表与命中数同参（buildQuery）+ 截断提示
     assert "var qList = new URLSearchParams(q.toString());" in exp
     assert "仅显示前 " in exp and "导出 Excel" in exp
@@ -124,12 +124,15 @@ def test_a3_query_center_and_focus_static():
     assert "function routePath(r)" in v2 and "function routeQuery(r)" in v2
     rr = _fn_body(v2, "function renderRoute(route, main) {")
     assert "V2_RE.exec(routePath(route))" in rr
-    assert "new URLSearchParams(routeQuery(route)).get('focus')" in rr
-    assert "vm.renderMapScreen(main, pid, focus)" in rr
+    # 20261210：query 解析改为复用 qs 变量（focus + from 双参数），断言等价的
+    # 「取 focus」与「取 from」两处，并校验 4 参委托调用（来源感知返回）
+    assert "new URLSearchParams(routeQuery(route))" in rr
+    assert ".get('focus')" in rr and ".get('from')" in rr
+    assert "vm.renderMapScreen(main, pid, focus, fromWhere)" in rr
 
     v2m = _read("v2_map.js")
     # ②签名收 focus；标记按 id 索引；flyTo+气泡+高亮+5 秒消退；仅应用一次
-    assert "function renderMapScreen(main, pid, focus) {" in v2m
+    assert "function renderMapScreen(main, pid, focus, from) {" in v2m
     dm = _fn_body(v2m, "function drawMarkers(points, offline) {")
     assert "MAP.markers[String(p.id)] = { marker: mk, p: p };" in dm
     assert "focusPoint(entry)" in dm and "MAP.focusId = null" in dm
@@ -221,7 +224,7 @@ def test_g4_query_center_view_result_direct_link():
     # 回到查询中心（原硬编码回点位记录页，要回列表得再点 3 次且滚动位置重置）
     assert "go('p/' + pid + '/result/' + encodeURIComponent(tid) + '?from=export')" in dr, \
         "行/查看结果应直达⑥结果页并带来源标记"
-    assert "go('p/' + pid + '/map?focus=' + encodeURIComponent(ptid))" in dr, \
+    assert "go('p/' + pid + '/map?focus=' + encodeURIComponent(ptid) + '&from=export')" in dr, \
         "在地图上查看应保留 focus 跳转"
     assert "if (viewBtn) viewBtn.onclick = function (ev) { ev.stopPropagation(); act(); };" in dr
     # 空 task_id 时不跳⑥（防御：避免拼出 #p/1/result/undefined）
@@ -452,8 +455,9 @@ def test_a3_query_center_rows_and_focus_jump(server_url, browser):
         assert "在地图上查看" in row.inner_text()
         # 点击行按钮 → #p/{pid}/map?focus={point_id} → flyTo+气泡高亮
         page.click(".exp-row .exp-row__go")
+        # 20261210：跳转现在带 &from=export（返回时回查询中心），按前缀匹配
         page.wait_for_function(
-            f"location.hash === '#p/{pid}/map?focus={pt['id']}'", timeout=15000)
+            f"location.hash.indexOf('#p/{pid}/map?focus={pt['id']}') === 0", timeout=15000)
         page.wait_for_selector(".pt-marker--focus", timeout=20000)
         page.wait_for_selector(".leaflet-popup-content", timeout=15000)
         assert pt["code"] in page.inner_text(".leaflet-popup-content"), "气泡应含点位编号"

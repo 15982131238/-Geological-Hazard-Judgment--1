@@ -234,7 +234,7 @@ def test_wgs84_pure_functions(browser, server_url):
 def test_screen_structure():
     v2m = _read("v2_map.js")
     # ②：地图容器 + 唯一主按钮「开始判别」+ 无点位空态（定稿 L82）
-    m2 = _fn_body(v2m, "function renderMapScreen(main, pid, focus) {")
+    m2 = _fn_body(v2m, "function renderMapScreen(main, pid, focus, from) {")
     assert 'id="mapBox"' in m2, "②屏应有地图容器"
     assert 'id="mapStart"' in m2 and "开始判别" in m2, "②屏应有「开始判别」主按钮"
     assert m2.count("btn btn--primary") == 1, "②屏唯一主按钮（全局规则1）"
@@ -583,8 +583,10 @@ def test_g4_export_row_view_result_and_map_secondary(browser, g_seeded):
         page.wait_for_selector(".exp-row", timeout=20000)
         point_id = page.locator(".exp-row").first.get_attribute("data-point-id")
         page.locator(".exp-row").first.locator(".exp-row__go").click()
+        # 20261210：跳转现在带 &from=export，按前缀匹配
         page.wait_for_function(
-            f"location.hash === '#p/{g_seeded['pid']}/map?focus={point_id}'", timeout=15000)
+            f"location.hash.indexOf('#p/{g_seeded['pid']}/map?focus={point_id}') === 0",
+            timeout=15000)
         # 点行本体（非按钮区）也直达⑥
         page.goto(g_seeded["server_url"].rstrip("/") + f"/user/home#p/{g_seeded['pid']}/export",
                   wait_until="load", timeout=30000)

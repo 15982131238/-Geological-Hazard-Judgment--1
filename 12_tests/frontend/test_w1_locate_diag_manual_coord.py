@@ -193,7 +193,7 @@ def test_a1_two_param_callers_signature_compatible(v2m, pt):
     """②屏与◎控件 ui.ok 仍为两参签名（第三参 meta 被忽略=兼容）；②屏 v8
     「蓝点 = 浏览器定位」提示未动。"""
     bm = _fn2(v2m, "function buildMapExtras(map, state) {")
-    m2 = _fn2(v2m, "function renderMapScreen(main, pid, focus) {")
+    m2 = _fn2(v2m, "function renderMapScreen(main, pid, focus, from) {")
     assert "ok: function (gcj, acc) {" in bm, "◎控件两参调用方签名未动"
     assert "ok: function (gcj, acc) {" in m2, "②屏 locUi 两参调用方签名未动"
     assert v2m.count("ok: function (gcj, acc) {") == 2, \

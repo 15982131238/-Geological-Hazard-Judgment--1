@@ -260,7 +260,7 @@
     );
   }
 
-  /** 渲染“AI初判 vs 工程师复核”红蓝双轨留痕对比 HTML */
+  /** 渲染“AI 初始判断 vs 工程师复核”红蓝双轨留痕对比 HTML */
   function renderReviewDiffHtml(reviewAudit) {
     if (!reviewAudit || !reviewAudit.diff || !reviewAudit.diff.has_changes) return "";
     const changes = Array.isArray(reviewAudit.diff.changes) ? reviewAudit.diff.changes : [];
@@ -270,7 +270,7 @@
       <div class="v3-diff-row">
         <div class="v3-diff-field">${escapeHtml(c.label || c.field)}</div>
         <div class="v3-diff-pair">
-          <div class="v3-diff-ai"><span class="v3-diff-tag">AI初判</span><s>${escapeHtml(c.ai_value)}</s></div>
+          <div class="v3-diff-ai"><span class="v3-diff-tag">AI 初始判断</span><s>${escapeHtml(c.ai_value)}</s></div>
           <div class="v3-diff-human"><span class="v3-diff-tag">人工复核</span><span>${escapeHtml(c.verified_value)}</span></div>
         </div>
       </div>

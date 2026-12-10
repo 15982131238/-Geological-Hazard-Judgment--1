@@ -389,11 +389,15 @@
   // focus（云端实测反馈③）：⑧结果行「在地图上查看」跳 #p/{pid}/map?focus={point_id}
   // （v2_ui.renderRoute 解析 query 传入）——标记绘制完成后 flyTo 该点并以气泡+高亮
   // 提示（5 秒后消退）；focus 点不存在（已删/跨项目）时静默跳过，不报错。
-  function renderMapScreen(main, pid, focus) {
+  function renderMapScreen(main, pid, focus, from) {
     destroyMap();
+    // 来源感知返回（20261210 实测反馈：从「筛选与导出」点击地图查看后，
+    // 按 ← 必须回查询中心，而不是弹到项目列表）
+    var backTo = (from === 'export') ? ('p/' + pid + '/export') : 'projects';
+    var backLabel = (from === 'export') ? '返回筛选与导出' : '返回项目列表';
     main.innerHTML =
       '<div class="map-topbar">'
-      + '<button type="button" class="map-back" id="mapBack" aria-label="返回项目列表">←</button>'
+      + '<button type="button" class="map-back" id="mapBack" aria-label="' + backLabel + '">←</button>'
       + '<span class="map-topbar__name" id="mapProjName">加载中…</span>'
       // 顶栏入口图标配文字（G1）：触屏无 hover，title 不可见；可见文字承担语义，
       // 图标 aria-hidden 避免读屏重复播报（按钮本身带 aria-label）
@@ -411,7 +415,7 @@
       + '</div>'
       + '<button type="button" class="btn btn--primary map-cta" id="mapStart">开始判别</button>';
 
-    $('mapBack').onclick = function () { go('projects'); };
+    $('mapBack').onclick = function () { go(backTo); };
     $('mapMembers').onclick = function () { go('p/' + pid + '/members'); };
     $('mapExport').onclick = function () { go('p/' + pid + '/export'); };
     $('mapStart').onclick = function () { go('p/' + pid + '/point'); };

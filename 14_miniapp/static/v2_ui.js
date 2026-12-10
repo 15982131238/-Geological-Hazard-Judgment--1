@@ -283,13 +283,17 @@
       if (!m) { go('projects'); return; }
       var pid = m[1], kind = m[2].split('/')[0];
       // ②地图解析 focus（⑧结果行「在地图上查看」跳转：flyTo 该点标记并气泡高亮）
-      var focus = null;
+      var focus = null, fromWhere = null;
       if (kind === 'map' && routeQuery(route)) {
-        try { focus = new URLSearchParams(routeQuery(route)).get('focus'); } catch (e) { focus = null; }
+        try {
+          var qs = new URLSearchParams(routeQuery(route));
+          focus = qs.get('focus');
+          fromWhere = qs.get('from');   // from=export：查询中心来源，返回时回筛选与导出
+        } catch (e) { focus = null; fromWhere = null; }
       }
       // W2：②③④三屏真实现（v2_map.js）；其余屏仍为占位
       var vm = window.__ghzV2Map;
-      if (kind === 'map' && vm) { vm.renderMapScreen(main, pid, focus); return; }
+      if (kind === 'map' && vm) { vm.renderMapScreen(main, pid, focus, fromWhere); return; }
       if (kind === 'point' && vm) { vm.renderPointScreen(main, pid); return; }
       if (kind === 'records' && vm) { vm.renderRecordsScreen(main, pid, m[3]); return; }
       // W3：⑤⑥⑦三屏真实现

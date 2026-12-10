@@ -432,7 +432,10 @@
       var btn = row.querySelector('.exp-row__go');
       if (btn) btn.onclick = function (ev) {
         ev.stopPropagation();
-        go('p/' + pid + '/map?focus=' + encodeURIComponent(ptid));
+        // 20261210 实测反馈：从查询中心进地图后返回必须回到「筛选与导出」——
+        // 带 from=export 来源标记，地图返回按钮据此回查询中心（筛选条件由
+        // 模块级 ST 在同会话内自动保留，与结果页 ?from=export 同一机制）
+        go('p/' + pid + '/map?focus=' + encodeURIComponent(ptid) + '&from=export');
       };
       var delBtn = row.querySelector('.exp-row__del');
       if (delBtn) delBtn.onclick = function (ev) {
