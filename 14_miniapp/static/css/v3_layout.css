@@ -334,3 +334,33 @@ body[data-theme="v3-engineering"] .content {
     box-shadow: 0 3px 10px rgba(21, 94, 239, 0.30);
   }
 }
+
+/* ============================================================
+   固定式工作台骨架（20261209 用户反馈：页面下滚时左侧菜单跟着跑）
+   桌面端 ≥769px：顶栏与侧栏钉死视口，仅右侧内容独立滚动——
+   与常见管理后台一致（左侧永远在原位）。移动端维持既有静态横滑模式。
+   加载序说明：本文件位于 styles/tokens/theme 之后，同权重规则自然胜出。
+   ============================================================ */
+@media (min-width: 769px) {
+  body[data-theme="v3-engineering"] .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 30;   /* drawer(40)/modal(60)/toast(80) 之上要让位，之下要盖住内容 */
+  }
+  body[data-theme="v3-engineering"] .sidenav {
+    position: fixed;
+    top: 77px;      /* 顶栏高度，来自 .topbar__inner 实测高 */
+    bottom: 0;
+    left: 0;
+    width: 224px;
+    overflow-y: auto;
+    z-index: 20;
+    border-radius: 0;
+  }
+  body[data-theme="v3-engineering"] .layout {
+    margin: 91px auto 40px 238px;   /* top=顶栏77+呼吸14；left=侧栏224+呼吸14 */
+    max-width: 1400px;
+    padding: 0 24px 0 14px;
+    align-items: flex-start;
+  }
+}
