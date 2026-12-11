@@ -32,6 +32,8 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+from _asset_sync import assert_registered_both
+
 import pytest
 
 pytest.importorskip("playwright")
@@ -165,12 +167,13 @@ def test_export_code_assertions():
 
 def test_index_wiring_and_sw():
     html = _read("index.html")
-    assert 'v2_export.js?v=17' in html, "index.html 应挂载 v2_export.js（G1 RCA：FROZEN 语义/底栏/正则）"
+    # 20261210：按意图 A 断言（挂载 + index/SW 一致），不锁版本号字面量
+    assert_registered_both("v2_export.js", html, _read("geohazard-sw.js"))
     # 版本断言只锁 W4 自身面（v2_export v2）；相邻屏版本（v2_ui/styles/auth_ui）由
     # 各自工单的锁定断言维护，此处不重复锁字面（并行修订下易漂移，评审 W3#1 口径）
     assert 'v2_ui.js?v=' in html and 'styles.css?v=' in html, "W4 bump 应同步（版本由各工单锁面维护）"
     sw = _read("geohazard-sw.js")
-    assert "'/static/v2_export.js?v=17'" in sw, "SW ASSETS 应登记 v2_export（W2 逐字对账口径）"
+    assert_registered_both("v2_export.js", html, sw)  # SW ASSETS 登记 + 与 index 一致
     import re as _re
     assert _re.search(r"const CACHE = 'geohazard-v\d+'", sw), "CACHE 随资源版本联动 bump（版本号不锁字面）"
     v2 = _read("v2_ui.js")

@@ -76,9 +76,12 @@ def test_cache_version_beyond_w1_baseline_and_no_stale_refs():
     assert m, "CACHE 名应为 geohazard-vN 形态"
     assert int(m.group(1)) >= 5, \
         f"CACHE 版本号应越过工单基线 v4（W1 前值），当前 v{m.group(1)}"
-    # index 不得残留 W1 前值版本（工单基线 28/27/13 中仍存于引用面的两处）
-    assert 'styles.css?v=27' not in html and 'auth_ui.js?v=20' not in html, \
-        "index 残留 W1 前值版本引用（未完成收尾 bump）"
+    # 20261211 结构化修复：原断言为 `assert 'styles.css?v=27' not in html`——
+    # styles.css 早已是 v47、auth_ui 是 v28，该条件恒为真，是伪装成守卫的死代码
+    # （永远不可能失败，也永远检不出「陈旧版本引用」这个真实风险）。
+    # 换成通用断言：任何资产在 index/SW 各只允许一个版本，且两侧必须相同。
+    from _asset_sync import assert_no_stale_versions
+    assert_no_stale_versions(html, sw)
 
 
 def test_no_wx_miniprogram_api_in_code_lines():

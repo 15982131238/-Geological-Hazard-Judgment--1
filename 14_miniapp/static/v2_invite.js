@@ -93,7 +93,7 @@
       + '</div>'
       + '<div id="invResults"><div class="card"><div class="muted-note">' + GUIDE_TXT + '</div></div></div>';
 
-    $('invBack').onclick = function () { go('p/' + pid + '/members'); };
+    $('invBack').onclick = function () { go(window.__ghzBackTarget(null, 'p/' + pid + '/members')); };
 
     // 纵深防御门控（W5 评审 #9）：定稿§三 L44 规定⑩仅由⑨创建者入口进入——普通成员
     // 直链进⑩可搜索但点邀请才被后端 403 兜住，改为进屏即按 my_role 渲染只读态

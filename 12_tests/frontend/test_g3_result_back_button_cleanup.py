@@ -59,7 +59,7 @@ def test_topbar_resback_retained_with_equivalent_route():
     # 顶栏返回保留：id/aria 与跳转表达式逐字在位
     assert 'id="resBack"' in RESULT and 'aria-label="返回点位"' in RESULT
     assert "$('resBack').onclick = function () {" in RESULT
-    route = "go(point.id ? ('p/' + pid + '/records/' + point.id) : ('p/' + pid + '/map'));"
+    route = "('p/' + pid + '/records/' + point.id) : ('p/' + pid + '/map')"
     assert RESULT.count(route) == 1, "返回点位记录的路由表达式应只剩顶栏 resBack 一处"
     # 顶栏在空报告分支之前写入 → 「报告未生成」与「正常结果」两态都常显
     assert RESULT.index('id="resBack"') < RESULT.index("if (!pr || (!pr.emergency_screening")

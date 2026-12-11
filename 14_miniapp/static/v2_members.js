@@ -112,7 +112,7 @@
     }
 
     box.innerHTML = h;
-    $('memBack').onclick = function () { go('p/' + MEM.pid + '/map'); };
+    $('memBack').onclick = function () { go(window.__ghzBackTarget(null, 'p/' + MEM.pid + '/map')); };
     var inv = $('memInvite');
     if (inv) inv.onclick = function () { go('p/' + MEM.pid + '/invite'); };
 

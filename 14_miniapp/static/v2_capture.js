@@ -94,7 +94,7 @@
       + '</div>'
       + '<div id="capResult"></div>';
 
-    $('capBack').onclick = function () { go(ptid ? 'p/' + pid + '/records/' + ptid : 'p/' + pid + '/map'); };
+    $('capBack').onclick = function () { go(window.__ghzBackTarget(null, ptid ? 'p/' + pid + '/records/' + ptid : 'p/' + pid + '/map')); };
 
     bindUpload();
     bindDesc();

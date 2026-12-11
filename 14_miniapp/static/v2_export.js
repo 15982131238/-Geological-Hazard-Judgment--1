@@ -116,6 +116,9 @@
       + '<button type="button" class="btn btn--primary map-cta" id="expBtn">导出 Excel</button>'
       + '</div>';
 
+    // 查询中心顶栏 ← 的设计目标是「回项目地图」（列表/筛选属于该项目的子视图）。
+    // 20261211 导航栈统一后仍保留这一显式目标：从结果页/地图往返进来时，
+    // 栈顶可能已经是 export 本身，交给 resolver 会回落，故这里直接指定地图。
     $('expBack').onclick = function () { go('p/' + pid + '/map'); };
 
     // 恢复保留筛选的同步控件态（点位/判别人下拉与标签 chips 在各自候选集回调里恢复）

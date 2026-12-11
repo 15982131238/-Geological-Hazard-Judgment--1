@@ -139,16 +139,17 @@
       ? window.V3ResultEnhance.renderReviewDiffHtml(reviewAudit) : '';
     box.innerHTML = reviewHtml + h;
     $('resBack').onclick = function () {
-      // 20261127 实测反馈（落地效果专家 high #2）：从查询中心点行进结果页后，返回
-      // 原本硬编码回点位记录页（要回列表得再点 3 次）。改为感知来源：URL 带
-      // from=export 时回查询中心（筛选条件本身已由 ST 保留），否则维持原降级。
-      var back;
+      // 20261127：从查询中心点行进结果页后，返回原本硬编码回点位记录页（要回列表
+      // 得再点 3 次）。20261211 结构化统一：显式 from=export > 导航栈上一屏 > 原降级。
+      var back = '';
       try {
         var mFrom = /[?&]from=([^&]+)/.exec(String(location.hash || ''));
         back = mFrom ? decodeURIComponent(mFrom[1]) : '';
       } catch (e) { back = ''; }
-      if (back === 'export') { go('p/' + pid + '/export'); return; }
-      go(point.id ? ('p/' + pid + '/records/' + point.id) : ('p/' + pid + '/map'));
+      var fallback = point.id ? ('p/' + pid + '/records/' + point.id) : ('p/' + pid + '/map');
+      var target = back === 'export' ? ('p/' + pid + '/export') :
+        (window.__ghzBackTarget ? window.__ghzBackTarget(null, fallback) : fallback);
+      go(target);
     };
     var eb = $('resEdit');
     if (eb) eb.onclick = function () { go('p/' + pid + '/edit/' + taskId); };

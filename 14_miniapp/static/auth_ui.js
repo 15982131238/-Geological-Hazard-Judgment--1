@@ -70,6 +70,46 @@
     }
     nav.querySelectorAll('button').forEach(function (b) { b.onclick = function () { go(b.dataset.r); }; });
   }
+  // ====== 导航来源栈（20261211 结构化修复）======
+  // 历史上 8 个返回按钮各自硬编码目标（go('projects') / go('p/x/map')），
+  // 从不同入口进来都会跳到同一个地方，用户「从哪来回哪去」的直觉被破坏。
+  // 这里在唯一路由入口 go() 上记录来路，返回按钮统一查 backTarget()：
+  //   - 优先用显式声明的来源（?from=export 这类，保留既有语义）
+  //   - 否则用导航栈里上一屏（同会话内）
+  //   - 都没有时回落到调用方给的默认值（保持向后兼容）
+  var NAV_STACK = [];
+  var NAV_MAX = 30;
+
+  function _pushNav(fromRoute, toRoute) {
+    if (!fromRoute || fromRoute === toRoute) return;
+    NAV_STACK.push(fromRoute);
+    if (NAV_STACK.length > NAV_MAX) NAV_STACK.shift();
+  }
+
+  /** 返回目标：显式来源优先，其次导航栈上一屏，最后默认值。
+   *
+   * 20261211 关键约束（防回环）：
+   *   栈里可能有「A→B→A」这种往返，直接弹栈会让 ← 又跳回 B，形成来回跳。
+   *   因此回退时先剥掉「与当前屏相同」和「重复相邻」的项，直到找到一个
+   *   与当前 ROUTE 不同的目标；找不到就回落到调用方给的兜底值（通常是上级页）。
+   */
+  window.__ghzBackTarget = function (explicitFrom, fallback) {
+    if (explicitFrom) return explicitFrom;
+    var cur = String(ROUTE || '');
+    // 剥掉栈顶与当前屏相同/连续的重复项（A→B→B→A 之类）
+    while (NAV_STACK.length) {
+      var top = NAV_STACK[NAV_STACK.length - 1];
+      if (top && top !== cur) break;
+      NAV_STACK.pop();
+    }
+    var prev = NAV_STACK.length ? NAV_STACK[NAV_STACK.length - 1] : null;
+    if (prev && prev !== cur) {
+      NAV_STACK.pop();   // 消费掉，避免连点两次 ← 又跳回同一处
+      return prev;
+    }
+    return fallback;
+  };
+
   function go(r) {
     if (r === 'logout') { logout(); return; }
     if (!CURRENT) { view('authPage'); return; }
@@ -83,6 +123,7 @@
     if (r === 'judge') { toast('快速识别已下线，请在项目中开展判别'); r = 'projects'; }
     // D7：非管理员访问管理路由的兜底落主界面
     if (!isAdmin() && (r === 'users' || r === 'stats')) { toast('403：无管理员权限'); r = 'projects'; }
+    _pushNav(ROUTE, r);
     ROUTE = r;
     try { var base = isAdmin() ? '/admin/home' : '/user/home'; history.replaceState(null, '', base + '#' + r); } catch (e) {}
     renderNav(); renderRoute();

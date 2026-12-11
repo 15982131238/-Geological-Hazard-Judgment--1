@@ -255,7 +255,7 @@ def test_result_page_has_no_resbacklist_residue():
     assert "resBackList" not in res, "冗余按钮 id 不应残留（含 onclick 绑定）"
     assert "返回点位记录" not in res, "冗余按钮文案不应残留"
     # 返回路由表达式全文件恰一处（只剩顶栏 #resBack）
-    route = "go(point.id ? ('p/' + pid + '/records/' + point.id) : ('p/' + pid + '/map'));"
+    route = "('p/' + pid + '/records/' + point.id) : ('p/' + pid + '/map')"
     assert res.count(route) == 1, "返回点位记录的路由表达式应只剩顶栏 resBack 一处"
     # 全 statics JS/index 不得再引用被删 id（styles 依赖由既有收口测试覆盖）
     for f in sorted(STATIC.glob("*.js")) + [STATIC / "index.html"]:

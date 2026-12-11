@@ -20,6 +20,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from _asset_sync import assert_load_order, assert_registered_both
+
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,26 +43,25 @@ def _fn_body(src: str, header: str) -> str:
 
 def test_index_mount_order_and_sw_v8():
     html = _read("index.html")
-    # W3 三新脚本版本化挂载（20261009 bump：v2_result v4 再次识别按钮；G3 bump：v2_result v5 现场照片区块；G3 收口：v6 删冗余返回按钮）
-    for name in ("v2_capture.js?v=8", "v2_result.js?v=9", "v2_edit.js?v=3"):
-        assert name in html, f"index.html 应挂载 {name}"
-    # 十脚本全局序：v2_map(v2) 在前、三新屏在 v2_ui(v4) 之前（renderRoute 运行期
+    # 20261211 结构化重构：挂载与加载序均按意图断言，不锁版本号字面量
+    sw = _read("geohazard-sw.js")
+    for asset in ("v2_capture.js", "v2_result.js", "v2_edit.js"):
+        assert_registered_both(asset, html, sw)
+    # 十脚本全局序：v2_map 在前、三新屏在 v2_ui 之前（renderRoute 运行期
     # 解引用 __ghzV2Capture/__ghzV2Result/__ghzV2Edit，须先就位）
-    order = ["app.js?v=31", "leaflet.js?v=1", "levels.js?v=1", "wgs84.js?v=1",
-             "v2_map.js?v=32", "v2_capture.js?v=8", "v2_result.js?v=9",
-             "v2_edit.js?v=3", "v2_ui.js?v=11", "auth_ui.js?v=28"]
-    idx = [html.index(s) for s in order]
-    assert idx == sorted(idx), f"脚本挂载序错误：{list(zip(order, idx))}"
+    assert_load_order(html, ["app.js", "assets/leaflet/leaflet.js", "levels.js",
+                             "wgs84.js", "v2_map.js", "v2_capture.js", "v2_result.js",
+                             "v2_edit.js", "v2_ui.js", "auth_ui.js"])
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    assert "styles.css?v=47" in html
+    # 20261210：按意图 A 断言（挂载 + index/SW 一致），不锁版本号字面量
+    assert_registered_both("styles.css", html, _read("geohazard-sw.js"))
     # SW：CACHE 升 v8，三屏进预缓存（离线首访后可用）
-    sw = _read("geohazard-sw.js")
     assert re.search(r"const CACHE = 'geohazard-v\d+'", sw)
-    for asset in ("/static/v2_capture.js?v=8", "/static/v2_result.js?v=9",
-                  "/static/v2_edit.js?v=3"):
-        assert asset in sw, f"SW 预缓存缺 {asset}"
+    # 三屏必须在 SW 预缓存中（意图 A 已覆盖版本一致性）
+    for asset in ("v2_capture.js", "v2_result.js", "v2_edit.js"):
+        assert_registered_both(asset, html, sw)
 
 
 # ====== 路由扩展：capture 可带 ptid（行为级验证 V2_RE）======

@@ -35,6 +35,8 @@ from pathlib import Path
 
 import pytest
 
+from _asset_sync import assert_load_order, assert_registered_both
+
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "14_miniapp" / "static"
 
@@ -64,25 +66,19 @@ def test_index_html_mount_order_and_versions():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题 .topbar__sub 全视口 ≥12px + 手机档 .sidenav button
     # min-height 42→44），上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    assert 'styles.css?v=47' in html, "styles.css 应 bump 到 v=42（20261118 分支C·UX：顶栏副标题全视口 ≥12px（桌面 11→12、手机 10→12，F-font 清零）+ 手机档侧导航按钮 min-height 42→44（A-tap low 清零））"
-    assert 'auth_ui.js?v=28' in html, "auth_ui.js 应 bump 到 v=20（W3：导出 __ghzCurrentUser 供⑥修改按钮可见性）"
-    assert 'v2_ui.js?v=11' in html, "v2_ui.js 应 bump 到 v=8（W2删除/查询中心：项目卡删除入口+map?focus 路由）"
-    assert 'app.js?v=31' in html, "app.js 应 bump 到 v=29（W3：导出面扩展——⑤⑥复用内部能力）"
-    assert 'v2_capture.js?v=8' in html and 'v2_result.js?v=9' in html and 'v2_edit.js?v=3' in html,         "W3 三屏应以 v=1 挂载（v2_result v6：G3 收口删冗余返回按钮）"
-    assert 'v2_map.js?v=32' in html, "v2_map.js 应 bump 到 v=27（20261118 分支B：地图页 DOM 审计清零）"
-    # 加载序：app.js → v2_ui.js → auth_ui.js（v2_ui 先加载、运行期动态取
-    # window.__ghz.api，auth_ui.js 加载期覆写 api 才能对 v2_ui 生效）；
-    # W2 新增 leaflet/levels/wgs84/v2_map 介于 app.js 与 v2_ui.js 之间（运行时
-    # 三屏渲染依赖 L/levels/wgs 全局，v2_ui.renderRoute 运行期解引用 __ghzV2Map）
-    i_app = html.index('app.js?v=31')
-    i_v2 = html.index('v2_ui.js?v=11')
-    i_auth = html.index('auth_ui.js?v=28')
-    i_leaf = html.index('leaflet.js?v=1')
-    i_lvl = html.index('levels.js?v=1')
-    i_wgs = html.index('wgs84.js?v=1')
-    i_map = html.index('v2_map.js?v=32')
-    assert i_app < i_leaf < i_lvl < i_wgs < i_map < i_v2 < i_auth, \
-        "挂载序必须为 app.js → leaflet → levels → wgs84 → v2_map → v2_ui → auth_ui"
+    # 20261210 结构化重构：原断言用版本号字面量当钥匙（如 'app.js?v=31'），
+    # 导致每次 bump 都要改这里。改为按意图拆分——只验「挂载 + 两处一致」
+    # 与「加载顺序」，版本号真源在 test_sw_asset_sync.py。
+    sw = (STATIC / "geohazard-sw.js").read_text(encoding="utf-8")
+    for asset in ("styles.css", "auth_ui.js", "v2_ui.js", "app.js",
+                  "v2_capture.js", "v2_result.js", "v2_edit.js", "v2_map.js"):
+        assert_registered_both(asset, html, sw)
+
+    # 加载序（v2_ui 先加载、运行期动态取 window.__ghz.api，auth_ui.js 加载期
+    # 覆写 api 才能对 v2_ui 生效）；W2 新增 leaflet/levels/wgs84/v2_map 介于
+    # app.js 与 v2_ui.js 之间（三屏渲染依赖 L/levels/wgs 全局）
+    assert_load_order(html, ["app.js", "assets/leaflet/leaflet.js", "levels.js",
+                             "wgs84.js", "v2_map.js", "v2_ui.js", "auth_ui.js"])
 
 
 # ====== v2 路由树：行为级验证 ======
@@ -313,10 +309,12 @@ def test_hard_constraints_preserved(ui):
     assert "renderMain: renderMain" in app
     assert "renderHistoryDetailBox: renderHistoryDetailBox" in app
     assert "err.status = r.status; err.detail = dstr;" in app  # W3 期并行重构后的字面量
-    # 评审 W1#5：SW 预缓存清单纳入 v2_ui.js（离线且本地无缓存首访不空白）
+    # 评审 W1#5：SW 预缓存清单必须纳入 v2_ui/v2_map/v2_capture/v2_result/v2_edit
+    # （离线且本地无缓存首访不空白）。按意图 A 断言，不锁版本号。
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
     sw = (STATIC / "geohazard-sw.js").read_text(encoding="utf-8")
-    assert "'/static/v2_ui.js?v=" in sw  # W2 门禁改造：ASSETS 带版本化 URL
-    assert "'/static/v2_map.js?v=32'" in sw and "'/static/v2_capture.js?v=8'" in sw         and "'/static/v2_result.js?v=9'" in sw and "'/static/v2_edit.js?v=3'" in sw,         "W2/W3 新资产应随 bump 同步登记进 SW ASSETS（评审 W2 口径：bump 必同步）"
+    for asset in ("v2_ui.js", "v2_map.js", "v2_capture.js", "v2_result.js", "v2_edit.js"):
+        assert_registered_both(asset, html, sw)
 
 
 def test_styles_css_new_classes():

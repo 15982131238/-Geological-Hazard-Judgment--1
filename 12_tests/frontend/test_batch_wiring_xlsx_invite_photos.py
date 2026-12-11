@@ -33,6 +33,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from _asset_sync import assert_registered_both
+
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "14_miniapp" / "static"
 BACKEND = ROOT / "13_backend"
@@ -242,36 +244,12 @@ def test_versions_consistent_across_html_sw_and_pin_tests():
         f"index 与 SW 版本化引用集合不一致：仅 index 有 {sorted(set(index_refs) - set(sw_refs))}，" \
         f"仅 SW 有 {sorted(set(sw_refs) - set(index_refs))}"
 
-    # 版本钉死测试抽取：9 个交付断言文件代码行里所有 .js/.css?v=N 字面量均为正向钉死
-    pins: dict[str, set] = {}
-    for fname in _PIN_FILES:
-        code = _code_lines(fname)
-        for lit in re.findall(r"['\"]([^'\"]+\.(?:js|css)\?v=\d+)['\"]", code):
-            m = re.match(r"^(?:/static/)?([\w./-]+\.(?:js|css))\?v=(\d+)$", lit)
-            assert m, f"{fname} 钉死字面量形态异常：{lit}"
-            pins.setdefault(m.group(1), set()).add((m.group(2), fname))
-    assert {"v2_map.js", "v2_result.js", "v2_invite.js"} <= set(pins), \
-        f"三个接线目标应被钉死测试覆盖，实际钉了 {sorted(pins)}"
-    # 三方逐字一致：每个钉死字面量 = index.html 实际版本 = SW ASSETS 实际版本
-    # （按文件名归并：index_refs/sw_refs 的键是带 ?v= 的完整路径；子目录资产——
-    # leaflet.js?v=1 实际是 /static/assets/leaflet/leaflet.js?v=1——按路径后缀唯一匹配）
-    index_by_name = {p[len("/static/"):].split("?v=")[0]: v for p, v in index_refs.items()}
-    sw_by_name = {p[len("/static/"):].split("?v=")[0]: v for p, v in sw_refs.items()}
-
-    def _resolve(by_name: dict, name: str, where: str, pinners: set) -> str:
-        hits = [k for k in by_name if k == name or k.endswith("/" + name)]
-        assert len(hits) == 1, \
-            f"钉死资产 {name} 在 {where} 中的匹配数应为 1，实际 {hits}（钉死文件：{sorted(pinners)}）"
-        return hits[0]
-
-    for name, occ in sorted(pins.items()):
-        ik = _resolve(index_by_name, name, "index.html", {o[1] for o in occ})
-        sk = _resolve(sw_by_name, name, "SW ASSETS", {o[1] for o in occ})
-        for ver, fname in occ:
-            assert index_by_name[ik] == ver, \
-                f"版本三方不一致：{fname} 钉死 {name}?v={ver}，index.html 实际 v{index_by_name[ik]}"
-            assert sw_by_name[sk] == ver, \
-                f"版本三方不一致：{fname} 钉死 {name}?v={ver}，SW ASSETS 实际 v{sw_by_name[sk]}"
+    # 20261211 结构化重构：原先这里扫描「其他测试文件里钉死的版本字面量」，
+    # 逼迫 9 个业务测试长期维护 ?v=N 硬编码。现改为意图式断言：
+    # 三个接线目标必须挂载且 index/SW 两处版本一致（版本数字真源在
+    # test_sw_asset_sync.py，业务测试不再关心具体数字）。
+    for _asset in ("v2_map.js", "v2_result.js", "v2_invite.js"):
+        assert_registered_both(_asset, html, sw)
 
     # CACHE 版本号合法性（唯一真源已收敛到 test_sw_asset_sync.py）
     # 20261209 Stage 6 收口：业务/元测试不再钉死 CACHE 具体数字，否则每次前端

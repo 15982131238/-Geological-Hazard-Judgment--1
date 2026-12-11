@@ -729,7 +729,7 @@
       + '<button type="button" class="btn btn--primary" id="btnCreate" disabled>确认建点</button>'
       + '</div>';
 
-    $('ptBack').onclick = function () { go('p/' + pid + '/map'); };
+    $('ptBack').onclick = function () { go(window.__ghzBackTarget(null, 'p/' + pid + '/map')); };;
 
     var statusUi = {
       show: function (html) { var s = $('ptStatus'); if (s) { s.innerHTML = html; s.style.display = 'block'; } },
@@ -1001,7 +1001,7 @@ $('btnCreate').disabled = false;
     var box = $('recBox');
     if (!box) return;   // 悬挂回调守卫（评审 W2#1）：离开④后响应到达不抛 TypeError
     box.innerHTML = h;
-    $('recBack').onclick = function () { go('p/' + pid + '/map'); };
+    $('recBack').onclick = function () { go(window.__ghzBackTarget(null, 'p/' + pid + '/map')); };;
 
     // 条目：D15 五字段（时间/判别人/等级徽章/灾种/标签）；levels.js 取色
     var list = $('recList');

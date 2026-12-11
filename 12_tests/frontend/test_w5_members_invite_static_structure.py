@@ -27,6 +27,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from _asset_sync import assert_load_order, assert_registered_both
+
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -51,16 +53,14 @@ def test_w5_index_wiring_load_order_and_sw_sync():
     # 20261118 分支C·断言翻转登记：styles v41→42 / CACHE v48→v49 为本轮有意契约
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
-    for ref in ("styles.css?v=47", "v2_ui.js?v=11", "auth_ui.js?v=28",
-                "v2_members.js?v=4", "v2_invite.js?v=5",
-                "v2_map.js?v=32", "v2_export.js?v=17"):
-        assert ref in html, f"index.html 缺版本化引用 {ref}"
+    # 20261210 结构化重构：挂载与加载序均按意图断言，不锁版本号字面量。
+    sw = _read("geohazard-sw.js")
+    for asset in ("styles.css", "v2_ui.js", "auth_ui.js", "v2_members.js",
+                  "v2_invite.js", "v2_map.js", "v2_export.js"):
+        assert_registered_both(asset, html, sw)
     # 加载序：⑨⑩在 v2_ui 之后（v2_ui 调度运行期解引用 __ghzV2Members 等，
     # 先加载不报错）、auth_ui 之前（401 覆写 api 需在其后生效）
-    i = {k: html.index(k) for k in ("v2_ui.js?v=11", "v2_members.js?v=4",
-                                    "v2_invite.js?v=5", "auth_ui.js?v=28")}
-    assert i["v2_ui.js?v=11"] < i["v2_members.js?v=4"] < i["v2_invite.js?v=5"] \
-        < i["auth_ui.js?v=28"], "W5 屏加载序应为 v2_ui → members → invite → auth_ui"
+    assert_load_order(html, ["v2_ui.js", "v2_members.js", "v2_invite.js", "auth_ui.js"])
     # SW：CACHE 随资源版本联动 + ASSETS 与 index 全部版本化引用逐字同步（W2 评审口径）
     sw = _read("geohazard-sw.js")
     assert re.search(r"const CACHE = 'geohazard-v\d+'", sw), "CACHE 随资源版本联动 bump（版本号不锁字面，逐字对账在下方）"
