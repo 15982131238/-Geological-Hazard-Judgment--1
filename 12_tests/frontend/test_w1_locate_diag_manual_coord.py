@@ -46,7 +46,7 @@ from pathlib import Path
 
 import pytest
 
-from _asset_sync import assert_registered_both, cache_version
+from _asset_sync import assert_cache_valid, assert_registered_both
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "14_miniapp" / "static"
@@ -405,7 +405,7 @@ def test_a5_version_pins_three_places():
     # 20261208 Stage 6 收口：资源注册 + index/SW 版本一致性由辅助函数判定，
     # 具体版本号数字收敛到 test_sw_asset_sync.py 单一真源
     assert_registered_both("v2_map.js", html, sw)
-    assert cache_version(sw) >= 49, "CACHE 版本号格式由 test_sw_asset_sync.py 守门"
+    assert_cache_valid(sw)   # 只校验 CACHE 格式合法，不锁具体数字
     assert "v35：⑧往返保留筛选+截断按total精判+结果列表失败重试+④加载失败中文映射" in sw, \
         "CACHE 注释链应登记 W2 删除/查询中心改动（注释链只前进不删旧）"
     assert "v39：" in sw and "xlsx 选择集" in sw, \

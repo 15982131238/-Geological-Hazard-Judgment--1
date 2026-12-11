@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from _asset_sync import assert_registered_both, cache_version
+from _asset_sync import assert_cache_valid, assert_registered_both
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "14_miniapp" / "static"
@@ -357,7 +357,7 @@ def test_a7_styles_and_version_pins():
     # test_sw_asset_sync.py，改前端只需改 index.html + geohazard-sw.js 两个文件）
     for _asset in ("styles.css", "v2_export.js"):
         assert_registered_both(_asset, html, sw)
-    assert cache_version(sw) >= 49, "CACHE 版本号应由 test_sw_asset_sync.py 守门具体数值"
+    assert_cache_valid(sw)   # 只校验 CACHE 格式合法，不锁具体数字
     assert "v43：G1 ⑧批量操作 RCA 修复" in sw and "v2_export v9" in sw, \
         "v43 注释链应登记本轮 RCA 修复与 v9/styles v37"
     assert "v44：查询中心底部动作组改随文卡片" in sw

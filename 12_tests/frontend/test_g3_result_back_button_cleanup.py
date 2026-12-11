@@ -27,7 +27,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from _asset_sync import assert_registered_both, cache_version
+from _asset_sync import assert_cache_valid, assert_registered_both
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "14_miniapp" / "static"
@@ -99,7 +99,7 @@ def test_version_pins_after_cleanup():
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
     # CACHE 版本号具体数值由 test_sw_asset_sync.py 守门；此处只要求格式合法
-    assert cache_version(sw) >= 49, "CACHE 格式应合法（geohazard-vN）"
+    assert_cache_valid(sw)   # 只校验 CACHE 格式合法，不锁具体数字
     # 注释链前进到 v43（G1 RCA）；v42 的 G3 收口与 G1 批量/打回修复历史保留；
     # v41 照片区块与 v2_result v5 等已发布历史原文保留
     assert "v43：G1 ⑧批量操作 RCA 修复" in sw

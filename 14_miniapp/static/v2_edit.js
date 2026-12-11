@@ -62,7 +62,10 @@
         + '<div class="muted-note">这条记录的判别人是 ' + esc(task.owner_name || '其他成员')
         + '，仅判别人本人可修改自己的记录。</div>'
         + '<button type="button" class="btn btn--primary" id="editDeniedBack" style="margin-top:14px">← 返回结果</button></div>';
-      $('editDeniedBack').onclick = function () { go(window.__ghzBackTarget(null, 'p/' + pid + '/result/' + taskId)); };
+      $('editDeniedBack').onclick = function () {
+        // 返回只消费来路栈、不压栈（经 go() 会把刚离开的屏压回栈，来回跳）
+        window.__ghzNavBack('p/' + pid + '/result/' + taskId);
+      };
       return;
     }
 
@@ -108,8 +111,12 @@
       + '<button type="button" class="btn btn--primary map-cta" id="editSave">保存并生效</button>'
       + '<button type="button" class="btn--soft map-cta" id="editCancel" style="width:100%">取消</button>';
 
-    $('editBack').onclick = function () { go(window.__ghzBackTarget(null, 'p/' + pid + '/result/' + taskId)); };
-    $('editCancel').onclick = function () { go('p/' + pid + '/result/' + taskId); };
+    $('editBack').onclick = function () {
+      // 返回只消费来路栈、不压栈（经 go() 会把刚离开的屏压回栈，来回跳）
+      window.__ghzNavBack('p/' + pid + '/result/' + taskId);
+    };
+    // 「取消」语义等同返回：走同一入口，只消费来路栈、不压栈
+    $('editCancel').onclick = function () { window.__ghzNavBack('p/' + pid + '/result/' + taskId); };
 
     // 标签 chips 增删
     var tags = (rec.tags || []).slice();

@@ -62,8 +62,8 @@ def test_export_filters_dataface_and_degraded_copy():
     assert "'/api/v2/projects/' + pid + '/records/options'" in src
     # 空标签与候选集失败降级（筛选功能不因候选集挂而不可用）
     assert "（本项目暂无标签）" in src
-    assert ("候选集加载失败" in src and "仍可按点位/时间筛选" not in src,
-            "候选集失败不承诺可筛（W4 评审 #13：对非成员有误导）")
+    assert "候选集加载失败" in src and "仍可按点位/时间筛选" not in src, \
+            "候选集失败不承诺可筛（W4 评审 #13：对非成员有误导）"
     # 标签勾选联动命中数（exp-chip--on 选中态 → refreshCount）
     assert "exp-chip--on" in src and "refreshCount();" in src
 
@@ -77,8 +77,8 @@ def test_export_buildquery_calendar_day_source():
     assert "q.append('tag', t);" in q
     # 三预设均以 ST.today（服务端 server_today）派生，不出现设备本地日历日
     assert "q.set('date_from', ST.today); q.set('date_to', ST.today);" in q, "今日预设"
-    assert ("q.set('date_from', ST.today.slice(0, 7) + '-01'); q.set('date_to', ST.today);" in q,
-            "本月预设（W4 评审：无 today 不发参，防 '-01' 400）")
+    assert "q.set('date_from', ST.today.slice(0, 7) + '-01'); q.set('date_to', ST.today);" in q, \
+            "本月预设（W4 评审：无 today 不发参，防 '-01' 400）"
     assert "q.set('date_from', ST.from);" in q and "q.set('date_to', ST.to);" in q, "自定义区间"
     # 自定义 date input 以服务端今日预填（不取设备本地日历日）
     render = _fn_body(src, "function renderExport(main, pid) {")
@@ -103,8 +103,8 @@ def test_export_over_limit_and_reentry_guards():
     fin = re.search(r"\.finally\(function \(\) \{.*?\}\);", src, re.S)
     assert fin and "ST.busy = false;" in fin.group(0), "导出结束必须复位 busy/disabled"
     # 超限双重判定（后端 400 或 detail 含 上限/收窄）→ 收窄文案
-    assert ("st === 400 && (d.indexOf('narrow') >= 0 || d.indexOf('上限') >= 0 || d.indexOf('收窄') >= 0)" in do,
-            "收窄判定按 detail 关键词（W4 评审 #1：一切 400 一刀切会误报 from>to）")
+    assert "st === 400 && (d.indexOf('narrow') >= 0 || d.indexOf('上限') >= 0 || d.indexOf('收窄') >= 0)" in do, \
+            "收窄判定按 detail 关键词（W4 评审 #1：一切 400 一刀切会误报 from>to）"
     assert "记录过多，请收窄筛选范围后导出" in do
     # 导出与命中数共用同参（buildQuery 复用≥2 由实现方测，此处锚导出侧拼接路径）
     assert "records/export.xlsx?' + q.toString()" in do

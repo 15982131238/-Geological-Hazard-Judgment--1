@@ -147,9 +147,9 @@
         back = mFrom ? decodeURIComponent(mFrom[1]) : '';
       } catch (e) { back = ''; }
       var fallback = point.id ? ('p/' + pid + '/records/' + point.id) : ('p/' + pid + '/map');
-      var target = back === 'export' ? ('p/' + pid + '/export') :
-        (window.__ghzBackTarget ? window.__ghzBackTarget(null, fallback) : fallback);
-      go(target);
+      // 返回只消费来路栈、不压栈（首版 go(...) 会把刚离开的屏压回栈，来回跳）
+      if (window.__ghzNavBack) { window.__ghzNavBack(fallback, back === 'export' ? ('p/' + pid + '/export') : null); return; }
+      go(back === 'export' ? ('p/' + pid + '/export') : fallback);
     };
     var eb = $('resEdit');
     if (eb) eb.onclick = function () { go('p/' + pid + '/edit/' + taskId); };

@@ -13,7 +13,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from _asset_sync import assert_registered_both, cache_version
+from _asset_sync import assert_cache_valid, assert_registered_both
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -110,4 +110,4 @@ def test_e1_versions_synced():
     sw = (STATIC / "geohazard-sw.js").read_text(encoding="utf-8")
     # 版本一致性统一由 test_sw_asset_sync.py 守门；此处只要求资源已注册且两处一致
     assert_registered_both("v2_map.js", html, sw)
-    assert cache_version(sw) >= 49
+    assert_cache_valid(sw)   # 只校验 CACHE 格式合法，不锁具体数字

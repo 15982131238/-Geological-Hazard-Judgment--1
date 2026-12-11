@@ -25,7 +25,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from _asset_sync import assert_registered_both, cache_version
+from _asset_sync import assert_cache_valid, assert_registered_both
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "14_miniapp" / "static"
@@ -165,7 +165,7 @@ def test_version_pins_bumped_for_g3():
     # 变更 bump（顶栏副标题全视口 ≥12px + 手机档侧导航按钮 min-height 44），
     # 上一轮 v48 系分支B 首访 fitBounds+ghz-off 修复 bump
     # CACHE 版本号具体数值由 test_sw_asset_sync.py 守门；此处只要求格式合法
-    assert cache_version(sw) >= 49, "CACHE 格式应合法（geohazard-vN）"
+    assert_cache_valid(sw)   # 只校验 CACHE 格式合法，不锁具体数字
     assert "v43：G1 ⑧批量操作 RCA 修复" in sw, "v43 应登记本轮 RCA 修复"
     assert "v44：查询中心底部动作组改随文卡片" in sw
     assert "v42：G3 ⑥结果页删除冗余底部" in sw, "v42 的 G3 历史应保留"

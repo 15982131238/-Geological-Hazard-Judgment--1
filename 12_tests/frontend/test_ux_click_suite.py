@@ -244,14 +244,10 @@ def test_ux3_query_center_full_chain_and_back(server_url, browser):
             f"location.hash === '#p/{pid}/export'", timeout=15000)
         assert page.evaluate("location.hash") == f"#p/{pid}/export",             "从查询中心进来的结果页，返回应回查询中心（不迷路）"
         page.wait_for_selector("#expPoint", timeout=20000)
-        page.wait_for_selector("#expPoint", timeout=20000)
-        # 查询中心自身顶栏 #expBack：20261211 起走导航来源栈（回上一屏）。
-        # 此处刚从结果页回到查询中心，上一屏是结果页；但查询中心↔结果页往返
-        # 已由 from=export 消化，resolver 会剥掉回环项回落到兜底（地图）。
+        # 查询中心自身顶栏 #expBack：目标是固定的「项目地图」——列表/筛选是地图的
+        # 子视图，属于设计目标位，不走导航来源栈。行为契约保持严格：必须回到地图。
         page.click("#expBack")
-        page.wait_for_function(
-            f"location.hash === '#p/{pid}/map' || location.hash.indexOf('#p/{pid}/result/') === 0",
-            timeout=15000)
+        page.wait_for_function(f"location.hash === '#p/{pid}/map'", timeout=15000)
     finally:
         page.close()
 

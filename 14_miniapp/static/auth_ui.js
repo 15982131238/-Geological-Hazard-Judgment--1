@@ -70,33 +70,36 @@
     }
     nav.querySelectorAll('button').forEach(function (b) { b.onclick = function () { go(b.dataset.r); }; });
   }
-  // ====== 导航来源栈（20261211 结构化修复）======
+  // ====== 导航来源栈（20261211 结构化修复，同日独立审查后修正）======
   // 历史上 8 个返回按钮各自硬编码目标（go('projects') / go('p/x/map')），
   // 从不同入口进来都会跳到同一个地方，用户「从哪来回哪去」的直觉被破坏。
-  // 这里在唯一路由入口 go() 上记录来路，返回按钮统一查 backTarget()：
+  // 这里在唯一路由入口 go() 上记录来路，返回按钮统一走 back()：
   //   - 优先用显式声明的来源（?from=export 这类，保留既有语义）
   //   - 否则用导航栈里上一屏（同会话内）
   //   - 都没有时回落到调用方给的默认值（保持向后兼容）
   var NAV_STACK = [];
   var NAV_MAX = 30;
+  // 会话内首个落定的路由：刷新页面或直达内页链接时，ROUTE 还是初值 'judge'，
+  // 它不是用户「来过」的页面，不能入栈（否则首按 ← 会跳到被改写的项目列表）
+  var NAV_BOOT = true;
+  // 本次 go() 是「返回」触发的：返回是消费栈，不得再把刚离开的页面压回栈
+  var NAV_POPPING = false;
 
   function _pushNav(fromRoute, toRoute) {
+    if (NAV_BOOT || NAV_POPPING) return;
     if (!fromRoute || fromRoute === toRoute) return;
     NAV_STACK.push(fromRoute);
     if (NAV_STACK.length > NAV_MAX) NAV_STACK.shift();
   }
 
-  /** 返回目标：显式来源优先，其次导航栈上一屏，最后默认值。
+  /** 取返回目标并消费栈顶：显式来源优先，其次导航栈上一屏，最后默认值。
    *
-   * 20261211 关键约束（防回环）：
-   *   栈里可能有「A→B→A」这种往返，直接弹栈会让 ← 又跳回 B，形成来回跳。
-   *   因此回退时先剥掉「与当前屏相同」和「重复相邻」的项，直到找到一个
-   *   与当前 ROUTE 不同的目标；找不到就回落到调用方给的兜底值（通常是上级页）。
+   * 消费规则：剥掉与当前屏相同的栈项（A→B→A 往返留下的），再取出一个与当前屏
+   * 不同的目标；找不到就回落到调用方给的兜底值（通常是上级页）。
    */
-  window.__ghzBackTarget = function (explicitFrom, fallback) {
+  function _resolveBackTarget(explicitFrom, fallback) {
     if (explicitFrom) return explicitFrom;
     var cur = String(ROUTE || '');
-    // 剥掉栈顶与当前屏相同/连续的重复项（A→B→B→A 之类）
     while (NAV_STACK.length) {
       var top = NAV_STACK[NAV_STACK.length - 1];
       if (top && top !== cur) break;
@@ -104,11 +107,37 @@
     }
     var prev = NAV_STACK.length ? NAV_STACK[NAV_STACK.length - 1] : null;
     if (prev && prev !== cur) {
-      NAV_STACK.pop();   // 消费掉，避免连点两次 ← 又跳回同一处
+      NAV_STACK.pop();
       return prev;
     }
     return fallback;
+  }
+
+  /** 返回入口：所有返回按钮统一走这里（不再写 go(__ghzBackTarget(...))）。
+   *
+   * 返回必须「只消费、不压栈」。首版写成 go(__ghzBackTarget(...))，返回本身
+   * 仍会经 go() 把刚离开的屏压回栈，实测「点位记录 ⇄ 结果页」来回跳、永远
+   * 回不到地图——这就是本入口存在的原因。
+   */
+  window.__ghzNavBack = function (fallback, explicitFrom) {
+    var target = _resolveBackTarget(explicitFrom, fallback);
+    if (!target) return;
+    if (target === String(ROUTE || '')) target = fallback;   // 防御：目标不可能是当前屏
+    NAV_POPPING = true;
+    try { go(target); } finally { NAV_POPPING = false; }
   };
+
+  /** 仅解析返回目标、不消费栈（需要先判断目标再决定怎么跳的调用方使用）。 */
+  window.__ghzBackTarget = function (explicitFrom, fallback) {
+    return _resolveBackTarget(explicitFrom, fallback);
+  };
+
+  /** 新会话开始（登录成功 / 刷新后会话恢复）：清空上一个用户留下的来路。 */
+  function _resetNavSession() {
+    NAV_STACK.length = 0;
+    NAV_BOOT = true;
+    NAV_POPPING = false;
+  }
 
   function go(r) {
     if (r === 'logout') { logout(); return; }
@@ -125,6 +154,7 @@
     if (!isAdmin() && (r === 'users' || r === 'stats')) { toast('403：无管理员权限'); r = 'projects'; }
     _pushNav(ROUTE, r);
     ROUTE = r;
+    NAV_BOOT = false;   // 首个路由已落定，之后的跳转才代表用户真实的来路
     try { var base = isAdmin() ? '/admin/home' : '/user/home'; history.replaceState(null, '', base + '#' + r); } catch (e) {}
     renderNav(); renderRoute();
   }
@@ -178,6 +208,7 @@
     askConfirm('确定要退出登录吗？', '退出').then(function (ok) {
       if (!ok) return;
       saveToken(''); CURRENT = null;
+      _resetNavSession();   // 来路不跨用户：上个用户访问过的页面不得成为下个用户的返回目标
       try { history.replaceState(null, '', '/login'); } catch (e) {}
       view('authPage'); switchAuthTab('login');
     });
@@ -202,6 +233,7 @@
         done();
         if (!r.ok) { m.textContent = r.message || '登录失败'; return; }
         saveToken(r.data.token); CURRENT = r.data.user; m.textContent = '';
+        _resetNavSession();   // 新会话：从干净的来路栈开始
         try { history.replaceState(null, '', r.data.redirect || (CURRENT.role === 'admin' ? '/admin/home' : '/user/home')); } catch (e) {}
         enterByRole();
       }).catch(function (e) { done(); m.textContent = '登录失败：' + e.message; });
@@ -628,7 +660,7 @@
     var restoreSession = function () {
       api('/auth/me', {}, 15000).then(function (r) {
         if (!r.ok || !r.user) { saveToken(''); CURRENT = null; view('authPage'); switchAuthTab('login'); return; }
-        CURRENT = r.user; enterByRole();
+        CURRENT = r.user; _resetNavSession(); enterByRole();
       }).catch(function (e) {
         var msg = String((e && e.message) || '');
         if (/401|未登录|登录已过期/.test(msg)) { saveToken(''); CURRENT = null; view('authPage'); switchAuthTab('login'); return; }

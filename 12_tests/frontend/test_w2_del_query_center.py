@@ -35,7 +35,7 @@ from pathlib import Path
 
 import pytest
 
-from _asset_sync import assert_registered_both, cache_version
+from _asset_sync import assert_cache_valid, assert_registered_both
 
 pytest.importorskip("playwright")
 
@@ -166,7 +166,7 @@ def test_a5_version_pins_four_places():
     # 具体版本号真源收敛到 test_sw_asset_sync.py（改前端只需动 index.html + SW）
     for _asset in ("styles.css", "v2_map.js", "v2_export.js", "v2_ui.js"):
         assert_registered_both(_asset, html, sw)
-    assert cache_version(sw) >= 49, "CACHE 版本号格式由 test_sw_asset_sync.py 守门"
+    assert_cache_valid(sw)   # 只校验 CACHE 格式合法，不锁具体数字
     assert "v39：" in sw and "v38：" in sw and "v37：再次识别按钮+L0缺费明示" in sw
     assert "v35：⑧往返保留筛选+截断按total精判+结果列表失败重试+④加载失败中文映射" in sw
     # 双向对账复述（快速失败面；全量对账在 test_w6_version_closure）

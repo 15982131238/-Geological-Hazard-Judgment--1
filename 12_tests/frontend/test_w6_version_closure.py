@@ -49,8 +49,8 @@ def test_sw_assets_bidirectional_verbatim_closure():
     stale_in_sw = sw_refs - index_refs
     assert not stale_in_sw, f"SW ASSETS 残留 index 已不存在的旧版本条目：{sorted(stale_in_sw)}"
     # 数量一致（W6 评审 #6：不锁字面值，两侧相等即闭环——新增版本化文件无需手改此数）
-    assert (len(index_refs) == len(sw_refs),
-            f"版本化引用数应两侧相等：index={len(index_refs)} sw={len(sw_refs)}")
+    assert len(index_refs) == len(sw_refs), \
+            f"版本化引用数应两侧相等：index={len(index_refs)} sw={len(sw_refs)}"
     # 工单点名资产全部在册（leaflet 库 + 国测局算法 + 全部 v2 屏）
     for path in ("/static/assets/leaflet/leaflet.js?v=", "/static/assets/leaflet/leaflet.css?v=",
                  "/static/levels.js?v=", "/static/wgs84.js?v="):

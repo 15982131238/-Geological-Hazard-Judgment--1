@@ -94,7 +94,10 @@
       + '</div>'
       + '<div id="capResult"></div>';
 
-    $('capBack').onclick = function () { go(window.__ghzBackTarget(null, ptid ? 'p/' + pid + '/records/' + ptid : 'p/' + pid + '/map')); };
+    $('capBack').onclick = function () {
+      // 返回只消费来路栈、不压栈（经 go() 会把刚离开的屏压回栈，来回跳）
+      window.__ghzNavBack(ptid ? 'p/' + pid + '/records/' + ptid : 'p/' + pid + '/map');
+    };
 
     bindUpload();
     bindDesc();

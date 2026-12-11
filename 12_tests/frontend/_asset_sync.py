@@ -61,18 +61,41 @@ def cache_version(sw: str) -> int:
 
 
 def version_of(text: str, name: str) -> str:
-    """取某个资源在文本中的版本号（无 ?v= 时为空串）。"""
-    pat = re.compile(re.escape("/static/" + name) + r"(?:\?v=(\d+))?")
-    m = pat.search(text)
-    assert m, f"未找到资源引用：{name}"
-    return m.group(1) or ""
+    """取某个资源在文本中的版本号。
+
+    要求该资源在文本中**恰好被引用一次且带数字版本号**。原实现用 re.search
+    只看第一个匹配，所以「v33 标签在前、残留的 v32 标签在后」会被放行
+    （20261211 独立审计实测）。现在列出全部引用并断言唯一。
+
+    匹配范围限定为带引号的完整引用（"…" 或 '…'），因此注释里没加引号的
+    路径不会误伤；SW 的 ASSETS 条目与 index 的属性值都满足这个形态。
+    """
+    pat = re.compile(
+        r"""(["'])/static/""" + re.escape(name) + r"""(?:\?v=([^"'\s]*))?\1""")
+    refs = pat.findall(text)
+    assert refs, f"未找到资源引用：{name}（应带 ?v=N）"
+    assert len(refs) == 1, (
+        f"{name} 被引用了 {len(refs)} 次（版本 {[v for _, v in refs]}），"
+        "同一资产只允许一个版本化引用（残留旧标签会让缓存命中错位）")
+    ver = refs[0][1]
+    assert ver, f"{name} 的引用缺少 ?v=N"
+    assert ver.isdigit(), f"{name} 的版本号格式非法：?v={ver}（应为纯数字）"
+    return ver
 
 
 def _pos_of(text: str, name: str) -> int:
-    """资源在文本中的首次出现位置（忽略 ?v=N，与版本号无关）。"""
-    idx = text.find("/static/" + name)
-    assert idx >= 0, f"未找到资源引用：{name}"
-    return idx
+    """资源在 index.html 中的挂载位置（按 src=/href= 标签取，与版本号无关）。
+
+    原实现用纯文本 find 取首次出现，文件开头一句提到该路径的注释就会被
+    当成挂载点（20261211 独立审计实测：可让错误的加载顺序通过，也可让
+    正确的顺序失败）。改为只认 `src="/static/…"` / `href="/static/…"`。
+    """
+    pat = re.compile(
+        r"""(?:src|href)=["']/static/""" + re.escape(name) + r"""(?:\?v=[^"']*)?["']""")
+    ms = list(pat.finditer(text))
+    assert ms, f"index.html 未挂载 {name}（应为 src= 或 href= 的 /static/ 引用）"
+    assert len(ms) == 1, f"{name} 在 index.html 中被挂载了 {len(ms)} 次"
+    return ms[0].start()
 
 
 # ---------------------------------------------------------------- 意图 A
@@ -93,10 +116,11 @@ def assert_registered_both(name: str, html: str, sw: str) -> None:
 # ---------------------------------------------------------------- 意图 B
 
 def assert_load_order(html: str, names: list[str]) -> None:
-    """B. 加载顺序断言——按路径位置比较，完全不依赖版本号。
+    """B. 加载顺序断言——按 src=/href= 标签位置比较，完全不依赖版本号。
 
     原写法 `i["app.js?v=31"] < i["v2_capture.js?v=8"]` 把版本号当字典键，
-    bump 一次就全红。改为按资源路径首次出现位置比较。
+    bump 一次就全红。改为按资源的挂载标签位置比较（_pos_of 只认
+    src=/href=，注释里提到的路径不算挂载）。
     """
     positions = [(n, _pos_of(html, n)) for n in names]
     ordered = [n for n, _ in sorted(positions, key=lambda x: x[1])]
@@ -107,26 +131,27 @@ def assert_load_order(html: str, names: list[str]) -> None:
 # ---------------------------------------------------------------- 意图 C
 
 def assert_no_stale_versions(html: str, sw: str) -> None:
-    """C. 不得存在「同资产多版本」或「index/SW 版本分叉」。
+    """C. 任何资产在 index 与 SW 中合计只允许出现一个版本。
 
     取代原 `assert 'styles.css?v=27' not in html` 这类写法——后者在版本推进后
-    恒为真（20261210 审计确认 styles.css 已是 v47，该断言永不可能失败），
-    是伪装成守卫的死代码。本断言是通用的：任何资产在 index/SW 各只允许一个
-    版本，且两侧必须相同。
+    恒为真，是伪装成守卫的死代码。
+
+    实现要点（20261211 独立审计实测后的修正）：首版用 `{**h, **s}` 合并两个
+    字典，同名键只保留 SW 的列表，index 侧的旧版本标签被整体丢弃，于是
+    「index 里 v33 标签在前、残留的 v32 标签在后」会被放行。这里改成真正的
+    列表拼接：index 与 SW 的全部版本放在一起，只允许一个非空版本。
     """
     h, s = html_assets(html), sw_assets(sw)
-
-    multi = {n: v for n, v in {**h, **s}.items() if len(set(v)) > 1}
-    assert not multi, f"同资产出现多个版本（陈旧引用未清理）：{multi}"
-
-    for name, hvers in h.items():
-        if not hvers or not hvers[0]:
+    problems: dict[str, dict] = {}
+    for name in sorted(h.keys() | s.keys()):
+        all_versions = list(h.get(name, [])) + list(s.get(name, []))
+        if not all_versions:
             continue
-        svers = s.get(name)
-        if not svers:
-            continue  # 未纳入预缓存的资产（如 manifest.json）不追究
-        assert hvers[0] == svers[0], (
-            f"{name} 版本分叉：index ?v={hvers[0]} / SW ?v={svers[0]}")
+        distinct = {v for v in all_versions if v}
+        if len(distinct) > 1 or (len(distinct) == 1 and any(not v for v in all_versions)):
+            problems[name] = {"index": h.get(name, []), "sw": s.get(name, [])}
+    assert not problems, (
+        f"同一资产出现了多个版本（或带版本与不带版本的引用并存），陈旧引用未清理：{problems}")
 
 
 # ---------------------------------------------------------------- 意图 D

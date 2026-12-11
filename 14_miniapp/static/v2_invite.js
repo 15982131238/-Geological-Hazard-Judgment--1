@@ -93,7 +93,10 @@
       + '</div>'
       + '<div id="invResults"><div class="card"><div class="muted-note">' + GUIDE_TXT + '</div></div></div>';
 
-    $('invBack').onclick = function () { go(window.__ghzBackTarget(null, 'p/' + pid + '/members')); };
+    $('invBack').onclick = function () {
+      // 返回只消费来路栈、不压栈（经 go() 会把刚离开的屏压回栈，来回跳）
+      window.__ghzNavBack('p/' + pid + '/members');
+    };
 
     // 纵深防御门控（W5 评审 #9）：定稿§三 L44 规定⑩仅由⑨创建者入口进入——普通成员
     // 直链进⑩可搜索但点邀请才被后端 403 兜住，改为进屏即按 my_role 渲染只读态
@@ -108,7 +111,7 @@
           + '仅项目创建者可邀请成员。'
           + '</div><button type="button" class="btn--soft map-cta" id="invDeniedBack" style="width:100%">← 返回成员</button></div>';
         var bb = $('invDeniedBack');
-        if (bb) bb.onclick = function () { go('p/' + pid + '/members'); };
+        if (bb) bb.onclick = function () { window.__ghzNavBack('p/' + pid + '/members'); };
       }
     }).catch(function () {});   // 门控预检失败不阻塞搜索（后端邀请 403 兜底）
 

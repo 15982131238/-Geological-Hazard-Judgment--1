@@ -112,7 +112,10 @@
     }
 
     box.innerHTML = h;
-    $('memBack').onclick = function () { go(window.__ghzBackTarget(null, 'p/' + MEM.pid + '/map')); };
+    $('memBack').onclick = function () {
+      // 返回只消费来路栈、不压栈（经 go() 会把刚离开的屏压回栈，来回跳）
+      window.__ghzNavBack('p/' + MEM.pid + '/map');
+    };
     var inv = $('memInvite');
     if (inv) inv.onclick = function () { go('p/' + MEM.pid + '/invite'); };
 
