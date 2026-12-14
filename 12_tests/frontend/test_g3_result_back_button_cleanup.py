@@ -68,26 +68,37 @@ def test_topbar_resback_retained_with_equivalent_route():
 def test_box_render_has_no_orphan_onclick_bindings():
     # 防半删回归：box_render 内每个按钮绑定（直接 $('id').onclick 或 var x=$('id') 后
     # x.onclick）都必须有同函数内的 id="id" HTML 落点；resBox 是容器（renderResult 建）。
-    body = _fn_body(RESULT, "function box_render(pid, taskId, task, h, mine, abandoned) {")
+    # 20261213：按钮绑定移入共用的 finishBox（有报告/无报告两种页面共用收尾）。
+    # 被 finishBox 绑定的按钮 id：顶栏返回、修改、再次识别、重新识别（无报告页专用）。
+    body = _fn_body(RESULT, "function finishBox(pid, taskId, task, h, mine) {")
+    box = _fn_body(RESULT, "function box_render(pid, taskId, task, h, mine, abandoned, noReport, canRetry) {")
     draw = _fn_body(RESULT, "function draw(pid, taskId, task) {")
+    ops = _fn_body(RESULT, "function resTopOps(mine, abandoned, hasReport) {")
     ids = set(re.findall(r"\$\('([A-Za-z0-9_]+)'\)", body)) - {"resBox"}
-    assert ids == {"resBack", "resEdit", "resRerun"}, f"box_render 引用的 id 异常：{sorted(ids)}"
-    # resBack 的 HTML 在 draw() 顶栏（两分支共用 h 前缀），resEdit/resRerun 在 box_render
+    assert ids == {"resBack", "resEdit", "resRerun", "resRetryNow"}, f"finishBox 引用的 id 异常：{sorted(ids)}"
+    # 每个被绑定的按钮都必须有对应的 HTML 落点（20261213 起修改/再次识别在标题栏函数
+    # resTopOps 里生成）：返回键在 draw() 顶栏，重新识别在 box_render（无报告页专用）
     assert 'id="resBack"' in draw, "顶栏 resBack HTML 应保留在 draw()"
     for bid in ("resEdit", "resRerun"):
-        assert f'id="{bid}"' in body, f"绑定 {bid} 在 box_render 内无对应 HTML 落点"
+        assert f'id="{bid}"' in ops, f"绑定 {bid} 在 resTopOps 内无对应 HTML 落点"
+    assert 'id="resRetryNow"' in box, "绑定 resRetryNow 在 box_render 内无对应 HTML 落点"
+    # 没有识别结果时标题栏不得出现「修改」（没有内容可改）
+    assert "if (!hasReport) return ops;" in ops, "无识别结果时不应生成修改/再次识别"
 
 
 def test_edit_and_rerun_buttons_keep_full_width_layout():
-    # 修改 / 再次识别均带 .btn（block + width:100%），且无 CSS 依赖被删按钮
-    assert 'class="btn btn--primary map-cta" id="resEdit"' in RESULT
-    assert 'class="btn btn--soft map-cta" id="resRerun" style="width:100%"' in RESULT
-    css = _read("styles.css")
-    btn = re.search(r"\.btn\{([^}]*)\}", css)
-    assert btn and "display:block" in btn.group(1) and "width:100%" in btn.group(1), \
-        ".btn 应为整宽块，修改/再次识别按钮不依赖相邻元素撑宽"
-    assert "resBackList" not in css, "styles.css 不应存在对被删按钮的样式依赖"
-    assert ".map-cta{margin-top:0}" in css
+    # 20261213：修改 / 再次识别从页面底部的整宽按钮移到标题栏右侧。
+    # 可点击性由 .res-op 保证：最小高度 44px（触控下限），两个按钮横排、互不挤压。
+    assert 'class="res-op" id="resEdit"' in RESULT
+    assert 'class="res-op" id="resRerun"' in RESULT
+    css = _read("css/v3_result.css")
+    op = re.search(r"\.res-op\{([^}]*)\}", css)
+    assert op and "min-height:44px" in op.group(1), \
+        "标题栏操作按钮最小高度应为 44px（触控下限）"
+    shell = _read("styles.css")
+    assert "map-topbar__ops{display:flex;gap:6px" in shell, \
+        "标题栏操作区应横排并留有间距，两个按钮不互相挤压"
+    assert "resBackList" not in shell, "styles.css 不应存在对被删按钮的样式依赖"
 
 
 def test_version_pins_after_cleanup():

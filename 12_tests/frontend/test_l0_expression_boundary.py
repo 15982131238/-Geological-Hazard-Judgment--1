@@ -98,10 +98,27 @@ def l0_page(server_url, browser):
     page.close()
 
 
+def _cost_text_all(page):
+    """展开「查看详细依据」后读取造价卡全部文字。
+
+    20261213 起造价细节默认折叠。凡是「不得出现某字样」的检查都必须用这个函数：
+    只读默认可见文字的话，折叠起来的内容永远不会被检查到，断言会不攻自破。
+    """
+    page.evaluate("document.querySelector('.res-cost-more').open = true")
+    return page.locator(".cost-card").inner_text()
+
+
+def _cost_text_visible(page):
+    """只读默认可见的文字：用于检查用户不展开就必须看到的内容。"""
+    page.evaluate("document.querySelector('.res-cost-more').open = false")
+    return page.locator(".cost-card").inner_text()
+
+
 # ---------- 1. L0 不宣称正式预算 / 定额计价完成 ----------
 def test_l0_no_formal_budget_claims(l0_page):
-    txt = l0_page.locator(".cost-card").inner_text()
-    assert "概念性暂估" in txt, "应明确标注概念性暂估性质"
+    # 「概念性暂估」必须不展开就能看到；禁止项要连折叠内容一起查
+    assert "概念性暂估" in _cost_text_visible(l0_page), "应明确标注概念性暂估性质"
+    txt = _cost_text_all(l0_page)
     assert "定额计价完成" not in txt
     assert "正式估算成果" not in txt
     # 不得把 L0 结果标为正式预算：不出现"为正式预算"（"非正式预算"除外）
@@ -110,13 +127,12 @@ def test_l0_no_formal_budget_claims(l0_page):
 
 # ---------- 2. L0 金额标识为概念性暂估 ----------
 def test_l0_conceptual_estimate_wording(l0_page):
-    txt = l0_page.locator(".cost-card").inner_text()
-    assert "概念性暂估" in txt
+    assert "概念性暂估" in _cost_text_visible(l0_page), "概念性暂估须默认可见"
 
 
 # ---------- 3. 未核实参数带假设标记 ----------
 def test_l0_assumption_flag(l0_page):
-    txt = l0_page.locator(".cost-card").inner_text()
+    txt = _cost_text_all(l0_page)
     assert "图片" not in txt, "造价卡不得出现『图片』字样"
     assert "用户" not in txt, "造价卡不得出现『用户』字样"
     assert "AI" not in txt, "造价卡不得出现『AI』字样"
@@ -125,15 +141,16 @@ def test_l0_assumption_flag(l0_page):
 
 # ---------- 4. 详细暂估依据默认折叠 ----------
 def test_l0_basis_collapsed_by_default(l0_page):
-    d = l0_page.locator("details.cost-detail")
-    assert d.count() == 1, "暂估依据应使用 details 折叠"
-    assert d.first.get_attribute("open") is None, "默认必须折叠（无 open 属性）"
-    assert "暂估依据" in d.first.locator("summary").inner_text()
+    # 造价细节收在默认折叠的「查看详细依据」里；其中「估算思路」是独立折叠区块
+    more = l0_page.locator("details.res-cost-more")
+    assert more.count() == 1 and more.get_attribute("open") is None, "详细依据默认折叠"
+    d = l0_page.locator("details.res-cost-more > summary")
+    assert "查看详细依据" in d.first.inner_text(), "折叠标题应说明里面是什么"
 
 
 # ---------- 5. P2：不显示"未知/unknown" ----------
 def test_no_unknown_string(l0_page):
-    txt = l0_page.locator(".cost-card").inner_text()
+    txt = _cost_text_all(l0_page)
     assert "unknown" not in txt
     assert "未知" not in txt, "缺失值字符串'未知'不得作为显示内容"
     # 用户要求（阶段12）：价格来源缺失不再显示"缺失（…未提供…）"类说明，整行隐藏
@@ -142,7 +159,7 @@ def test_no_unknown_string(l0_page):
 
 # ---------- 6. P5：L0 不显示设计参数公式 ----------
 def test_l0_no_design_param_formulas(l0_page):
-    txt = l0_page.locator(".cost-card").inner_text()
+    txt = _cost_text_all(l0_page)
     assert "锚杆工程量" not in txt, "L0 不得显示锚杆设计参数公式"
     assert "单根长度" not in txt
     assert "锚杆/锚索长度与吨位" not in txt, "L0 不得显示锚索长度吨位因素"
@@ -153,10 +170,9 @@ def test_l0_no_design_param_formulas(l0_page):
 
 # ---------- 7. 提示文字不重复 / 无"暂估依据：暂估区间：" ----------
 def test_no_duplicated_hint_text(l0_page):
-    txt = l0_page.locator(".cost-card").inner_text()
+    txt = _cost_text_all(l0_page)
     assert "暂估依据：暂估区间：" not in txt
-    assert "暂估依据" in txt.replace("暂估依据：暂估区间：", "")
-    # 摘要行只出现一次
+    # 这份报告只有合并区间、没有分方案数据，页面照常显示合并区间（20261213 起的兜底）
     assert l0_page.locator(".cost-card__amount").count() == 1
 
 

@@ -45,15 +45,17 @@ def _fn_body(src: str, header: str) -> str:
 
 def test_photo_section_rendered_above_meta_card():
     res = _read("v2_result.js")
-    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned) {")
+    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned, noReport, canRetry) {")
     # 区块本体：现场照片卡 + 异步回填容器 + 占位
     assert '<div class="card res-photos"><div class="card__label">现场照片</div>' in box
     assert '<div id="resPhotosBody">' in box
     assert "照片加载中…" in box
     # 位置：判别人/标签卡（res-meta）上方（⑥是④回看唯一入口，照片先于判别元信息）
     assert box.index("res-photos") < box.index("res-meta"), "照片区块应在判别人/标签卡上方"
-    # 加载接线：box_render 内调用 loadPhotos（refs 独立请求）
-    assert "loadPhotos(taskId);" in box
+    # 加载接线：照片区块在 box_render 拼接，实际加载在共用的 finishBox 里
+    # （20261213：无报告与有报告两种页面共用收尾，loadPhotos 移入 finishBox）
+    finish = _fn_body(res, "function finishBox(pid, taskId, task, h, mine) {")
+    assert "loadPhotos(taskId);" in finish
 
 
 # ====== 真实链路：image-refs → uploads blob ======

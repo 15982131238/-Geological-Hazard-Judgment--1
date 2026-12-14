@@ -244,6 +244,67 @@
     return { highlightIndex, count: normalized.length };
   }
 
+  /**
+   * 风险分级一致性检查。
+   *
+   * 背景（20261213 审查发现）：一份报告顶部写「E3 明显危险，立即警戒」，同一屏
+   * 却写「综合风险：低 ｜ 危险性：无法判断」，而紧急程度自己的理由原文是
+   * 「综合风险为 medium」。把互相矛盾的等级并排显示，会被读成「不紧急、低风险」。
+   * 报告里的等级无法事后修正，所以这里不做猜测，只在结论互相矛盾时明确提示。
+   *
+   * 判定口径：把紧急程度与综合风险都换算成 0~3 的序号再比较，允许相差 1 档
+   * （E2 可对应「低」或「中」），相差 2 档及以上视为矛盾。危险性为「无法判断」
+   * 或综合风险缺失时不判矛盾，但记为「待核实」。
+   */
+  const _URGENCY_RANK = { E0: 0, E1: 0, E2: 1, E3: 2, E4: 3 };
+  const _RISK_RANK = { low: 0, medium: 1, high: 2, extreme: 3, very_high: 3 };
+  const _RISK_LABEL = { low: "低", medium: "中", high: "高", extreme: "极高", very_high: "极高" };
+
+  function checkRiskConsistency(emergencyLevel, riskAssessment) {
+    const ra = (riskAssessment && typeof riskAssessment === "object") ? riskAssessment : {};
+    const urgency = String(emergencyLevel || "").trim().toUpperCase();
+    const overall = String(((ra.overall_risk || {}).level) || "").trim().toLowerCase();
+    const likelihood = String(((ra.hazard_likelihood || {}).level) || "").trim().toLowerCase();
+    const exposure = String(((ra.exposure || {}).level) || "").trim().toLowerCase();
+
+    const uRank = _URGENCY_RANK[urgency];
+    const oRank = _RISK_RANK[overall];
+    let status = "ok";
+    if (urgency === "E4" || urgency === "E3") {
+      if (oRank === undefined) status = "unknown";
+      else if (uRank - oRank >= 2) status = "conflict";
+    } else if (uRank !== undefined && oRank !== undefined && Math.abs(uRank - oRank) >= 2) {
+      status = "conflict";
+    }
+    return {
+      status,
+      urgency,
+      overall: _RISK_LABEL[overall] || overall || "",
+      likelihood: likelihood === "unknown" ? "待现场核实" : (_RISK_LABEL[likelihood] || likelihood || "待现场核实"),
+      exposure: _RISK_LABEL[exposure] || exposure || "",
+      likelihoodKnown: likelihood !== "" && likelihood !== "unknown",
+    };
+  }
+
+  /** 首屏的风险行：一致时显示三个分级；矛盾或无法判断时只给一句明确提示。 */
+  function renderRiskLineHtml(emergencyLevel, riskAssessment) {
+    const c = checkRiskConsistency(emergencyLevel, riskAssessment);
+    if (c.status === "conflict") {
+      return '<div class="res-hazards v3-risk-conflict">分级不一致：紧急程度为 <b>' + escapeHtml(c.urgency) +
+        '</b>，综合风险却标为「' + escapeHtml(c.overall) + '」。<b>请以紧急程度为准先期处置</b>，' +
+        '风险等级需由工程师现场核实后确定。</div>';
+    }
+    if (c.status === "unknown") {
+      return '<div class="res-hazards v3-risk-unknown">综合风险等级' + (c.overall ? '暂无法给出' : '尚未评定') +
+        '，危险性待现场核实。请先按紧急程度 <b>' + escapeHtml(c.urgency) + '</b> 处置。</div>';
+    }
+    const parts = [];
+    if (c.overall) parts.push('综合风险：<b>' + escapeHtml(c.overall) + '</b>');
+    parts.push('危险性：<b>' + escapeHtml(c.likelihood) + '</b>');
+    if (c.exposure) parts.push('暴露度：<b>' + escapeHtml(c.exposure) + '</b>');
+    return '<div class="res-hazards">' + parts.join(' ｜ ') + '</div>';
+  }
+
   /** 渲染可点击规范溯源胶囊 HTML */
   function renderNormChipsHtml(citations) {
     const list = Array.isArray(citations) ? citations : [];
@@ -288,55 +349,40 @@
   }
 
   /** 渲染现场实测参数 50ms 确定性重算卡片 HTML */
-  function renderRecalcPanelHtml(currentParams, isLocked) {
-    const p = currentParams || {};
-    const height = Number(p.slope_height_m) || 12;
-    const length = Number(p.affected_length_m) || 30;
-    const rock = String(p.rock_soil_type || "破碎岩体/节理发育");
-    const road = String(p.road_grade || "高速公路/国省干线主通道");
+  function renderRecalcPanelHtml(geometry, isLocked) {
+    // 预设值取报告造价实际采用的坡长、坡高（后端 cost_engine.report_geometry 给出）；
+    // 取不到就留空由用户填写——此前写死 12m/30m，与报告结论不一致（20261213 审查）
+    const g = geometry || {};
+    const num = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? String(Number(v)) : "");
+    const height = num(g.slope_height_m);
+    const length = num(g.slope_length_m);
     const disabledAttr = isLocked ? "disabled" : "";
 
     return `
-      <div class="v3-recalc-card" data-v3-recalc-card>
-        <div class="v3-recalc-head">
-          <div>
-            <div class="v3-recalc-title">现场参数复核与造价即时重算</div>
-            <div class="v3-recalc-sub">基于实测几何与岩土条件确定性更新三档估算（无需重跑大模型）</div>
+      <details class="v3-recalc-card" data-v3-recalc-card>
+        <summary class="v3-recalc-head">
+          <span class="v3-recalc-title">按实测坡长、坡高重算造价</span>
+          <span class="v3-recalc-sub">选填。仅在实地量过坡长和坡高后填写。</span>
+          ${isLocked ? '<span class="v3-level-badge v3-level-badge--medium">已锁定，不可修改</span>' : ""}
+        </summary>
+        <div class="v3-recalc-body">
+          <div class="v3-recalc-grid">
+            <label class="v3-recalc-field">
+              <span>坡长 (米)</span>
+              <input type="number" min="1" max="5000" step="1" placeholder="实测坡长" value="${length}" data-recalc-field="affected_length_m" ${disabledAttr}/>
+            </label>
+            <label class="v3-recalc-field">
+              <span>坡高 (米)</span>
+              <input type="number" min="1" max="120" step="1" placeholder="实测坡高" value="${height}" data-recalc-field="slope_height_m" ${disabledAttr}/>
+            </label>
           </div>
-          ${isLocked ? '<span class="v3-level-badge v3-level-badge--medium">已锁定不可修改</span>' : ""}
+          <div class="v3-recalc-actions">
+            <button type="button" class="btn btn--secondary" data-recalc-submit ${disabledAttr}>重算造价</button>
+            <span class="v3-recalc-status" data-recalc-status></span>
+          </div>
+          <div class="v3-recalc-output" data-recalc-output hidden></div>
         </div>
-        <div class="v3-recalc-grid">
-          <label class="v3-recalc-field">
-            <span>边坡/隐患高度 (m)</span>
-            <input type="number" min="2" max="120" step="1" value="${height}" data-recalc-field="slope_height_m" ${disabledAttr}/>
-          </label>
-          <label class="v3-recalc-field">
-            <span>影响路段长度 (m)</span>
-            <input type="number" min="5" max="500" step="5" value="${length}" data-recalc-field="affected_length_m" ${disabledAttr}/>
-          </label>
-          <label class="v3-recalc-field">
-            <span>岩土体特征</span>
-            <select data-recalc-field="rock_soil_type" ${disabledAttr}>
-              ${["软弱土体/松散堆积", "破碎岩体/节理发育", "中风化较完整岩体", "硬质完整岩体"].map((opt) =>
-                `<option value="${opt}" ${opt === rock ? "selected" : ""}>${opt}</option>`
-              ).join("")}
-            </select>
-          </label>
-          <label class="v3-recalc-field">
-            <span>公路等级与保通要求</span>
-            <select data-recalc-field="road_grade" ${disabledAttr}>
-              ${["高速公路/国省干线主通道", "一般县乡公路", "低交通量支线"].map((opt) =>
-                `<option value="${opt}" ${opt === road ? "selected" : ""}>${opt}</option>`
-              ).join("")}
-            </select>
-          </label>
-        </div>
-        <div class="v3-recalc-actions">
-          <button type="button" class="btn btn--primary" data-recalc-submit ${disabledAttr}>50ms 即时重算三档造价</button>
-          <span class="v3-recalc-status" data-recalc-status></span>
-        </div>
-        <div class="v3-recalc-output" data-recalc-output hidden></div>
-      </div>
+      </details>
     `;
   }
 
@@ -394,68 +440,88 @@
       });
     }
 
-    // -- 50ms 确定性重算面板 --
-    var fieldParams = ((ext6.verified_payload || {}).field_parameters) || {};
-    var recalcHost = document.createElement('div');
-    recalcHost.innerHTML = renderRecalcPanelHtml(fieldParams, isLocked);
-    var shell = box.querySelector('#resShell');
-    if (shell && shell.parentElement) {
-      shell.parentElement.insertBefore(recalcHost, shell.nextSibling);
-    } else {
-      box.appendChild(recalcHost);
-    }
-    var submitBtn = recalcHost.querySelector('[data-recalc-submit]');
-    if (submitBtn) submitBtn.addEventListener('click', function () {
-      var params = {};
-      recalcHost.querySelectorAll('[data-recalc-field]').forEach(function (inp) {
-        params[inp.dataset.recalcField] = inp.value;
-      });
-      var statusEl = recalcHost.querySelector('[data-recalc-status]');
-      var outEl = recalcHost.querySelector('[data-recalc-output]');
-      if (statusEl) statusEl.textContent = '重算中…';
-      var t0 = Date.now();
-      fetch('/api/v3/cost/recalculate', {
-        method: 'POST',
-        headers: Object.assign({ 'Content-Type': 'application/json' },
-          window.__ghzToken ? { Authorization: 'Bearer ' + window.__ghzToken } : {}),
-        body: JSON.stringify({
+    // -- 按实测坡长、坡高重算造价（默认折叠、选填）--
+    // 仅在已有报告时显示：未出结果的记录没有造价可重算。
+    var hasReport = !!(pr && (pr.emergency_screening || pr.hazard_type));
+    if (hasReport) {
+      var recalcHost = document.createElement('div');
+      recalcHost.innerHTML = renderRecalcPanelHtml(task.rpt_geometry, isLocked);
+      var shell = box.querySelector('#resShell');
+      if (shell && shell.parentElement) {
+        shell.parentElement.appendChild(recalcHost);
+      } else {
+        box.appendChild(recalcHost);
+      }
+      var submitBtn = recalcHost.querySelector('[data-recalc-submit]');
+      if (submitBtn) submitBtn.addEventListener('click', function () {
+        var params = {};
+        recalcHost.querySelectorAll('[data-recalc-field]').forEach(function (inp) {
+          params[inp.dataset.recalcField] = inp.value;
+        });
+        var statusEl = recalcHost.querySelector('[data-recalc-status]');
+        var outEl = recalcHost.querySelector('[data-recalc-output]');
+        if (statusEl) statusEl.textContent = '重算中…';
+        var payload = {
           record_id: taskId,
           hazard_type: String((task.record && task.record.hazard) || (pr.hazard_type && pr.hazard_type.primary) || ''),
           urgency_level: String((task.record && task.record.urgency) || ''),
           field_parameters: params,
           ai_initial_snapshot: ext6.ai_initial_snapshot || undefined,
-          persist: !!mine && !isLocked,
-          reason: '现场参数复核（50ms 确定性重算）',
-        }),
-      }).then(function (r) {
-        if (!r.ok) return r.json().then(function (d) { throw new Error(d.detail || ('HTTP ' + r.status)); });
-        return r.json();
-      }).then(function (d) {
-        var elapsed = Date.now() - t0;
-        var est = d.cost_estimation || {};
-        var plans = est.plans || {};
-        if (statusEl) statusEl.textContent = '重算完成（' + elapsed + 'ms）';
-        if (outEl) {
-          outEl.hidden = false;
-          outEl.innerHTML = Object.keys(plans).map(function (k) {
+          // 第一步只预览，不写回记录。写回须由用户点「采用此结果」明确确认——
+          // 此前只要是记录所有者，点一下就会覆盖记录里的造价并生成一条复核留痕。
+          persist: false,
+          reason: '按实测坡长、坡高重算造价',
+        };
+        var request = function (persist) {
+          payload.persist = !!persist;
+          return fetch('/api/v3/cost/recalculate', {
+            method: 'POST',
+            headers: Object.assign({ 'Content-Type': 'application/json' },
+              window.__ghzToken ? { Authorization: 'Bearer ' + window.__ghzToken } : {}),
+            body: JSON.stringify(payload),
+          }).then(function (r) {
+            if (!r.ok) return r.json().then(function (d) { throw new Error(d.detail || ('HTTP ' + r.status)); });
+            return r.json();
+          });
+        };
+        request(false).then(function (d) {
+          var est = d.cost_estimation || {};
+          var plans = est.plans || {};
+          if (statusEl) statusEl.textContent = '';
+          if (!outEl) return;
+          var rows = ['A', 'B', 'C'].filter(function (k) { return plans[k]; }).map(function (k) {
             var pl = plans[k];
-            return '<div style="margin:4px 0"><b>' + escapeHtml(pl.label) + '</b>: '
-              + escapeHtml(pl.min_wan) + '~' + escapeHtml(pl.max_wan) + ' 万元</div>';
-          }).join('') + '<div style="margin-top:6px;font-size:12px;color:var(--v3-text-muted)">'
-            + escapeHtml(est.basis_note || '') + '</div>';
-        }
-        var audit = d.review_audit;
-        if (audit) {
-          var oldCard = box.querySelector('.v3-diff-card');
-          var dh2 = renderReviewDiffHtml(audit);
-          if (dh2) { if (oldCard) oldCard.remove(); box.insertAdjacentHTML('afterbegin', dh2); }
-        }
-      }).catch(function (e) {
-        if (statusEl) statusEl.textContent = '';
-        if (window.toast) window.toast('重算失败：' + e.message);
+            var short = k === 'A' ? '应急（临时措施）' : k === 'B' ? '常规治理' : '加强治理';
+            return '<div class="v3-recalc-row"><span>' + short + '</span><b>'
+              + escapeHtml(pl.min_wan) + '~' + escapeHtml(pl.max_wan) + ' 万元</b></div>';
+          }).join('');
+          var canAdopt = !!mine && !isLocked;
+          outEl.hidden = false;
+          outEl.innerHTML = rows
+            + '<p class="v3-recalc-note">' + escapeHtml(est.basis_note || '') + '</p>'
+            + (canAdopt ? '<button type="button" class="btn btn--primary" data-recalc-adopt>采用此结果，更新到记录</button>' : '');
+          var adoptBtn = outEl.querySelector('[data-recalc-adopt]');
+          if (adoptBtn) adoptBtn.addEventListener('click', function () {
+            adoptBtn.disabled = true;
+            request(true).then(function (d2) {
+              adoptBtn.remove();
+              var audit = d2.review_audit;
+              if (!audit) return;
+              var oldCard = box.querySelector('.v3-diff-card');
+              var dh2 = renderReviewDiffHtml(audit);
+              if (dh2) { if (oldCard) oldCard.remove(); box.insertAdjacentHTML('afterbegin', dh2); }
+            }).catch(function (e) {
+              adoptBtn.disabled = false;
+              if (window.toast) window.toast('未能更新到记录：' + e.message);
+            });
+          });
+        }).catch(function (e) {
+          if (statusEl) statusEl.textContent = '';
+          if (outEl) { outEl.hidden = false; outEl.innerHTML = ''; }
+          if (window.toast) window.toast('重算失败：' + e.message);
+        });
       });
-    });
-
+    }
     // -- 照片 SVG 标注 + 证据条联动 --
     var callApiLocal = (window.__ghz && window.__ghz.api) || null;
     if (callApiLocal) {
@@ -534,6 +600,8 @@
     renderNormChipsHtml,
     renderReviewDiffHtml,
     renderRecalcPanelHtml,
+    checkRiskConsistency,
+    renderRiskLineHtml,
     mountStage6Enhancements: mountStage6Enhancements,
   };
 

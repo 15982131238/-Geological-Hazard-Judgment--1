@@ -115,6 +115,7 @@ def test_missing_lists_never_shown(server_url, browser):
 def test_components_grouped_by_option(server_url, browser):
     page = _render(browser, server_url, _ca())
     try:
+        page.evaluate("document.querySelector('.res-cost-more').open = true")
         names = page.locator(".cost-optgroup__name").all_inner_texts()
         for kw in ("方案A（应急）", "方案B（常规）", "方案C（加强）", "公共费用"):
             assert kw in names, f"费用组成分组缺：{kw}，实际={names}"

@@ -186,13 +186,14 @@ def test_g2_invite_dept_onchange_wiring_and_entry_default_list():
 
 def test_g3_photo_section_ids_classes_and_fallback_texts():
     res = _read_static("v2_result.js")
-    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned) {")
+    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned, noReport, canRetry) {")
     # 区块本体：现场照片卡 + 异步回填容器 id + 占位文案
     assert '<div class="card res-photos"><div class="card__label">现场照片</div>' in box
     assert '<div id="resPhotosBody"><div class="muted-note">照片加载中…</div></div></div>' in box
     # 位置：判别人/标签卡（res-meta）上方
     assert box.index("res-photos") < box.index("res-meta"), "照片区块应在判别人/标签卡上方"
-    assert "loadPhotos(taskId);" in box, "box_render 内应接线 loadPhotos"
+    finish = _fn_body(res, "function finishBox(pid, taskId, task, h, mine) {")
+    assert "loadPhotos(taskId);" in finish, "finishBox 内应接线 loadPhotos"
     # id/类名族在位（缩略图网格沿用既有 .thumbs/.thumb 族 + 放大层 id）
     for token in ("resPhotosBody", "resPhotosRetry", "res-photos", "resPhotoViewer",
                   "thumbs", "thumb__idx", "thumb__ph"):

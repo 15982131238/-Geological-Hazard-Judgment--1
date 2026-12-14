@@ -187,8 +187,11 @@ def test_result_edit_visibility_and_readonly():
     # 废弃点：即便判别人本人也不可修改（记录保留可查）
     dr = _fn_body(res, "function draw(pid, taskId, task) {")
     # 评审 #4/#12：门控只按判别人（mine），在 box_render（draw 拆两分支后的共用尾段）
-    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned) {")
-    assert "if (mine)" in box and "仅判别人可修改" in box
+    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned, noReport, canRetry) {")
+    # 20261213：「修改」按钮移到标题栏函数 resTopOps（仍只对判别人本人显示）
+    ops = _fn_body(res, "function resTopOps(mine, abandoned, hasReport) {")
+    assert "if (mine)" in ops and 'id="resEdit"' in ops
+    assert "仅识别人可修改" in box
     # 废弃点标注移顶栏（draw），不再禁止修改（评审 #4/#12）
     assert "点位已废弃" in dr
 

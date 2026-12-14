@@ -728,29 +728,30 @@
   function renderCostNew(ca) {
     if (!ca || typeof ca !== 'object') return '';
     const modeName = { no_price: '暂估（经验估算）', parametric: '参数估算', quota_based: '定额预算' }[ca.mode] || ca.mode;
-    const ready = { L0: 'L0 资料不足', L1: 'L1 可参数估算', L2: 'L2 可定额预算' }[ca.readiness_level] || ca.readiness_level;
+    // 20261213 审查：「就绪度 L0 资料不足」是内部术语，换成用户能理解的说法
+    // 通俗说法为主，后面附上代号：非专业用户看得懂，内部沟通时仍可引用 L0/L1/L2
+    const readyText = { L0: '仅凭照片估算', L1: '有部分实测数据', L2: '有勘察数据，可做预算' }[ca.readiness_level] || '';
+    const ready = readyText ? readyText + '（' + ca.readiness_level + '）' : (ca.readiness_level || '');
     const isL0 = (ca.mode === 'no_price' || ca.readiness_level === 'L0');
     const pe = ca.preliminary_estimate;
     const vc = validateCostConsistency(ca);
     const conflictNote = (vc && vc.consistent === false)
       ? '<div class="cost-warn">⚠ 估算参数存在不一致，需人工复核：' + esc(fixPunct(vc.reasons.join('；'))) + '</div>' : '';
 
-    // 1) 头部：模式与就绪度分开显示
-    let html = '<div class="cost-card"><div class="cost-card__head">💰 造价判断：<b>' + esc(modeName) + '</b>'
-      + '<span class="cost-card__lvl">就绪度 ' + esc(ready) + '</span></div>';
+    // 1) 头部：估算方式 + 估算依据。
+    // 20261213 审查：原文案「造价判断：暂估（经验估算）｜就绪度 L0 资料不足」对非专业
+    // 用户不好理解。保留估算方式名称（它标明这是哪一种估算，且「L0 不得显示成参数
+    // 估算或定额预算」的检查依赖它），把「就绪度」换成「估算依据」并改用通俗说法。
+    // 暂估模式的造价卡加标记：foldCostDetail 据此判断是否折叠细节（不靠页面文字判断）
+    let html = '<div class="cost-card' + (isL0 ? ' cost-card--l0' : '') + '"><div class="cost-card__head">💰 造价估算：<b>' + esc(modeName) + '</b>'
+      + '<span class="cost-card__lvl">估算依据：' + esc(ready) + '</span></div>';
 
-    // 2) 摘要区：金额第一视觉重点 + 状态标签（模式/就绪度/预算性质分层）
-    // 仅 no_price 显示经验暂估区间；parametric/quota_based 由下方明细摘要显示（避免两套金额）
+    // 2) 三档方案分别列出（仅 no_price；parametric/quota_based 由下方明细摘要显示）
     if (ca.mode === 'no_price' && pe && (pe.low != null || pe.high != null)) {
-      const lo = pe.low != null ? pe.low : '?';
-      const hi = pe.high != null ? pe.high : '?';
-      html += '<div class="cost-card__summary">' +
-        '<div class="cost-card__amount">暂估约 <b>' + esc(lo) + '</b>–<b>' + esc(hi) + '</b> 万元</div>' +
-        '<div class="cost-card__tags">' +
-          '<span class="cost-tag">' + esc(modeName) + '</span>' +
-          '<span class="cost-tag">' + esc(ready) + '</span>' +
-          '<span class="cost-tag">概念性暂估</span>' +
-        '</div></div>';
+      // 20261213 审查：不再显示「暂估约 X–Y 万元」这个合并区间。它把只含临时措施的
+      // 应急方案下限和加强方案上限拼在一起（实测跨度 56 倍），容易被读成
+      // 「治理这座坡最低只要 3.6 万元」。应急措施是在常规或加强方案之外另外发生的
+      // 费用，不是三选一的关系。三档方案在下方表格里分别列出。
       // 分方案造价范围（方案A应急/方案B常规/方案C加强各自估算）
       const perOpt = (ca.per_option_estimates || []).filter((o) => o && (o.low != null || o.high != null));
       if (perOpt.length) {
@@ -759,12 +760,20 @@
           + perOpt.map((o) => '<tr><td>方案' + esc(o.key || '') + '（' + esc(o.label || '') + '）</td>'
               + '<td><b>' + esc(o.low != null ? o.low : '?') + '</b> ~ <b>' + esc(o.high != null ? o.high : '?') + '</b> 万元</td></tr>').join('')
           + '</tbody></table>'
-          + '<div class="cost-row muted-note">综合暂估覆盖三方案全跨度（最低~最高）；三方案互为备选（通常 A&lt;B&lt;C），计算口径与计算链见「估算思路」。</div>'
-          + '<div class="cost-row muted-note" style="font-size:12px">价格依据：系统内置市场经验基准价库（2023~2026 年，含清危/锚固/防护网/截排水等约 23 项），由确定性计算引擎按几何参数与工程量核算，非规范定额计价；正式预算须依据当地定额与询价。</div></div>';
+          + '<div class="cost-row muted-note">以上为概念性暂估：三个方案按投入从低到高排列。应急方案只含警戒、临时防护等临时措施，通常与常规或加强方案叠加使用，不能替代永久治理。</div>'
+          + '<div class="cost-row muted-note" style="font-size:12px">价格为系统内置的市场经验参考价，不是按定额算出的预算价；正式预算须依据勘察资料、当地定额和询价。</div></div>';
+      } else {
+        // 兜底：报告只有合并区间、没有分方案数据时（库里实测 7 条记录属于这种情况），
+        // 仍然显示这个区间。否则这些记录的造价卡上会没有任何金额。
+        const lo = pe.low != null ? pe.low : '?';
+        const hi = pe.high != null ? pe.high : '?';
+        html += '<div class="cost-opt"><div class="cost-card__amount">暂估约 <b>' + esc(lo) + '</b>–<b>' + esc(hi) + '</b> 万元</div>'
+          + '<div class="cost-row muted-note">以上为概念性暂估：本次报告没有分方案的数据，只给出一个总区间。'
+          + '价格为系统内置的市场经验参考价，不是按定额算出的预算价；正式预算须依据勘察资料、当地定额和询价。</div></div>';
       }
       // 估算思路（详细暂估依据）默认折叠
       if (pe.basis) {
-        html += '<details class="cost-detail"><summary>估算思路（暂估依据）</summary><div class="cost-detail__body">' + esc(pe.basis) + '</div></details>';
+        html += '<details class="cost-detail"><summary>估算思路（各分项的工程量与单价）</summary><div class="cost-detail__body">' + esc(pe.basis) + '</div></details>';
       }
       html += conflictNote;
     }
@@ -775,11 +784,13 @@
     const techNorms = basis.filter((b) => (b.category || '') === '主要依据');
     const crossNorms = basis.filter((b) => (b.category || '') !== '造价依据' && (b.category || '') !== '主要依据');
     if (costNorms.length) {
+      // 20261213 审查：暂估模式下这些定额规范并没有参与计算，逐条平铺会让人以为
+      // 金额是按定额算出来的。改为默认折叠，只留一句说明。
       const l0Hint = (ca.mode === 'no_price' || (ca.readiness_level || '').indexOf('L0') === 0)
-        ? '<span class="muted-note" style="font-size:12px">（当前为经验暂估，未采用定额计价；下列定额规范仅作正式预算阶段参考）</span> '
-        : '';
-      html += '<div class="cost-row">计价/定额依据：' + l0Hint
-        + costNorms.map((b) => esc((b.standard_number || '') + '《' + (b.standard_name || '') + '》')).join('、') + '</div>';
+        ? '<div class="muted-note" style="font-size:12px;margin-bottom:6px">当前为经验估算，未按定额计价。下列定额规范仅供正式预算阶段参考，没有用于计算上面的金额。</div>' : '';
+      html += '<details class="cost-detail cost-basis"><summary>参考的计价规范</summary><div class="cost-detail__body">' + l0Hint
+        + costNorms.map((b) => '<div>' + esc((b.standard_number || '') + '《' + (b.standard_name || '') + '》') + '</div>').join('')
+        + '</div></details>';
     } else {
       html += '<div class="cost-row warn-note">本次未匹配到可追溯造价规范，当前金额仅为概念性暂估，不得作为正式预算。</div>';
     }
@@ -865,6 +876,42 @@
     html += '</div>';
     return html;
   }
+
+  // 把暂估模式造价卡中「头部 + 三档方案表」之外的内容，收进一个默认折叠的
+  // 「查看详细依据」区块（20261213 审查：暂估模式的造价卡高约 1365px，而用户一眼
+  // 需要看的只有估算依据和三档方案金额）。
+  //
+  // 按页面元素操作，而不是切分 HTML 字符串：切字符串的做法试过一次，靠数 </div>
+  // 定位会把内容包错层级并丢掉折叠区里的内容。参数估算/定额预算不在此列——
+  // 那两种模式的费用明细表是按设计默认展开的。
+  // 首页识别页与项目结果页都调用它，两处显示因此保持一致。
+  function foldCostDetail(root) {
+    const scope = root || document;
+    const card = scope.querySelector('.cost-card--l0');
+    if (!card || card.querySelector('.res-cost-more')) return;   // 不是暂估模式，或已处理过
+    const head = card.querySelector('.cost-card__head');
+    const table = card.querySelector('.cost-opt');   // 三档方案表；没有时只保留头部
+    const moved = [];   // 收进折叠区的内容（头部与方案表之外的全部内容）
+    Array.prototype.slice.call(card.children).forEach((el) => {
+      if (el === head || el === table) return;
+      // 「估算参数存在不一致，需人工复核」是安全相关的提醒，必须始终可见，不折叠。
+      if (el.classList && el.classList.contains('cost-warn')) return;
+      moved.push(el);
+    });
+    // 方案表后面紧跟的说明行与表格同属一个区块（.cost-opt 内），已随表格保留；
+    // 其余全部收起。造价卡里原有的两个折叠区块（估算思路 / 参考的计价规范）也收进去。
+    if (!moved.length) return;
+    const wrap = document.createElement('details');
+    wrap.className = 'res-cost-more';
+    const sum = document.createElement('summary');
+    sum.textContent = '查看详细依据（规范出处、费用组成、工程量与单价）';
+    const body = document.createElement('div');
+    body.className = 'res-cost-more__body';
+    moved.forEach((el) => body.appendChild(el));
+    wrap.appendChild(sum);
+    wrap.appendChild(body);
+    card.appendChild(wrap);
+  }
   // 纯 HTML 生成器：首屏卡 + 详情卡（无任何按钮/副作用，识别展示与历史只读快照共用）
   function buildResultHtml(j) {
     const out = (j && j.output) || {};
@@ -888,6 +935,15 @@
     const exp = ra.exposure || {};
     const threat = cleanText(ht.dominant_threat || '');
 
+    // 风险分级行：紧急程度与综合风险矛盾时不再并排显示两个互相冲突的等级
+    // （20261213 审查：一份报告顶部「E3 明显危险」与「综合风险：低」同屏）。
+    // 一致性判断与文案在 V3ResultEnhance 内；该模块未加载时退回原来的显示方式。
+    const riskLineHtml = (window.V3ResultEnhance && window.V3ResultEnhance.renderRiskLineHtml)
+      ? window.V3ResultEnhance.renderRiskLineHtml(level, ra)
+      : '<div class="res-hazards">综合风险：<b>' + esc(lvlBadge((ra.overall_risk || {}).level)) + '</b>' +
+        ' ｜ 危险性：<b>' + esc(lvlBadge((ra.hazard_likelihood || {}).level)) + '</b>' +
+        ' ｜ 暴露度：<b>' + esc(lvlBadge(exp.level)) + '</b></div>';
+
     // 首屏：紧急/灾害/综合风险/可信度/主要威胁 + 立即措施/禁止行为 优先
     let html =
       degradeNote +
@@ -899,9 +955,7 @@
         '</div>' +
         '<div class="res-hazards">疑似灾害：<b>' + esc(primaryDisp) + '</b>' + confTag(ht.confidence) +
           (alts.length ? ' <span class="card__hint">备选：' + esc(alts.join('、')) + '</span>' : '') + '</div>' +
-        '<div class="res-hazards">综合风险：<b>' + esc(lvlBadge((ra.overall_risk || {}).level)) + '</b>' +
-          ' ｜ 危险性：<b>' + esc(lvlBadge((ra.hazard_likelihood || {}).level)) + '</b>' +
-          ' ｜ 暴露度：<b>' + esc(lvlBadge(exp.level)) + '</b></div>' +
+        riskLineHtml +
         (threat ? '<div class="res-hazards">当前主要威胁：<b>' + esc(threat) + '</b></div>' : '') +
         (out.summary ? '<div class="summary">' + esc(cleanText(out.summary)) + '</div>' : '') +
         ((out.immediate_actions || []).length ? '<div class="section"><h4>立即措施</h4><ul>' + liPlain(out.immediate_actions) + '</ul></div>' : '') +
@@ -966,6 +1020,8 @@ function renderResult(j) {
         '<button class="btn btn--soft" id="btnRetry">🔄 重新识别</button>' +
         '<button class="btn btn--soft" id="btnNew">＋ 清空并重新上传</button>' +
       '</div>';
+    // 暂估模式的造价细节默认折叠（与项目结果页同一处理，两处显示保持一致）
+    foldCostDetail($('#result'));
     $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
     const rbtn = $('#btnRetry'); if (rbtn) rbtn.onclick = doAnalyze;
     const nbtn = $('#btnNew'); if (nbtn) nbtn.onclick = resetForNew;
@@ -1000,6 +1056,7 @@ function renderResult(j) {
     addImages: addImages,                   // 多图快照/去重/过小拦截（写共享 state.images）
     renderThumbs: renderThumbs,             // 缩略图渲染（操作 #thumbs/#drop 容器）
     buildResultHtml: buildResultHtml,       // 三层结果纯 HTML（⑥折叠改造底座）
+    foldCostDetail: foldCostDetail,         // 暂估模式造价细节默认折叠（首页识别页 / 项目结果页共用）
     STAGES: STAGES,                         // 六阶段清单（⑤轮询阶段映射）
     renderStageList: renderStageList,       // 阶段勾选推进（⑤复用 #stageList 容器）
     renderLoadingCard: renderLoadingCard,   // 加载卡（写 #result 容器）

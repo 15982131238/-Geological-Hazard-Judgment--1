@@ -119,51 +119,60 @@ def _default_deterministic_cost_recalc(
     field_params: Dict[str, Any],
     base_cost: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
+    """按现场复核的坡长、坡高重算三档造价。
+
+    与页面造价共用 cost_engine.recalc_with_field_params（内部走
+    deterministic_l0_estimate）。此前这里是一套独立的「单位面积综合指标」公式：
+    同一条记录面板给出 A 约 57~101 万元，页面却是 A 3.6~6.7 万元，相差十倍以上，
+    且点击后会把面板结果写回记录（20261213 审查发现）。
+
+    坡长、坡高缺失或非法时不编造数字，返回 None，由接口告知用户补填。
+    返回结构与页面一致：plans 为 A/B/C 三档的 min_wan/max_wan（万元）。
     """
-    兜底确定性工程量-单价估算器（当调用方未注入自定义 cost_engine 适配函数时使用）：
-    严格遵守三档区间估算纪律（A应急 / B常规推荐 / C永久根治），不虚构固定精确报价。
-    """
-    height_m = max(2.0, min(120.0, float(field_params.get("slope_height_m") or 12.0)))
-    length_m = max(5.0, min(500.0, float(field_params.get("affected_length_m") or 30.0)))
-    area_m2 = round(height_m * length_m, 1)
+    def _num(key: str) -> Optional[float]:
+        raw = field_params.get(key)
+        if raw is None or str(raw).strip() == "":
+            return None
+        try:
+            return float(raw)
+        except (TypeError, ValueError):
+            return None
 
-    geo_factor_map = {
-        "软弱土体/松散堆积": 1.25,
-        "破碎岩体/节理发育": 1.15,
-        "中风化较完整岩体": 0.90,
-        "硬质完整岩体": 0.78,
-    }
-    traffic_factor_map = {
-        "高速公路/国省干线主通道": 1.20,
-        "一般县乡公路": 1.00,
-        "低交通量支线": 0.88,
-    }
-    geo_mult = geo_factor_map.get(str(field_params.get("rock_soil_type") or ""), 1.0)
-    traffic_mult = traffic_factor_map.get(str(field_params.get("road_grade") or ""), 1.0)
-    urgency_mult = 1.25 if str(urgency_level or "").upper() in {"E4", "极高"} else 1.10 if str(urgency_level or "").upper() in {"E3", "高"} else 1.0
+    length_m = _num("affected_length_m")
+    height_m = _num("slope_height_m")
+    if length_m is None or height_m is None:
+        return None
+    # 与页面造价保持同一适用范围（cost_engine._extract_cost_geometry 的下界）
+    if not (length_m > 0 and height_m > 0) or length_m * height_m < 30:
+        return None
 
-    factor = geo_mult * traffic_mult * urgency_mult
+    try:
+        ce = importlib.import_module("03_core.cost_engine")
+    except Exception:
+        return None
+    est = ce.recalc_with_field_params(length_m, height_m, hazard_type)
+    if est is None:
+        return None
 
-    # 单位面积综合指标区间（元/m² -> 万元）
-    plan_a_min = round(area_m2 * 180 * factor / 10000, 1)
-    plan_a_max = round(area_m2 * 320 * factor / 10000, 1)
-    plan_b_min = round(area_m2 * 650 * factor / 10000, 1)
-    plan_b_max = round(area_m2 * 1150 * factor / 10000, 1)
-    plan_c_min = round(area_m2 * 1400 * factor / 10000, 1)
-    plan_c_max = round(area_m2 * 2400 * factor / 10000, 1)
-
+    labels = {"A": "A档 · 应急排险与临时防护", "B": "B档 · 常规推荐工程治理",
+              "C": "C档 · 永久高标综合根治"}
+    plans = {}
+    for opt in est["per_option"]:
+        plans[opt["key"]] = {
+            "label": labels[opt["key"]], "min_wan": opt["low"], "max_wan": opt["high"]}
+    recommended = plans.get("B") or {}
     return {
-        "mode": "field_calibrated_range",
-        "cost_readiness_level": "calibrated_with_field_params",
-        "estimated_area_m2": area_m2,
-        "factor_applied": round(factor, 2),
-        "basis_note": f"按现场复核坡高 {height_m:g}m × 影响长度 {length_m:g}m（折算处置面积约 {area_m2:g} m²）确定性区间重算，最终以施工图预算为准",
-        "plans": {
-            "A": {"label": "A档 · 应急排险与临时防护", "min_wan": max(1.0, plan_a_min), "max_wan": max(2.0, plan_a_max)},
-            "B": {"label": "B档 · 常规推荐工程治理",   "min_wan": max(3.0, plan_b_min), "max_wan": max(6.0, plan_b_max)},
-            "C": {"label": "C档 · 永久高标综合根治",   "min_wan": max(8.0, plan_c_min), "max_wan": max(15.0, plan_c_max)},
-        },
-        "recommended_range_text": f"{max(3.0, plan_b_min)}~{max(6.0, plan_b_max)} 万元",
+        "mode": "deterministic_l0",
+        "cost_readiness_level": "l0_photo_only",
+        "slope_length_m": length_m,
+        "slope_height_m": height_m,
+        "plans": plans,
+        "recommended_range_text": (
+            f"{recommended.get('min_wan')}~{recommended.get('max_wan')} 万元"
+            if recommended else ""),
+        "basis_note": (
+            f"按现场复核坡长 {length_m:g}m × 坡高 {height_m:g}m 重算，"
+            "算法与报告造价相同；仍为概念性暂估，正式预算须依据勘察资料与当地定额"),
     }
 
 
@@ -330,13 +339,21 @@ def create_stage6_router(
         urgency = req.urgency_level or str(working.get("urgency_level") or working.get("risk_level") or "")
 
         recalc_result = recalc_impl(hazard_type, urgency, req.field_parameters, working.get("cost_estimation"))
-        # 桥接 fn 返回 None（入参不足）时回退内置确定性区间估算器
+        # 桥接 fn 返回 None（入参不足）时回退内置估算器
         if recalc_result is None:
             recalc_result = _default_deterministic_cost_recalc(hazard_type, urgency, req.field_parameters, None)
+        if not recalc_result or not recalc_result.get("plans"):
+            # 坡长/坡高缺失或非法：不编造数字，明确告知需要补填（此前会在下方对 None
+            # 取属性而报 500）
+            raise HTTPException(
+                status_code=422,
+                detail="无法重算：请填写有效的坡长（米）和坡高（米），两者均须大于 0。",
+            )
         working["field_parameters"] = dict(req.field_parameters)
         working["cost_estimation"] = recalc_result
         working["recommended_cost_range"] = recalc_result.get("recommended_range_text") or ""
-        working["cost_readiness_level"] = recalc_result.get("cost_readiness_level") or "calibrated_with_field_params"
+        # 就绪度只允许 L0–L2；未给出时按「仅凭照片」处理，不得标成「已校准」
+        working["cost_readiness_level"] = recalc_result.get("cost_readiness_level") or "l0_photo_only"
 
         diff_report = compute_review_diff(ai_snapshot, working)
         # 复核人解析：current_user() 返回 {uid, role, name}（project_auth.current_user

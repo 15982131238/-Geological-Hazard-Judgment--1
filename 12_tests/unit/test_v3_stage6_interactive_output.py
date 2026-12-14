@@ -23,6 +23,8 @@ RESULT_JS = STATIC_DIR / "js" / "v3_result_enhance.js"
 
 stage6_routes = importlib.import_module("13_backend.v3_stage6_routes")
 kb_fts5 = importlib.import_module("03_core.kb_fts5")
+# 造价引擎：重算接口必须与页面造价走同一算法（20261213 起在测试中逐档比对）
+ce_mod = importlib.import_module("03_core.cost_engine")
 
 
 def test_stage6_review_diff_and_sse_frame():
@@ -89,7 +91,16 @@ def test_stage6_router_recalc_lock_guard_and_sse_stream():
     assert r1.status_code == 200
     body1 = r1.json()
     assert body1["ok"] is True and body1["persisted"] is True
-    assert body1["cost_estimation"]["estimated_area_m2"] == 900.0
+    # 20261213：重算必须与页面造价同一个算法（cost_engine.deterministic_l0_estimate）。
+    # 此前这里是一套独立的单位面积公式，同一条记录面板给出 A 约 57~101 万元而
+    # 页面是 A 3.6~6.7 万元，相差十倍以上。直接与引擎结果逐档比对。
+    est1 = body1["cost_estimation"]
+    engine = ce_mod.recalc_with_field_params(45, 20, "滑坡")
+    expect = {o["key"]: (o["low"], o["high"]) for o in engine["per_option"]}
+    for k in ("A", "B", "C"):
+        assert (est1["plans"][k]["min_wan"], est1["plans"][k]["max_wan"]) == expect[k], (
+            f"{k} 档与页面算法不一致：接口 {est1['plans'][k]}，引擎 {expect[k]}")
+    assert est1["cost_readiness_level"] in {"l0_photo_only", "L0"}, "重算不得把就绪度标成已校准"
     assert "rec_open" in saved and body1["review_audit"]["reviewer"] == "张工"
 
     # 2. 已锁定记录 persist=True 必须严格返回 409（守住状态锁）
@@ -176,7 +187,8 @@ def test_stage6_reviewer_name_never_none_for_current_user_contract():
         ))
         return TestClient(app)
 
-    payload = {"record_id": "rec_a", "field_parameters": {"slope_height_m": 20},
+    # 坡长、坡高均须提供：重算不再用写死的默认值补齐（20261213）
+    payload = {"record_id": "rec_a", "field_parameters": {"slope_height_m": 20, "affected_length_m": 100},
                "persist": True}
 
     # 真实契约形态：{uid, role, name}
@@ -305,3 +317,29 @@ def test_stage6_frontend_assets_and_node_logic():
     """
     proc = subprocess.run([node_bin, "-e", node_code], capture_output=True, text=True, check=False)
     assert proc.returncode == 0 and "NODE_STAGE6_OK" in proc.stdout, f"Node test failed: {proc.stderr}"
+
+
+def test_stage6_recalc_requires_valid_slope_length_and_height():
+    """坡长、坡高缺失或非法时不得编造数字（20261213：旧实现用写死的 12m/30m 补齐）。"""
+    records = {"rec_ok": {"id": "rec_ok", "status": "ai_initial", "is_locked": False}}
+    app = FastAPI()
+    app.include_router(stage6_routes.create_stage6_router(
+        auth_dep=lambda: {"uid": 1, "name": "probe"},
+        get_task_fn=lambda tid, _u: None,
+        get_record_fn=lambda rid, _u: records.get(rid),
+        update_record_fn=lambda rid, patch, _u: patch,
+    ))
+    client = TestClient(app)
+    good = {"record_id": "rec_ok", "hazard_type": "崩塌危岩落石", "urgency_level": "E3",
+            "field_parameters": {"slope_height_m": 25, "affected_length_m": 100}, "persist": False}
+    ok = client.post("/api/v3/cost/recalculate", json=good)
+    assert ok.status_code == 200, ok.text
+    assert set(ok.json()["cost_estimation"]["plans"]) == {"A", "B", "C"}
+
+    for bad in ({}, {"slope_height_m": 25}, {"affected_length_m": 100},
+                {"slope_height_m": 0, "affected_length_m": 100},
+                {"slope_height_m": 25, "affected_length_m": -5},
+                {"slope_height_m": "abc", "affected_length_m": 100}):
+        r = client.post("/api/v3/cost/recalculate", json={**good, "field_parameters": bad})
+        assert r.status_code == 422, f"入参 {bad} 应被拒绝，实际 {r.status_code} {r.text[:120]}"
+        assert "坡长" in r.json()["detail"] and "坡高" in r.json()["detail"]

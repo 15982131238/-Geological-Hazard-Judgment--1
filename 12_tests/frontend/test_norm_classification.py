@@ -99,6 +99,7 @@ def norm_page(server_url, browser):
 
 # ---------- 1. 上下册归并 ----------
 def test_volume_merge_display(norm_page):
+    norm_page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
     txt = norm_page.locator(".cost-card").inner_text()
     assert "JTG/T 3832《公路工程预算定额（上、下册）》" in txt, "3832 上下册应归并显示"
     assert "JTG/T 3831《公路工程概算定额（上、下册）》" in txt, "3831 上下册应归并显示"
@@ -107,6 +108,7 @@ def test_volume_merge_display(norm_page):
 
 # ---------- 2. 技术方案依据只含主要依据 ----------
 def test_tech_norms_only_major(norm_page):
+    norm_page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
     txt = norm_page.locator(".cost-card").inner_text()
     tech_line = [l for l in txt.splitlines() if "技术方案依据" in l][0]
     assert "GB/T 40112" in tech_line
@@ -116,6 +118,7 @@ def test_tech_norms_only_major(norm_page):
 
 # ---------- 3. 交叉参考独立分组 ----------
 def test_cross_norms_group(norm_page):
+    norm_page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
     txt = norm_page.locator(".cost-card").inner_text()
     cross_line = [l for l in txt.splitlines() if "交叉参考" in l]
     assert cross_line, "应存在交叉参考分组"
@@ -124,11 +127,19 @@ def test_cross_norms_group(norm_page):
 
 # ---------- 4. 不固定截断为两个 ----------
 def test_no_fixed_truncation(norm_page):
-    txt = norm_page.locator(".cost-card").inner_text()
-    cost_line = [l for l in txt.splitlines() if "计价/定额依据" in l][0]
-    assert "JTG 3820" in cost_line and "JTG 3830" in cost_line
-    assert "JTG/T 3832" in cost_line and "JTG/T 3831" in cost_line
-    assert cost_line.count("《") == 4, "6 条造价规范归并后应完整显示 4 项（不截断为 2）"
+    # 20261213：计价规范移入默认折叠的「参考的计价规范」区块（它本身又收在
+    # 「查看详细依据」里，共两层折叠）。这里把两层都展开，再按列出的规范项数计数——
+    # 每项各占一行，不再靠数同一行里的书名号。
+    norm_page.evaluate("""() => {
+        document.querySelector('.res-cost-more').open = true;
+        document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; });
+    }""")
+    cost_items = norm_page.locator(".cost-basis .cost-detail__body > div").all_inner_texts()
+    cost_items = [t for t in cost_items if "《" in t]   # 排除区块顶部的说明文字，只数规范名称
+    joined = " ".join(cost_items)
+    assert "JTG 3820" in joined and "JTG 3830" in joined
+    assert "JTG/T 3832" in joined and "JTG/T 3831" in joined
+    assert len(cost_items) == 4, f"6 条造价规范归并后应完整显示 4 项（不截断为 2），实际 {len(cost_items)} 项"
 
 
 # ---------- 5. 规范来源区：不显示页码/状态/路径/chunk_id ----------
@@ -154,6 +165,7 @@ def test_norm_refs_display(norm_page):
 # ---------- 7. 缺价格来源明确提示 ----------
 def test_missing_price_source_hint(norm_page):
     """价格来源缺失时：不再显示"缺失（…未硬编码…）"类说明（用户要求，阶段12）。"""
+    norm_page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
     txt = norm_page.locator(".cost-card").inner_text()
     assert "缺失（" not in txt
     assert "未硬编码" not in txt
@@ -162,6 +174,7 @@ def test_missing_price_source_hint(norm_page):
 
 # ---------- 8. 双括号 / null / undefined / unknown 检查 ----------
 def test_no_double_brackets_no_nullish(norm_page):
+    norm_page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
     txt = norm_page.locator(".cost-card").inner_text()
     assert "《《" not in txt and "》》" not in txt
     assert "《" in txt and txt.count("《") == txt.count("》"), "书名号应成对"

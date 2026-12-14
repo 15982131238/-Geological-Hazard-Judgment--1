@@ -76,7 +76,7 @@ def _render(page, url, payload):
     page.set_input_files("#file", {"name": "t.jpg", "mimeType": "image/jpeg", "buffer": buf.getvalue()})
     page.wait_for_timeout(500)
     page.click("#start")
-    page.wait_for_selector("details.cost-detail", timeout=15000)
+    page.wait_for_selector(".cost-card__head", timeout=15000)   # 等造价结果出来；细节默认折叠，不能等折叠区内的元素可见
     page.wait_for_timeout(300)
 
 
@@ -90,18 +90,21 @@ def a11y_page(server_url, browser):
 
 # ---------- 1. 键盘 Enter/Space 操作折叠 ----------
 def test_keyboard_toggle(a11y_page):
-    s = a11y_page.locator("details.cost-detail summary")
+    a11y_page.evaluate("document.querySelector('.res-cost-more').open = true")
+    s = a11y_page.locator("details.cost-detail summary").first
     s.focus()
-    assert a11y_page.evaluate("document.querySelector('details.cost-detail').open") is False
+    open_state = lambda: a11y_page.evaluate("document.querySelector('details.cost-detail').open")
+    assert open_state() is False
     a11y_page.keyboard.press("Enter")
-    assert a11y_page.evaluate("document.querySelector('details.cost-detail').open") is True, "Enter 应展开"
+    assert open_state() is True, "Enter 应展开"
     a11y_page.keyboard.press("Space")
-    assert a11y_page.evaluate("document.querySelector('details.cost-detail').open") is False, "Space 应折叠"
+    assert open_state() is False, "Space 应折叠"
 
 
 # ---------- 2. 多次展开收起无异常 ----------
 def test_repeated_toggle_stable(a11y_page):
-    s = a11y_page.locator("details.cost-detail summary")
+    a11y_page.evaluate("document.querySelector('.res-cost-more').open = true")
+    s = a11y_page.locator("details.cost-detail summary").first
     s.focus()
     states = []
     for _ in range(6):
@@ -115,7 +118,8 @@ def test_repeated_toggle_stable(a11y_page):
 # 可聚焦性与键盘操作（Enter/Space 切换）已由用例 1/2 覆盖；
 # 此处验证：summary 可获得焦点 + 页面存在 focus-visible 样式规则（视觉焦点指示）
 def test_focus_visible_style(a11y_page):
-    s = a11y_page.locator("details.cost-detail summary")
+    a11y_page.evaluate("document.querySelector('.res-cost-more').open = true")
+    s = a11y_page.locator("details.cost-detail summary").first
     s.focus()
     info = a11y_page.evaluate("""() => {
       const s = document.querySelector('details.cost-detail summary');
@@ -157,9 +161,10 @@ def test_interaction_survives_reanalyze(server_url, browser):
     _render(page, server_url, _resp())
     try:
         page.click("#btnRetry")
-        page.wait_for_selector("details.cost-detail", timeout=15000)
+        page.wait_for_selector(".cost-card__head", timeout=15000)   # 等造价结果出来；细节默认折叠，不能等折叠区内的元素可见
         page.wait_for_timeout(300)
-        s = page.locator("details.cost-detail summary")
+        page.evaluate("document.querySelector('.res-cost-more').open = true")
+        s = page.locator("details.cost-detail summary").first
         s.focus()
         page.keyboard.press("Enter")
         assert page.evaluate("document.querySelector('details.cost-detail').open") is True, "重新分析后 Enter 仍有效"
@@ -172,10 +177,12 @@ def test_interaction_survives_reanalyze(server_url, browser):
 
 # ---------- 7. 状态不只依赖颜色（文字标签） ----------
 def test_status_has_text_labels(a11y_page):
-    tags = a11y_page.locator(".cost-tag").all_inner_texts()
-    assert any("L0 资料不足" in t for t in tags), "就绪度有文字说明"
-    assert any("概念性暂估" in t for t in tags), "性质有文字说明"
-    assert any("概念性暂估" in t for t in tags)
+    # 20261213：「就绪度 L0 资料不足」改为通俗说法「估算依据：…」，写在卡片头部
+    head = a11y_page.locator(".cost-card__head").inner_text()
+    assert "估算依据" in head, "估算依据有文字说明"
+    assert "仅凭照片估算" in head or "实测数据" in head or "勘察数据" in head,         "估算依据必须是用户能看懂的文字，而不是只有内部代号"
+    # 「概念性暂估」现在写在金额下方的说明里，不再是一枚单独的标签
+    assert "概念性暂估" in a11y_page.locator(".cost-card").inner_text(), "性质有文字说明"
     # 紧急徽章带文字（非纯色块）
     badge = a11y_page.locator(".badge").first.inner_text()
     assert badge.strip(), "紧急徽章必须有文字等级"

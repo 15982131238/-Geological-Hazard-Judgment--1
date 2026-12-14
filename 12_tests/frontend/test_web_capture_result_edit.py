@@ -202,9 +202,13 @@ def test_result_screen_meta_and_edit_visibility(server_url, browser):
         # 20261127 用户反馈翻转：展示标签去「#」前缀（编辑输入框 chips 仍带 #，见下文断言）
         assert "坡脚" in meta, "⑥标签条应显示标签"
         assert "#坡脚" not in meta, "⑥展示标签不得带「#」前缀"
-        assert page.locator("#resEdit").count() == 1, "判别人本人应见「修改」按钮"
+        # 20261213：无报告时没有内容可修改，判别人只看到主操作「重新识别」
+        assert page.locator("#resEdit").count() == 0, "无报告时不显示「修改」（没有结果可改）"
+        assert page.locator("#resRerun").count() == 0, "无报告时不重复显示「再次识别」"
+        assert page.locator("#resRetryNow").count() == 1, "判别人本人应见「重新识别」"
         assert page.locator(".res-readonly-note").count() == 0, "判别人不应看到只读说明"
         assert page.locator(".res-pending").count() == 1, "空报告应显示占位卡（非伪造 E1 速览）"
+        assert page.locator("[data-v3-recalc-card]").count() == 0, "无报告时不显示造价重算面板"
     finally:
         page.close()
 
@@ -216,8 +220,10 @@ def test_result_screen_meta_and_edit_visibility(server_url, browser):
                    wait_until="load", timeout=30000)
         page2.wait_for_selector(".res-meta", timeout=20000)
         assert page2.locator("#resEdit").count() == 0, "非判别人不得见「修改」按钮"
+        # 20261213：非判别人既不能修改，也不能替他人重新识别；给出说明
+        assert page2.locator("#resRetryNow").count() == 0, "非判别人不得替他人重新识别"
         page2.wait_for_selector(".res-readonly-note", timeout=10000)
-        assert "仅判别人可修改" in page2.inner_text(".res-readonly-note")
+        assert "仅识别人可重新识别" in page2.inner_text(".res-readonly-note")
     finally:
         page2.close()
 
@@ -309,7 +315,9 @@ def test_records_screen_item_click_opens_result(server_url, browser):
         page.click(".rec-item")
         page.wait_for_function("location.hash.indexOf('/result/') > 0", timeout=10000)
         page.wait_for_selector(".res-meta", timeout=20000)
-        assert page.locator("#resEdit").count() == 1, "判别人经④条目进⑥应见修改按钮"
+        # 20261213：该记录尚未识别（无报告），判别人看到的是「重新识别」而非「修改」
+        assert page.locator("#resRetryNow").count() == 1, "判别人经④条目进⑥应见重新识别"
+        assert page.locator("#resEdit").count() == 0, "无报告时不显示修改按钮"
     finally:
         page.close()
 

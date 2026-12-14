@@ -62,18 +62,54 @@
     var mine = !!(me && me.id != null && Number(task.owner_uid) === Number(me.id));
     var abandoned = point.status === 'abandoned';
 
+    // 是否已有识别结果：没有结果时标题栏不放「修改」「再次识别」——没有内容可改，
+    // 重新识别由页面上的主按钮承担（与下方无报告分支同一口径）。
+    var hasReport = !!(pr && (pr.emergency_screening || pr.hazard_type));
+
     var title = (point.code || '识别结果') + (point.note_name ? ' ' + point.note_name : '');
     var h = '<div class="map-topbar"><button type="button" class="map-back" id="resBack" aria-label="返回点位">←</button>'
       + '<span class="map-topbar__name">结果 · ' + esc(title) + (abandoned ? '（点位已废弃）' : '') + '</span>'
-      + '<span class="map-topbar__ops"></span></div>';
+      + '<span class="map-topbar__ops">' + resTopOps(mine, abandoned, hasReport) + '</span></div>';
 
-    // 空报告占位（W3 评审）：QUEUED/FAILED 未出结果的任务按默认骨架会渲染伪造的
-    // 「E1 一般关注」速览——改为明示占位，不伪装成判别结论
+    // 空报告占位（W3 评审）：未出结果的任务不得按默认骨架渲染「E1 一般关注」
+    // 速览——明示占位，不伪装成判别结论。
+    // 20261213 审查：此前对已失败的任务也写「识别完成后再查看结果」，与事实相反。
+    // 现按状态分别说明；失败的记录直接给出可执行的主操作「重新识别」。
     if (!pr || (!pr.emergency_screening && !pr.hazard_type)) {
-      h += '<div class="card res-pending"><div class="card__label">报告尚未生成或识别未完成</div>'
-        + '<div class="muted-note">当前任务状态：' + esc(task.status || '未知')
-        + '。识别完成后再查看结果；失败的识别可在判别页重新发起。</div></div>';
-      box_render(pid, taskId, task, h, mine, abandoned);
+      var st = String(task.status || '').toUpperCase();
+      var fail = task.failure || {};
+      var failDetail = String(fail.detail || '');
+      var why = '';
+      // 给出用户能理解、且知道下一步能解决的原因；不外露模型接口的原始报错
+      if (fail.code === 402 || failDetail.indexOf('insufficient_balance') >= 0) why = '当时模型的可用额度不足。';
+      else if (fail.code === 503 || failDetail.indexOf('MINIMAX_API_KEY') >= 0) why = '当时服务器还没有配置识别模型。';
+      else if (fail.code === 401) why = '登录状态已失效。';
+      else if (st === 'FAILED') why = '识别过程中出了问题。';
+      var title, note, canRetry = false;
+      if (st === 'FAILED') {
+        title = '这条记录识别失败，没有生成结果';
+        note = why + (why ? ' ' : '') + '照片和描述都还保留着，现在可以重新识别。';
+        canRetry = true;
+      } else if (st === 'ANALYZING' || st === 'GENERATING_REPORT') {
+        title = '正在识别，请稍候';
+        note = '通常需要一分钟左右，完成后重新进入本页即可看到结果。';
+      } else if (st === 'WAITING_FOR_USER_INPUT') {
+        title = '需要补充现场信息后才能继续';
+        note = '请回到判别页，按提示补充信息。';
+        canRetry = true;
+      } else if (st === 'CANCELLED') {
+        title = '这次识别已取消';
+        note = '照片和描述都还保留着，需要时可以重新识别。';
+        canRetry = true;
+      } else {
+        title = '还没有识别结果';
+        note = '照片和描述已保存，开始识别后约一分钟可查看结果。';
+        canRetry = true;
+      }
+      h += '<div class="card res-pending"><div class="res-pending__title">' + esc(title) + '</div>'
+        + '<div class="muted-note">' + esc(note) + '</div></div>';
+      // 无报告时页脚只保留一个操作「重新识别」；进行中的记录没有可做的操作
+      box_render(pid, taskId, task, h, mine, abandoned, true, canRetry);
       return;
     }
 
@@ -95,12 +131,30 @@
     box_render(pid, taskId, task, h, mine, abandoned);
   }
 
-  function box_render(pid, taskId, task, h, mine, abandoned) {
+  // 顶栏右侧的操作：修改（仅识别人本人）、再次识别（点位未废弃）。
+  function resTopOps(mine, abandoned, hasReport) {
+    var ops = '';
+    if (!hasReport) return ops;   // 没有识别结果：不提供「修改」和「再次识别」
+    if (mine) {
+      ops += '<button type="button" class="res-op" id="resEdit" title="修改这条记录的等级、灾种和描述">修改</button>';
+    }
+    if (!abandoned) {
+      ops += '<button type="button" class="res-op" id="resRerun" title="在同一点位重新发起一次识别">再次识别</button>';
+    }
+    return ops;
+  }
+
+  // noReport=true：该记录没有报告（识别失败/排队中）。此时没有内容可修改，页脚
+  // 不显示「修改」和「再次识别」，只给一个主操作「重新识别」，避免出现多个
+  // 指向同一处的按钮。
+  function box_render(pid, taskId, task, h, mine, abandoned, noReport, canRetry) {
     var pr = task.professional_report || {};
     var point = task.point || {};
 
-    // 现场照片区块（G3）：置于判别人/标签卡上方。refs 独立请求独立 catch（④点击进⑥
-    // 是唯一回看入口，refs 404 不得吞掉整个⑥）；占位先行，loadPhotos 异步回填
+    // 现场照片区块（G3）：占位先行，loadPhotos 异步回填。refs 独立请求独立 catch
+    // （refs 404 只降级照片区块，不吞整个结果页）。
+    // 20261213 审查：照片原先排在整段造价推导之后（距页顶约 2700px），而看结论时
+    // 需要对照照片。现在由 finishBox 把它放到结论卡（.res-first）之后。
     h += '<div class="card res-photos"><div class="card__label">现场照片</div>'
       + '<div id="resPhotosBody"><div class="muted-note">照片加载中…</div></div></div>';
 
@@ -109,28 +163,36 @@
     var rec = task.record || {};
     var when = String(task.created_at || '').replace('T', ' ').slice(0, 16);
     var tags = (rec.tags || []);
-    h += '<div class="card res-meta"><div class="res-meta__row">判别人：<b>' + esc(task.owner_name || '—')
+    h += '<div class="card res-meta"><div class="res-meta__row">识别人：<b>' + esc(task.owner_name || '—')
       + '</b><span class="res-meta__time">' + esc(when) + '</span></div>'
       + (tags.length ? '<div class="res-meta__row">标签：' + tags.map(function (t) {
           return '<span class="rec-tag">' + esc(t) + '</span>';
         }).join('') + '</div>' : '')
       + '</div>';
 
-    // 修改按钮仅判别人本人可见（W3 评审放开废弃点：定稿 D1 仅判别人门控、D11 废弃
-    // 只禁再判别不禁修记录，后端 PATCH 同口径）
-    if (mine) {
-      h += '<button type="button" class="btn btn--primary map-cta" id="resEdit">修改</button>';
-    } else {
-      h += '<div class="muted-note res-readonly-note">仅判别人可修改</div>';
+    if (noReport) {
+      // 与「修改」同一口径：只有判别人本人能对这条记录重新识别。非判别人不得替他人发起。
+      if (canRetry && !abandoned && mine) {
+        h += '<button type="button" class="btn btn--primary map-cta" id="resRetryNow">重新识别</button>';
+      } else if (!mine) {
+        h += '<div class="muted-note res-readonly-note">仅识别人可重新识别</div>';
+      }
+      return finishBox(pid, taskId, task, h, mine);
     }
-    // 再次识别（用户实测反馈）：同一点位发起新一轮判别——直接回⑤判别页（点位挂载照片，
-    // 开始识别即新建任务）。废弃点位只能查看不能推进（D11），不提供入口。
-    if (!abandoned) {
-      h += '<button type="button" class="btn btn--soft map-cta" id="resRerun" style="width:100%">🔄 再次识别（同一点位重新判别）</button>';
+
+    // 修改 / 再次识别已移到顶栏右侧（resTopOps）：此前在页面最底部，一条完整结果页
+    // 高约 3100px，用户要滚动三屏多才能找到它们（20261213 审查）。
+    if (!mine) {
+      h += '<div class="muted-note res-readonly-note">仅识别人可修改</div>';
     }
     // G3 收口：底部冗余返回入口已删——顶栏 #resBack（:66）常显且同路由同降级分支
     // （point.id → 记录列表，缺失 → 项目地图），保留单一返回出口即可。
+    return finishBox(pid, taskId, task, h, mine);
+  }
 
+  // 把已拼好的内容放进页面并绑定按钮。有报告与无报告两种页面共用这一段。
+  function finishBox(pid, taskId, task, h, mine) {
+    var point = task.point || {};
     var box = $('resBox');
     if (!box) return;
     var ext6 = (task && task.stage_extensions) || {};
@@ -138,6 +200,12 @@
     var reviewHtml = (window.V3ResultEnhance && reviewAudit)
       ? window.V3ResultEnhance.renderReviewDiffHtml(reviewAudit) : '';
     box.innerHTML = reviewHtml + h;
+    // 照片紧跟结论卡：看结论时能直接对照现场照片
+    var photoCard = box.querySelector('.res-photos');
+    var firstCard = box.querySelector('.res-first');
+    if (photoCard && firstCard && firstCard.parentElement) {
+      firstCard.parentElement.insertBefore(photoCard, firstCard.nextSibling);
+    }
     $('resBack').onclick = function () {
       // 20261127：从查询中心点行进结果页后，返回原本硬编码回点位记录页（要回列表
       // 得再点 3 次）。20261211 结构化统一：显式 from=export > 导航栈上一屏 > 原降级。
@@ -160,9 +228,15 @@
 
     loadPhotos(taskId);
     foldDetail();
+    // 造价细节折叠：调用 app.js 的共用实现（与首页识别页一致）
+    if (window.__ghz && window.__ghz.foldCostDetail) window.__ghz.foldCostDetail($('resBox'));
     if (window.V3ResultEnhance && window.V3ResultEnhance.mountStage6Enhancements) {
       window.V3ResultEnhance.mountStage6Enhancements(pid, taskId, task, mine);
     }
+    var rn = $('resRetryNow');
+    if (rn) rn.onclick = function () {
+      go(point.id ? ('p/' + pid + '/capture/' + point.id) : ('p/' + pid + '/map'));
+    };
   }
 
   // ====== 现场照片（G3）：image-refs → uploads blob → 缩略图网格 ======

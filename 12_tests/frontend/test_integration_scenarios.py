@@ -236,6 +236,7 @@ def test_scene1_l0_no_cost_norm(server_url, browser):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     try:
         _render(page, server_url, _mk_resp(ca))
+        page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
         txt = page.locator(".cost-card").inner_text()
         assert "本次未匹配到可追溯造价规范" in txt, "场景1：无造价规范应显示缺失提示"
         assert "概念性暂估" in txt
@@ -256,9 +257,10 @@ def test_scene2_l0_with_cost_norm(server_url, browser):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     try:
         _render(page, server_url, _mk_resp(ca))
+        page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
         txt = page.locator(".cost-card").inner_text()
         assert "JTG 3820《公路工程建设项目投资估算编制办法》" in txt
-        assert "当前为经验暂估，未采用定额计价" in txt  # L0 模式必须明确标注非定额计价
+        assert "未按定额计价" in txt, "L0 模式必须明确标注非定额计价"  # 20261213 文案改写，含义不变
         assert "本次未匹配到可追溯造价规范" not in txt
     finally:
         page.close()
@@ -276,6 +278,7 @@ def test_scene3_tech_norm_no_price_source(server_url, browser):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     try:
         _render(page, server_url, _mk_resp(ca))
+        page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
         txt = page.locator(".cost-card").inner_text()
         assert "技术方案依据：GB/T 40112《地质灾害危险性评估规范》" in txt
         # 用户要求（阶段12）：价格来源缺失行整体隐藏，不出现"缺失（"类文案
@@ -343,6 +346,7 @@ def test_scene16_volume_merge(server_url, browser):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     try:
         _render(page, server_url, _mk_resp(ca))
+        page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
         txt = page.locator(".cost-card").inner_text()
         assert "JTG/T 3832《公路工程预算定额（上、下册）》" in txt
         assert "（上）》" not in txt
@@ -357,6 +361,7 @@ def test_scene17_no_norm_hit(server_url, browser):
         _render(page, server_url, _mk_resp(refs=[], ca=None))
         body = page.locator("body").inner_text()
         assert "本次未匹配到可追溯技术规范" in body, "无规范命中时前端显示明确提示"
+        page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
         assert "本次未匹配到可追溯造价规范" in page.locator(".cost-card").inner_text()
     finally:
         page.close()
@@ -372,6 +377,7 @@ def test_scene14_empty_fields(server_url, browser):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     try:
         _render(page, server_url, _mk_resp(ca))
+        page.evaluate("""() => { document.querySelector('.res-cost-more').open = true; document.querySelectorAll('.res-cost-more details').forEach((d) => { d.open = true; }); }""")
         txt = page.locator(".cost-card").inner_text()
         assert "暂估约" not in txt, "无金额时不得显示金额摘要"
         assert "概念性暂估" in txt

@@ -78,8 +78,8 @@ def _frontend_runtime_cleanup():
                 pass
 
 
-@pytest.fixture(scope="session")
-def server_url():
+def _start_server_once():
+    """在随机空闲端口上启动一次测试服务，返回 (proc, url)。"""
     port = _free_port()
     proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app:app", "--app-dir", str(ROOT / "13_backend"),
@@ -87,18 +87,48 @@ def server_url():
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         env=_subprocess_env(),
     )
-    url = f"http://127.0.0.1:{port}/"
-    try:
+    return proc, f"http://127.0.0.1:{port}/"
+
+
+@pytest.fixture(scope="session")
+def server_url():
+    """启动测试服务并等待就绪。
+
+    _free_port() 先占一个端口读出编号再释放，之后服务才去绑定它；这之间端口
+    可能被别的进程（例如刚结束的上一份测试的服务）占用，服务会直接退出，
+    表现为用例报「端口只允许使用一次」（WinError 10048）。服务在就绪前退出
+    时换一个端口重试，而不是让整份用例失败。
+    """
+    import urllib.request
+
+    proc = None
+    url = ""
+    last_err = None
+    for _attempt in range(5):
+        proc, url = _start_server_once()
         deadline = time.time() + 60
+        ready = False
         while time.time() < deadline:
+            if proc.poll() is not None:
+                last_err = f"测试服务启动后即退出（退出码 {proc.returncode}，端口可能被占用）"
+                break
             try:
-                import urllib.request
                 urllib.request.urlopen(url + "health", timeout=2)
+                ready = True
                 break
             except Exception:
                 time.sleep(1)
-        else:
-            raise RuntimeError("测试服务未在 60s 内就绪")
+        if ready:
+            break
+        # 释放干净再换端口；给系统一点时间回收上一个端口
+        try:
+            proc.wait(timeout=5)
+        except Exception:
+            proc.kill()
+        time.sleep(1.5)
+    else:
+        raise RuntimeError(f"测试服务未能启动：{last_err}")
+    try:
         yield url
     finally:
         proc.terminate()

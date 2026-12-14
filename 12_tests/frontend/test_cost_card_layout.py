@@ -95,11 +95,12 @@ def test_summary_area_structure(server_url, browser):
         assert page.locator(".cost-card__amount").count() == 1
         amt = page.locator(".cost-card__amount").inner_text()
         assert "暂估约30–60万元" in amt.replace(" ", ""), "金额显示: " + amt
-        tags = page.locator(".cost-tag").all_inner_texts()
-        assert any("暂估（经验估算）" in t for t in tags), "模式标签"
-        assert any("L0 资料不足" in t for t in tags), "就绪度标签"
-        assert any("概念性暂估" in t for t in tags), "性质标签"
-        assert any("概念性暂估" in t for t in tags), "概念性暂估标签"
+        # 20261213：原来重复的三个标签已合并——估算方式与估算依据写在头部，
+        # 「概念性暂估」写在金额下方的说明里。检查同样的三项信息是否都在。
+        head = page.locator(".cost-card__head").inner_text()
+        assert "暂估（经验估算）" in head, "模式说明"
+        assert "仅凭照片估算" in head, "估算依据（原「就绪度 L0 资料不足」的通俗说法）"
+        assert "概念性暂估" in page.locator(".cost-card").inner_text(), "概念性暂估说明"
     finally:
         page.close()
 
@@ -110,7 +111,7 @@ def test_mode_readiness_separated(server_url, browser):
     try:
         head = page.locator(".cost-card__head").inner_text()
         assert "暂估（经验估算）" in head
-        assert "就绪度" in head and "L0 资料不足" in head
+        assert "估算依据" in head and "仅凭照片估算" in head
     finally:
         page.close()
 
@@ -119,10 +120,11 @@ def test_mode_readiness_separated(server_url, browser):
 def test_detail_collapsed_default(server_url, browser):
     page = _render(browser, server_url, CA_L0)
     try:
-        d = page.locator("details.cost-detail")
-        assert d.count() == 1
-        assert d.first.get_attribute("open") is None, "估算思路默认折叠"
-        assert "估算思路（暂估依据）" in d.first.locator("summary").inner_text()
+        # 造价细节收在默认折叠的「查看详细依据」里；其中「估算思路」是独立的折叠区块
+        more = page.locator("details.res-cost-more")
+        assert more.count() == 1 and more.get_attribute("open") is None, "详细依据默认折叠"
+        d = page.locator("details.res-cost-more > summary")
+        assert "查看详细依据" in d.first.inner_text(), "折叠标题应说明里面是什么"
     finally:
         page.close()
 
@@ -131,6 +133,7 @@ def test_detail_collapsed_default(server_url, browser):
 def test_components_drivers_as_tags(server_url, browser):
     page = _render(browser, server_url, CA_L0)
     try:
+        page.evaluate("document.querySelector('.res-cost-more').open = true")
         chips = page.locator(".cost-chip").all_inner_texts()
         assert "坡面清危" in chips and "主动防护网" in chips and "截排水系统" in chips, "费用组成为标签"
         assert "坡长坡高" in chips and "交通导改" in chips, "影响因素为标签"

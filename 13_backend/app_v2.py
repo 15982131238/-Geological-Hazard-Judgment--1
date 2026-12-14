@@ -622,6 +622,12 @@ async def get_analysis_task(task_id: str) -> Dict[str, Any]:
     data["record"] = _pa.effective_record(task)   # W2③：有效记录值（单点函数）
     data["owner_name"] = _pa.task_owner_name(task)   # W2 评审 #19（⑥ 判别人）
     data["point"] = _pa.point_brief(task.get("project_id"), task.get("point_id"))
+    # 报告造价实际采用的坡长/坡高/灾种类别（只读派生，不落盘）：结果页「按实测
+    # 坡长、坡高重算造价」面板用它带出预设值，避免写死的 12m/30m 与报告不一致
+    try:
+        data["rpt_geometry"] = _cost_engine_module().report_geometry(task.get("professional_report") or {})
+    except Exception:
+        data["rpt_geometry"] = None
     data["review"] = (
         {"round": rec.get("round"), "verdict": rec.get("verdict"),
          "reason": rec.get("reason") or "", "comment": rec.get("comment") or "",

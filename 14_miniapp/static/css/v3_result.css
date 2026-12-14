@@ -141,25 +141,37 @@
   border-color: var(--v3-brand-600);
 }
 
-/* 4. 动态追问 50ms 确定性重算卡片 */
+/* 4. 按实测坡长、坡高重算造价（默认折叠，选填） */
 .v3-recalc-card {
   background: var(--v3-bg-surface);
   border: 1px solid var(--v3-border-base);
-  border-left: 4px solid var(--v3-brand-700);
   border-radius: var(--v3-radius-md);
-  padding: 14px 16px;
   margin: 12px 0;
-  box-shadow: var(--v3-shadow-card);
+  font-size: 13px;
 }
+.v3-recalc-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 16px;
+}
+.v3-recalc-card > summary::-webkit-details-marker { display: none; }
+.v3-recalc-card > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 14px;
+  color: var(--v3-text-muted);
+  transition: transform 0.15s ease;
+}
+.v3-recalc-card[open] > summary::before { transform: rotate(90deg); }
 .v3-recalc-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
 }
-.v3-recalc-title { font-size: 15px; font-weight: 700; color: var(--v3-text-primary); }
-.v3-recalc-sub   { font-size: 12px; color: var(--v3-text-muted); margin-top: 2px; }
+.v3-recalc-title { font-size: 14px; font-weight: 600; color: var(--v3-text-primary); }
+.v3-recalc-sub   { font-size: 12px; color: var(--v3-text-muted); }
+.v3-recalc-body { padding: 0 16px 14px; }
 .v3-recalc-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -174,18 +186,22 @@
   font-weight: 600;
   color: var(--v3-text-secondary);
 }
-.v3-recalc-field input,
-.v3-recalc-field select { padding: 7px 10px; font-size: 13px; }
+.v3-recalc-field input { padding: 7px 10px; font-size: 13px; }
 .v3-recalc-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.v3-recalc-status  { font-size: 12px; color: var(--v3-status-success-fg); font-weight: 600; }
+.v3-recalc-status  { font-size: 12px; color: var(--v3-text-secondary); }
 .v3-recalc-output {
   margin-top: 12px;
   padding: 10px 12px;
   background: var(--v3-bg-subtle);
   border: 1px solid var(--v3-border-base);
   border-radius: var(--v3-radius-sm);
-  font-size: 13px;
 }
+.v3-recalc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+.v3-recalc-note { font-size: 12px; color: var(--v3-text-muted); margin: 8px 0 10px; }
 
 /* 5. AI 初判 vs 工程师复核红蓝双轨留痕卡 */
 .v3-diff-card {
@@ -247,3 +263,46 @@
   .v3-recalc-grid,
   .v3-diff-pair { grid-template-columns: 1fr; }
 }
+
+/* 6. 风险分级不一致 / 未评定提示（首屏，替代互相矛盾的并排等级） */
+.res-hazards.v3-risk-conflict {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--v3-risk-high-fg);
+  background: var(--v3-risk-high-bg);
+  border-radius: var(--v3-radius-sm);
+  line-height: 1.6;
+}
+.res-hazards.v3-risk-unknown {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--v3-risk-medium-fg);
+  background: var(--v3-risk-medium-bg);
+  border-radius: var(--v3-radius-sm);
+  line-height: 1.6;
+}
+
+/* 7. 无识别结果时的说明卡（识别失败 / 进行中 / 已取消） */
+.res-pending { text-align: left; }
+.res-pending__title { font-size: 15px; font-weight: 600; color: var(--v3-text-primary); margin-bottom: 6px; }
+.res-pending .muted-note { line-height: 1.7; }
+
+/* 8. 结果页顶栏操作（修改 / 再次识别）：与地图页顶栏按钮同一外观和触控高度。
+   此前这两个按钮是整宽块按钮，排在页面最底部。 */
+.res-op{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:6px 12px;border-radius:8px;
+  background:#eef4f2;border:1px solid #cfe5e1;color:var(--primary);
+  font:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;
+}
+.res-op:hover,.res-op:focus-visible{background:#e2efec;border-color:#a9d3cb}
+#resEdit{background:var(--v3-brand-600,#176B63);border-color:var(--v3-brand-600,#176B63);color:#fff}
+#resEdit:hover,#resEdit:focus-visible{background:var(--v3-brand-700,#145F57);border-color:var(--v3-brand-700,#145F57)}
+
+/* 9. 造价卡「查看详细依据」折叠区（默认收起，只留三档方案表） */
+.res-cost-more{margin-top:10px;border-top:1px solid var(--v3-border-base,#e3e8e6);padding-top:10px}
+.res-cost-more > summary{cursor:pointer;font-size:13px;color:var(--v3-text-secondary,#334155);list-style:none;padding:4px 0}
+.res-cost-more > summary::-webkit-details-marker{display:none}
+.res-cost-more > summary::before{content:"▸";display:inline-block;width:14px;color:var(--v3-text-muted,#64748b);transition:transform .15s ease}
+.res-cost-more[open] > summary::before{transform:rotate(90deg)}
+.res-cost-more__body{padding-top:8px}

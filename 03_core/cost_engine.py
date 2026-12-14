@@ -650,3 +650,48 @@ def deterministic_l0_estimate(whole: Dict[str, Any]):
         }
     except Exception:
         return None
+
+
+def report_geometry(whole: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """返回报告造价实际采用的坡长、坡高与灾种类别，供重算面板带出真实预设值。
+
+    此前面板预设值写死为坡高 12m、坡长 30m，而报告写的是坡高 20~30m、坡长约
+    100m（20261213 审查发现），用户一打开就看到与报告不一致的数字。这里直接
+    复用造价算法的提取结果，保证面板和报告读到的是同一组值。
+    提取不到时返回 None，面板留空让用户自己填。
+    """
+    geom = _extract_cost_geometry(whole)
+    if not geom:
+        return None
+    return {
+        "slope_length_m": (geom["L"][0] + geom["L"][1]) / 2.0,
+        "slope_height_m": (geom["H"][0] + geom["H"][1]) / 2.0,
+        "length_range_m": list(geom["L"]),
+        "height_range_m": list(geom["H"]),
+        "hazard_kind": _hazard_kind(whole),
+    }
+
+
+def recalc_with_field_params(slope_length_m, slope_height_m, hazard_primary: str = ""):
+    """按现场复核的坡长、坡高重算三档造价——与页面造价走同一个函数。
+
+    存在的理由（20261213 审查发现）：此前的重算接口用另一套「单位面积指标」
+    公式，同一条记录面板给出 A 约 57~101 万元，而页面显示 A 3.6~6.7 万元，
+    相差十倍以上，且点击后会把面板结果写回记录。本入口只做一件事：把显式
+    几何参数拼成 deterministic_l0_estimate 能读取的输入，其余完全复用，
+    因此面板与页面不会出现两套算法。
+
+    参数不足或超出算法适用范围时返回 None（不编造数字）。
+    """
+    try:
+        L = float(slope_length_m)
+        H = float(slope_height_m)
+    except (TypeError, ValueError):
+        return None
+    if not (L > 0 and H > 0):
+        return None
+    whole = {
+        "summary": f"坡长约{L:g}米，坡高约{H:g}米",
+        "hazard_type": {"primary": str(hazard_primary or "")},
+    }
+    return deterministic_l0_estimate(whole)

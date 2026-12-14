@@ -185,15 +185,22 @@ def test_result_folding_boundary_and_owner_gating():
     assert "window.__ghz.buildResultHtml({ output: pr })" in draw
     assert "buildResultHtml({ output: { output" not in res
     # 评审 #6/#11/#13：空报告占位（不渲染伪造 E1 速览）
-    assert "报告尚未生成或识别未完成" in res
+    # 20261213：无报告时按状态分别说明（失败/识别中/已取消），不再对失败任务写「识别完成后再查看」
+    assert "这条记录识别失败，没有生成结果" in res
+    # 只看会显示到页面上的文案（排除代码注释）：失败任务不得再提示「识别完成后再查看」
+    shown = "\n".join(l for l in res.splitlines() if not l.strip().startswith("//"))
+    assert "识别完成后再查看结果" not in shown
     # 判别人/标签条（定稿 L141-142）在 box_render（draw 拆占位/报告两分支后共用的渲染尾段）
-    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned) {")
-    assert "判别人：" in box and "task.owner_name" in box and "rec-tag" in box
+    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned, noReport, canRetry) {")
+    # 标签文案：20261213 起「判别人」改为「识别人」（与查询中心一致，避免被读成动词）
+    assert "识别人：" in box and "task.owner_name" in box and "rec-tag" in box
     # 门控：mine=owner_uid===CURRENT.id（经 __ghzCurrentUser），mine && !abandoned 才出修改按钮
     assert "Number(task.owner_uid) === Number(me.id)" in draw
-    box = _fn_body(res, "function box_render(pid, taskId, task, h, mine, abandoned) {")
-    assert "if (mine) {" in box and 'id="resEdit"' in box
-    assert "仅判别人可修改" in box, "非判别人只读说明（在 box_render 共用尾段）"
+    # 20261213：「修改」按钮在标题栏函数 resTopOps 里生成（仍只对判别人本人显示），
+    # 非判别人的只读说明仍在 box_render 里
+    ops = _fn_body(res, "function resTopOps(mine, abandoned, hasReport) {")
+    assert "if (mine) {" in ops and 'id="resEdit"' in ops
+    assert "仅识别人可修改" in box, "非判别人只读说明（在 box_render 共用尾段）"
     # 评审 #4/#12 语义：废弃点不冻结既有记录修改（后端 PATCH 同口径）——旧禁止文案删除，
     # 废弃态仅由顶栏「（点位已废弃）」标注
     assert "不可再修改判别内容" not in res, "废弃点不得禁止修改（与定稿 D1/D11 及后端口径对齐）"
